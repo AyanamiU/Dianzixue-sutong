@@ -1,0 +1,226 @@
+{
+  "main": {
+    "id": "aec03ad0cf4c8f78",
+    "type": "split",
+    "children": [
+      {
+        "id": "bc5914ede6156f95",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c3a89247431effde",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01-模拟电子技术/第14章-二极管和晶体管.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "第14章-二极管和晶体管"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "131c657fe1ae2df7",
+    "type": "split",
+    "children": [
+      {
+        "id": "185947bfe503008b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c52ae01cbd1a7b5a",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "9b8912671938a9cd",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "byRelevance"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "d0b79962bcda73e3",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "54e44f4e461d77b2",
+    "type": "split",
+    "children": [
+      {
+        "id": "b458891b35ed7c7e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b9c448692ed1ae82",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "01-模拟电子技术/第14章-二极管和晶体管.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "ecbf684952b8d4eb",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "01-模拟电子技术/第14章-二极管和晶体管.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "c01592204a2d1bd8",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "9b783fd9c9779278",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "9894aa4a7c2cf2dc",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "01-模拟电子技术/第14章-二极管和晶体管.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          },
+          {
+            "id": "3ff85fdb66826f30",
+            "type": "leaf",
+            "state": {
+              "type": "agent-client-chat-view",
+              "state": {
+                "initialAgentId": "antigravity-cli"
+              },
+              "icon": "bot-message-square",
+              "title": "New session"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false,
+      "agent-client:Open agent client": false
+    }
+  },
+  "active": "c3a89247431effde",
+  "lastOpenFiles": [
+    "00-速通总览（MOC）.md",
+    "01-模拟电子技术/第14章-二极管和晶体管.md",
+    "02-数字电子技术/第20章-门电路和组合逻辑电路.md",
+    "assets/ch18_series_regulator.png",
+    "assets/ch15_emitter_follower.png",
+    "assets/ch21_jk_d_waveforms.png",
+    "assets/ch20_ex_74ls138_vote.png",
+    "assets/ch18_7815_7915_dual.png",
+    "assets/ch17_ex_2stage_feedback.png",
+    "assets/ch15_divider_bias_dc.png",
+    "assets/ch15_ce_ac_micro.png",
+    "assets/ch14_ex_zener_limit.png",
+    "assets/ch14_ex_two_diodes.png",
+    "assets",
+    "03-高频大题专项与避坑指南.md",
+    "00-全书核心公式与秒杀口诀速查表.md"
+  ]
+}

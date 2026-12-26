@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330">
+
+  <defs>
+    <style>
+      text { font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+      .title { font-size: 18px; font-weight: bold; fill: #0f172a; }
+      .subtitle { font-size: 13px; font-weight: bold; fill: #1e40af; }
+      .label { font-size: 13px; fill: #1e293b; }
+      .small { font-size: 11.5px; fill: #475569; }
+      .red { font-size: 12.5px; font-weight: bold; fill: #dc2626; }
+      .blue { font-size: 12.5px; font-weight: bold; fill: #2563eb; }
+      .green { font-size: 12.5px; font-weight: bold; fill: #15803d; }
+      .wire { stroke: #1e293b; stroke-width: 2; fill: none; }
+      .comp { stroke: #1e293b; stroke-width: 2; fill: #ffffff; }
+      .dashed-red { stroke: #dc2626; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+      .dashed-blue { stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="876" height="326" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="440" y="30" text-anchor="middle" class="title">【解题法图解 3】线性运放万能“节点电流法”：虚短 (u+ = u-) + 虚断 (i+ = i- = 0) + KCL</text>
+
+  <!-- Inputs ui1, ui2 -->
+  <circle cx="55" cy="125" r="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="20" y="130" class="label">u_i1</text>
+  <line x1="59" y1="125" x2="115" y2="125" class="wire"/>
+  <rect x="115" y="117" width="52" height="16" class="comp"/>
+  <text x="141" y="111" text-anchor="middle" class="label">R_1</text>
+  <line x1="167" y1="125" x2="235" y2="125" class="wire"/>
+  <line x1="175" y1="115" x2="218" y2="115" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="196" y="108" text-anchor="middle" class="green">i_1</text>
+
+  <circle cx="55" cy="175" r="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="20" y="180" class="label">u_i2</text>
+  <line x1="59" y1="175" x2="115" y2="175" class="wire"/>
+  <rect x="115" y="167" width="52" height="16" class="comp"/>
+  <text x="141" y="161" text-anchor="middle" class="label">R_2</text>
+  <line x1="167" y1="175" x2="235" y2="175" class="wire"/>
+  <line x1="235" y1="125" x2="235" y2="175" class="wire"/>
+  <line x1="175" y1="188" x2="218" y2="188" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="196" y="203" text-anchor="middle" class="green">i_2</text>
+
+  <!-- Summing node N -->
+  <circle cx="235" cy="150" r="5" fill="#dc2626"/>
+  <text x="220" y="143" class="red">节点 N (u_-)</text>
+  <line x1="235" y1="150" x2="325" y2="150" class="wire"/>
+
+  <!-- Feedback branch RF -->
+  <line x1="265" y1="150" x2="265" y2="75" class="wire"/>
+  <line x1="265" y1="75" x2="345" y2="75" class="wire"/>
+  <rect x="345" y="67" width="65" height="16" class="comp"/>
+  <text x="377" y="60" text-anchor="middle" class="label">R_F (负反馈)</text>
+  <line x1="410" y1="75" x2="495" y2="75" class="wire"/>
+  <line x1="495" y1="75" x2="495" y2="180" class="wire"/>
+  <line x1="280" y1="65" x2="332" y2="65" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="306" y="57" text-anchor="middle" class="green">i_F = i_1 + i_2</text>
+
+  <!-- Op-amp triangle -->
+  <polygon points="325,120 325,240 455,180" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="336" y="155" class="label" font-weight="bold">−</text>
+  <text x="336" y="215" class="label" font-weight="bold">+</text>
+  <text x="385" y="185" class="blue" font-weight="bold">∞</text>
+
+  <!-- Virtual short & virtual open annotations -->
+  <text x="285" y="142" class="blue">i_- = 0 (虚断)</text>
+  <path d="M 315 156 C 295 170, 295 190, 315 204" class="dashed-red" marker-end="url(#arr-red)"/>
+  <text x="242" y="188" class="red">虚短 u_- = u_+</text>
+
+  <!-- Non-inverting terminal R' to GND -->
+  <line x1="265" y1="210" x2="325" y2="210" class="wire"/>
+  <text x="280" y="226" class="blue">i_+ = 0</text>
+  <line x1="265" y1="210" x2="265" y2="235" class="wire"/>
+  <rect x="257" y="235" width="16" height="38" class="comp"/>
+  <text x="282" y="258" class="small">R' (平衡电阻)</text>
+  <line x1="265" y1="273" x2="265" y2="288" class="wire"/>
+  <line x1="250" y1="288" x2="280" y2="288" class="wire"/>
+  <line x1="256" y1="294" x2="274" y2="294" class="wire"/>
+
+  <!-- Output uo -->
+  <line x1="455" y1="180" x2="535" y2="180" class="wire"/>
+  <circle cx="539" cy="180" r="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="548" y="185" class="red" font-size="15">u_o</text>
+
+  <!-- Right explanation box -->
+  <rect x="585" y="55" width="275" height="250" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="722" y="80" text-anchor="middle" class="subtitle">4 步机械化列方程 SOP</text>
+  <text x="600" y="110" class="label">① 确认输出连回“−”端 ⇒ 线性负反馈</text>
+  <text x="600" y="138" class="blue">② 由虚断 i_+ = 0，R' 无压降 ⇒ u_+ = 0</text>
+  <text x="600" y="166" class="red">③ 由虚短 u_- = u_+ = 0（“虚地”）</text>
+  <text x="600" y="194" class="green">④ 对节点 N 列 KCL（流入 = 流出）：</text>
+  <text x="612" y="222" class="label" font-weight="bold">(u_i1 - u_-)/R_1 + (u_i2 - u_-)/R_2</text>
+  <text x="645" y="246" class="label" font-weight="bold">= (u_- - u_o)/R_F</text>
+  <text x="600" y="280" class="red">代入 u_- = 0 立得：</text>
+  <text x="610" y="300" class="red">u_o = -R_F (u_i1/R_1 + u_i2/R_2)</text>
+</svg>

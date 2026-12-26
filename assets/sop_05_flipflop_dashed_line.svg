@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340">
+
+  <defs>
+    <style>
+      text { font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+      .title { font-size: 18px; font-weight: bold; fill: #0f172a; }
+      .subtitle { font-size: 13px; font-weight: bold; fill: #1e40af; }
+      .label { font-size: 13px; fill: #1e293b; }
+      .small { font-size: 11.5px; fill: #475569; }
+      .red { font-size: 12.5px; font-weight: bold; fill: #dc2626; }
+      .blue { font-size: 12.5px; font-weight: bold; fill: #2563eb; }
+      .green { font-size: 12.5px; font-weight: bold; fill: #15803d; }
+      .wire { stroke: #1e293b; stroke-width: 2; fill: none; }
+      .comp { stroke: #1e293b; stroke-width: 2; fill: #ffffff; }
+      .dashed-red { stroke: #dc2626; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+      .dashed-blue { stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="876" height="336" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="440" y="28" text-anchor="middle" class="title">【解题法图解 5】触发器波形图“垂直虚线法”（下降沿 JK 触发器四态全演示，设初态 Q=0）</text>
+
+  <rect x="25" y="42" width="830" height="30" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="440" y="62" text-anchor="middle" class="blue">三步铁律：① 只在时钟有效沿（下降沿 ↓）画垂直虚线  ② 圈出虚线【紧左侧】的 J, K 电平  ③ 两虚线之间绝对保持水平！</text>
+
+  <text x="42" y="110" class="label" font-weight="bold">CP</text>
+  <text x="45" y="163" class="blue">J</text>
+  <text x="45" y="216" class="green">K</text>
+  <text x="45" y="284" class="red" font-size="15">Q</text>
+
+  <!-- Falling edges at x = 210, 370, 530, 690 -->
+  <line x1="210" y1="80" x2="210" y2="305" class="dashed-red"/>
+  <line x1="370" y1="80" x2="370" y2="305" class="dashed-red"/>
+  <line x1="530" y1="80" x2="530" y2="305" class="dashed-red"/>
+  <line x1="690" y1="80" x2="690" y2="305" class="dashed-red"/>
+
+  <!-- CP -->
+  <path d="M 85 118 L 130 118 L 130 86 L 210 86 L 210 118 L 290 118 L 290 86 L 370 86 L 370 118 L 450 118 L 450 86 L 530 86 L 530 118 L 610 118 L 610 86 L 690 86 L 690 118 L 810 118" class="wire"/>
+  <line x1="210" y1="90" x2="210" y2="113" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="370" y1="90" x2="370" y2="113" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="530" y1="90" x2="530" y2="113" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="690" y1="90" x2="690" y2="113" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+  <!-- J: edge1(210)=1, edge2(370)=0, edge3(530)=0, edge4(690)=1 -->
+  <path d="M 85 170 L 115 170 L 115 140 L 260 140 L 260 170 L 590 170 L 590 140 L 760 140 L 760 170 L 810 170" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+  <circle cx="203" cy="140" r="4" fill="#2563eb"/>
+  <circle cx="363" cy="170" r="4" fill="#2563eb"/>
+  <circle cx="523" cy="170" r="4" fill="#2563eb"/>
+  <circle cx="683" cy="140" r="4" fill="#2563eb"/>
+
+  <!-- K: edge1(210)=0, edge2(370)=0, edge3(530)=1, edge4(690)=1 -->
+  <path d="M 85 223 L 420 223 L 420 193 L 750 193 L 750 223 L 810 223" stroke="#15803d" stroke-width="2.2" fill="none"/>
+  <circle cx="203" cy="223" r="4" fill="#15803d"/>
+  <circle cx="363" cy="223" r="4" fill="#15803d"/>
+  <circle cx="523" cy="193" r="4" fill="#15803d"/>
+  <circle cx="683" cy="193" r="4" fill="#15803d"/>
+
+  <!-- Q output:
+       85..210: 0 (初态0)
+       210..370: 1 (J=1,K=0 置1)
+       370..530: 1 (J=0,K=0 保持1)
+       530..690: 0 (J=0,K=1 置0)
+       690..810: 1 (J=1,K=1 翻转0→1) -->
+  <path d="M 85 292 L 210 292 L 210 254 L 530 254 L 530 292 L 690 292 L 690 254 L 810 254" stroke="#dc2626" stroke-width="3" fill="none"/>
+
+  <!-- Annotations per segment -->
+  <text x="145" y="284" text-anchor="middle" class="small">初态 Q=0</text>
+  <text x="290" y="246" text-anchor="middle" class="red">JK=10 ⇒ 置 1</text>
+  <text x="450" y="246" text-anchor="middle" class="blue">JK=00 ⇒ 保持 1</text>
+  <text x="610" y="284" text-anchor="middle" class="green">JK=01 ⇒ 置 0</text>
+  <text x="752" y="246" text-anchor="middle" class="red">JK=11 ⇒ 翻转(0→1)</text>
+  <text x="440" y="324" text-anchor="middle" class="small">注：中间 J 在 x=260 变化时不是时钟下降沿，Q 绝对不能跟着动！（抗干扰边沿触发特性）</text>
+</svg>

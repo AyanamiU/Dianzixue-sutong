@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350">
+
+  <defs>
+    <style>
+      text { font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+      .title { font-size: 18px; font-weight: bold; fill: #0f172a; }
+      .subtitle { font-size: 13px; font-weight: bold; fill: #1e40af; }
+      .label { font-size: 13px; fill: #1e293b; }
+      .small { font-size: 11.5px; fill: #475569; }
+      .red { font-size: 12.5px; font-weight: bold; fill: #dc2626; }
+      .blue { font-size: 12.5px; font-weight: bold; fill: #2563eb; }
+      .green { font-size: 12.5px; font-weight: bold; fill: #15803d; }
+      .wire { stroke: #1e293b; stroke-width: 2; fill: none; }
+      .comp { stroke: #1e293b; stroke-width: 2; fill: #ffffff; }
+      .dashed-red { stroke: #dc2626; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+      .dashed-blue { stroke: #2563eb; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="916" height="346" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="460" y="30" text-anchor="middle" class="title">【解题法图解 2】共射放大电路两大核心通路拆解：直流通路求 Q 点 vs 微变等效电路求 Au / ri / ro</text>
+
+  <!-- Left: DC Path -->
+  <rect x="20" y="48" width="380" height="284" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="210" y="70" text-anchor="middle" class="subtitle">① 直流通路（电容全开路 ❌，算静态 IB, IC, UCE）</text>
+  <!-- +UCC top rail -->
+  <circle cx="210" cy="92" r="4" fill="#dc2626"/>
+  <text x="220" y="96" class="red">+U_CC</text>
+  <line x1="150" y1="92" x2="270" y2="92" class="wire"/>
+  <!-- RB branch -->
+  <line x1="150" y1="92" x2="150" y2="120" class="wire"/>
+  <rect x="142" y="120" width="16" height="45" class="comp"/>
+  <text x="116" y="148" class="label">R_B</text>
+  <line x1="150" y1="165" x2="150" y2="215" class="wire"/>
+  <line x1="150" y1="215" x2="215" y2="215" class="wire"/>
+  <!-- Broken C1 -->
+  <line x1="80" y1="215" x2="115" y2="215" class="dashed-red"/>
+  <text x="65" y="205" class="red">C1 开路 ❌</text>
+  <!-- RC branch -->
+  <line x1="270" y1="92" x2="270" y2="120" class="wire"/>
+  <rect x="262" y="120" width="16" height="45" class="comp"/>
+  <text x="285" y="148" class="label">R_C</text>
+  <line x1="270" y1="165" x2="270" y2="195" class="wire"/>
+  <!-- Broken C2 -->
+  <line x1="270" y1="182" x2="325" y2="182" class="dashed-red"/>
+  <text x="305" y="172" class="red">C2 开路 ❌ (RL 断开)</text>
+  <!-- BJT symbol -->
+  <circle cx="245" cy="215" r="26" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <line x1="233" y1="198" x2="233" y2="232" stroke="#1e293b" stroke-width="3"/>
+  <line x1="215" y1="215" x2="233" y2="215" class="wire"/>
+  <line x1="233" y1="206" x2="270" y2="195" class="wire"/>
+  <line x1="233" y1="224" x2="270" y2="238" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <line x1="270" y1="238" x2="270" y2="275" class="wire"/>
+  <!-- GND -->
+  <line x1="252" y1="275" x2="288" y2="275" class="wire"/>
+  <line x1="258" y1="281" x2="282" y2="281" class="wire"/>
+  <line x1="265" y1="287" x2="275" y2="287" class="wire"/>
+  <!-- Labels -->
+  <text x="155" y="206" class="blue">I_B →</text>
+  <text x="278" y="180" class="blue">↓ I_C = β I_B</text>
+  <text x="210" y="315" text-anchor="middle" class="small">I_B=(U_CC-U_BE)/R_B，U_CE = U_CC - I_C·R_C</text>
+
+  <!-- Right: AC Micro-equivalent Model -->
+  <rect x="420" y="48" width="480" height="284" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="660" y="70" text-anchor="middle" class="subtitle">② 交流微变等效电路（电容短路，+U_CC 接地，三极管变 r_be + β·i_b）</text>
+
+  <!-- Input node ui -->
+  <circle cx="450" cy="145" r="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="440" y="132" class="label">+ u_i</text>
+  <line x1="454" y1="145" x2="585" y2="145" class="wire"/>
+  <text x="488" y="138" class="green">i_i →</text>
+
+  <!-- RB to GND (since UCC grounded!) -->
+  <line x1="520" y1="145" x2="520" y2="178" class="wire"/>
+  <rect x="512" y="178" width="16" height="48" class="comp"/>
+  <text x="485" y="206" class="label">R_B</text>
+  <line x1="520" y1="226" x2="520" y2="265" class="wire"/>
+
+  <!-- BJT dashed box -->
+  <rect x="568" y="115" width="155" height="135" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="645" y="108" text-anchor="middle" class="blue">三极管微变等效模型</text>
+  <text x="576" y="138" class="red">b</text>
+  <text x="710" y="138" class="red">c</text>
+  <text x="642" y="262" class="red">e</text>
+
+  <!-- r_be -->
+  <line x1="585" y1="145" x2="595" y2="145" class="wire"/>
+  <line x1="595" y1="145" x2="595" y2="178" class="wire"/>
+  <rect x="587" y="178" width="16" height="48" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="608" y="206" class="blue">r_be</text>
+  <text x="586" y="166" class="green">↓ i_b</text>
+  <line x1="595" y1="226" x2="595" y2="265" class="wire"/>
+
+  <!-- Controlled current source beta * ib -->
+  <line x1="690" y1="145" x2="690" y2="175" class="wire"/>
+  <circle cx="690" cy="197" r="20" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <line x1="690" y1="183" x2="690" y2="208" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <text x="640" y="202" class="red">β·i_b</text>
+  <line x1="690" y1="217" x2="690" y2="265" class="wire"/>
+
+  <!-- Output branches RC and RL -->
+  <line x1="690" y1="145" x2="865" y2="145" class="wire"/>
+  <circle cx="869" cy="145" r="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="855" y="132" class="label">+ u_o</text>
+
+  <!-- RC -->
+  <line x1="765" y1="145" x2="765" y2="178" class="wire"/>
+  <rect x="757" y="178" width="16" height="48" class="comp"/>
+  <text x="730" y="206" class="label">R_C</text>
+  <line x1="765" y1="226" x2="765" y2="265" class="wire"/>
+
+  <!-- RL -->
+  <line x1="830" y1="145" x2="830" y2="178" class="wire"/>
+  <rect x="822" y="178" width="16" height="48" class="comp"/>
+  <text x="843" y="206" class="label">R_L</text>
+  <line x1="830" y1="226" x2="830" y2="265" class="wire"/>
+
+  <!-- Bottom common ground line -->
+  <line x1="450" y1="265" x2="869" y2="265" class="wire"/>
+  <circle cx="450" cy="265" r="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="869" cy="265" r="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <line x1="650" y1="265" x2="650" y2="278" class="wire"/>
+  <line x1="635" y1="278" x2="665" y2="278" class="wire"/>
+  <line x1="641" y1="283" x2="659" y2="283" class="wire"/>
+
+  <!-- ri / ro arrows -->
+  <path d="M 472 155 L 472 252" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="455" y="210" class="green">r_i</text>
+  <text x="660" y="315" text-anchor="middle" class="small">u_i = i_b·r_be，u_o = -β·i_b·(R_C // R_L)  ⇒  A_u = -β·R_L' / r_be，r_i = R_B // r_be，r_o = R_C</text>
+</svg>
