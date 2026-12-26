@@ -154,9 +154,20 @@
     "showEmojis": true,
     "fontSize": null
   },
-  "savedSessions": [],
+  "savedSessions": [
+    {
+      "sessionId": "5a6ff0a2-31e7-444e-9ff8-52aac2a0b9ec",
+      "agentId": "antigravity-cli",
+      "cwd": "/home/ayanamiu/文档/obsidian/电工学下册-速通",
+      "title": "做方法整理笔记",
+      "createdAt": "2026-12-26T08:06:39.173Z",
+      "updatedAt": "2026-12-26T08:06:39.175Z"
+    }
+  ],
   "lastUsedModels": {},
-  "lastUsedModes": {},
+  "lastUsedModes": {
+    "antigravity-cli": "auto"
+  },
   "lastUsedConfigOptions": {},
   "sessionHistoryFilters": {
     "currentVaultOnly": true,

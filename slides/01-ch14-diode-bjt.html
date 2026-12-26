@@ -3,140 +3,434 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>第14章 二极管和晶体管 · 交互精讲</title>
+  <title>第14章 二极管和晶体管 · 交互精讲版（16页）</title>
   <link rel="stylesheet" href="assets-style.css">
 </head>
-<body data-deck-id="ch14" data-deck-title="第14章 二极管和晶体管" data-next-deck="02-ch15-amp.html" data-next-label="第15章 基本放大电路">
+<body data-deck-id="ch14" data-deck-title="第14章 二极管和晶体管（精讲版）" data-next-deck="02-ch15-amp.html" data-next-label="第15章 基本放大电路">
 <div class="slide-stage">
 
   <!-- Slide 1: Cover -->
-  <section class="slide cover" data-title="封面与本章地图">
-    <span class="slide-kicker">第一篇 · 模拟电子技术 · 第 14 章</span>
+  <section class="slide cover" data-title="封面与本章精讲地图">
+    <span class="slide-kicker">第一篇 · 模拟电子技术 · 第 14 章 · 交互精讲版</span>
     <h1>二极管和晶体管</h1>
-    <p class="slide-lead">模电的“地基章”：不用背半导体物理，你只需要搞懂两个零件的脾气——<strong>单行道阀门（二极管）</strong>和<strong>水流调节阀（三极管）</strong>。</p>
+    <p class="slide-lead">这一次不赶时间、不跳步：从<strong>“为什么掺杂了还电中性”</strong>开始，用 <strong>5 个可拖动滑块的交互实验台</strong> 和 <strong>逐行 KVL/KCL 推导</strong>，把二极管、稳压管和三极管彻底摸透。</p>
     <div class="cover-meta">
-      <span class="pill">重要度：⭐⭐⭐（基础必考）</span>
-      <span class="pill">考试题型：概念选填 + 钳位计算 + 三态判别</span>
-      <span class="pill">预计用时：25 分钟</span>
+      <span class="pill">页数：16 页（原 9 页升级精讲）</span>
+      <span class="pill">交互实验室：5 个实时模拟</span>
+      <span class="pill">重要度：⭐⭐⭐（模电地基必考）</span>
+      <span class="pill">预计用时：40～50 分钟</span>
     </div>
     <div class="cover-roadmap">
-      <div class="roadmap-item"><strong>第 2 页</strong>N 型 / P 型半导体 &amp; PN 结</div>
-      <div class="roadmap-item"><strong>第 3 页</strong>二极管 &amp; 稳压管脾气表</div>
-      <div class="roadmap-item"><strong>第 4 页</strong>万能 SOP：断开假设法</div>
-      <div class="roadmap-item"><strong>第 5 页</strong>例题 1：双二极管钳位（含陷阱）</div>
-      <div class="roadmap-item"><strong>第 6 页</strong>例题 2：稳压管限流电阻验算</div>
-      <div class="roadmap-item"><strong>第 7-8 页</strong>三极管三个工作区 &amp; 秒判口诀</div>
-      <div class="roadmap-item"><strong>第 9 页</strong>例题 3：三极管三态看图秒杀</div>
+      <div class="roadmap-item"><strong>第 2-3 页 · 底层原理</strong>半导体共价键 + PN 结动态滑块实验</div>
+      <div class="roadmap-item"><strong>第 4-6 页 · 二极管/稳压管</strong>伏安特性曲线 + 模型实验 + 稳压管 3 态</div>
+      <div class="roadmap-item"><strong>第 7-9 页 · 钳位专题</strong>断开假设法 + 例题 1 不跳步 + 钳位模拟器</div>
+      <div class="roadmap-item"><strong>第 10-11 页 · 稳压专题</strong>例题 2 限流验算 + 空载烧毁模拟器</div>
+      <div class="roadmap-item"><strong>第 12-13 页 · BJT 原理</strong>电流放大物理直觉 + 3 工作区 &amp; 识脚</div>
+      <div class="roadmap-item"><strong>第 14-16 页 · 三态实战</strong>代数 SOP + 实验台 + 例题 3 全解</div>
     </div>
     <div class="speaker-notes-data">
-      <div class="say">欢迎来到第一讲！很多同学一打开模电就被“空穴、耗尽层、本征激发”劝退了，其实期末考试根本不考那些复杂的物理推导。</div>
-      <p>这一章你只要牢牢抓住 <strong>3 件事</strong>就能拿满分：</p>
-      <p>1. 会用「断开假设法」判断几只二极管谁导通、谁截止；<br>2. 会算稳压管电路里流过稳压管的电流 <span class="f">I<sub>Z</sub></span>，别让它烧掉；<br>3. 看到三极管电路，会秒判它是「截止、放大、还是饱和」。</p>
-      <p>准备好了就按 <strong>右方向键 →</strong> 或点右下角「下一页」，猫猫带你慢慢拆！</p>
+      <div class="say">欢迎来到升级后的<strong>第 14 章精讲版</strong>！这次猫猫把每一处“以前一笔带过”的地方都彻底掰开揉碎了：</div>
+      <p>• <strong>原理更细</strong>：画出硅原子的共价键和三极管的三个区，告诉你<em>为什么</em>会这样，而不只是让你背结论；<br>
+         • <strong>推导不跳步</strong>：每道题都把 KVL、KCL、单位换算（V / kΩ = mA）一步步写全；<br>
+         • <strong>5 个交互实验台</strong>：第 3、5、9、11、15 页都能亲手拖滑块、断电阻、改电压，直接看电路状态怎么翻转！</p>
+      <p>建议先开着右侧「逐字讲解」边看边点，遇到带 <code>.step-item</code> 的例题可以按 <strong>空格 / 右方向键</strong> 一步步推演。</p>
     </div>
   </section>
 
-  <!-- Slide 2: Semiconductor & PN Junction -->
-  <section class="slide" data-title="半导体与 PN 结（说人话版）">
-    <span class="slide-kicker">核心概念 1 / 3</span>
-    <h2>半导体与 PN 结：记住“单行道”就行</h2>
-    <div class="cols-2">
+  <!-- Slide 2: Semiconductor Lattice & Neutrality -->
+  <section class="slide" data-title="半导体底层原理：为什么掺杂后仍电中性？">
+    <span class="slide-kicker">物理直觉 1 / 4 · 半导体</span>
+    <h2>从零理解半导体：为什么掺了 5 价磷还是电中性？</h2>
+    <div class="cols-2-wide-left">
+      <div class="lab-svg-wrap">
+        <svg viewBox="0 0 600 220" aria-label="本征、N型和P型硅晶体共价键示意图">
+          <!-- Intrinsic -->
+          <rect x="8" y="10" width="184" height="198" rx="12" fill="#f8f7f3" stroke="#dfd9ce"/>
+          <text x="100" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2428">本征硅（纯净 4 价）</text>
+          <g stroke="#b8c0c4" stroke-width="2">
+            <line x1="100" y1="68" x2="100" y2="115"/><line x1="100" y1="115" x2="100" y2="162"/>
+            <line x1="53" y1="115" x2="100" y2="115"/><line x1="100" y1="115" x2="147" y2="115"/>
+          </g>
+          <circle cx="100" cy="68" r="14" fill="#e6ecef" stroke="#7d8a92"/>
+          <text x="100" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="100" cy="162" r="14" fill="#e6ecef" stroke="#7d8a92"/>
+          <text x="100" y="167" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="53" cy="115" r="14" fill="#e6ecef" stroke="#7d8a92"/>
+          <text x="53" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="147" cy="115" r="14" fill="#e6ecef" stroke="#7d8a92"/>
+          <text x="147" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="100" cy="115" r="17" fill="#d9ebe7" stroke="#24685e" stroke-width="1.8"/>
+          <text x="100" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5249">+4</text>
+          <circle cx="96" cy="91" r="3.5" fill="#2563a6"/><circle cx="104" cy="91" r="3.5" fill="#2563a6"/>
+          <circle cx="96" cy="139" r="3.5" fill="#2563a6"/><circle cx="104" cy="139" r="3.5" fill="#2563a6"/>
+          <circle cx="76" cy="111" r="3.5" fill="#2563a6"/><circle cx="76" cy="119" r="3.5" fill="#2563a6"/>
+          <circle cx="124" cy="111" r="3.5" fill="#2563a6"/><circle cx="124" cy="119" r="3.5" fill="#2563a6"/>
+          <text x="100" y="196" text-anchor="middle" font-size="11.5" fill="#4e5963">电子数 = 空穴数（很少）</text>
+
+          <!-- N-type -->
+          <rect x="208" y="10" width="184" height="198" rx="12" fill="#eef4fb" stroke="#c3d7ee"/>
+          <text x="300" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1e4f88">N 型（掺 5 价磷 P）</text>
+          <g stroke="#9ab4d0" stroke-width="2">
+            <line x1="300" y1="68" x2="300" y2="115"/><line x1="300" y1="115" x2="300" y2="162"/>
+            <line x1="253" y1="115" x2="300" y2="115"/><line x1="300" y1="115" x2="347" y2="115"/>
+          </g>
+          <circle cx="300" cy="68" r="14" fill="#e6ecef" stroke="#7d8a92"/><text x="300" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="300" cy="162" r="14" fill="#e6ecef" stroke="#7d8a92"/><text x="300" y="167" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="253" cy="115" r="14" fill="#e6ecef" stroke="#7d8a92"/><text x="253" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="347" cy="115" r="14" fill="#e6ecef" stroke="#7d8a92"/><text x="347" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="300" cy="115" r="17" fill="#d3e6fc" stroke="#2563a6" stroke-width="1.8"/>
+          <text x="300" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#1e4f88">P +5</text>
+          <circle cx="296" cy="91" r="3.5" fill="#2563a6"/><circle cx="304" cy="91" r="3.5" fill="#2563a6"/>
+          <circle cx="296" cy="139" r="3.5" fill="#2563a6"/><circle cx="304" cy="139" r="3.5" fill="#2563a6"/>
+          <circle cx="276" cy="111" r="3.5" fill="#2563a6"/><circle cx="276" cy="119" r="3.5" fill="#2563a6"/>
+          <circle cx="324" cy="111" r="3.5" fill="#2563a6"/><circle cx="324" cy="119" r="3.5" fill="#2563a6"/>
+          <!-- extra free electron -->
+          <circle cx="337" cy="80" r="7" fill="#2563a6"/>
+          <text x="337" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">−</text>
+          <path d="M 317 100 Q 326 91 331 86" fill="none" stroke="#2563a6" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="348" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#2563a6">多出自由电子</text>
+          <text x="300" y="196" text-anchor="middle" font-size="11.5" fill="#1e4f88">核多 1 个正，外面多 1 个负</text>
+
+          <!-- P-type -->
+          <rect x="408" y="10" width="184" height="198" rx="12" fill="#fdf4e7" stroke="#ecd2ac"/>
+          <text x="500" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#9f5212">P 型（掺 3 价硼 B）</text>
+          <g stroke="#d4b58d" stroke-width="2">
+            <line x1="500" y1="68" x2="500" y2="115"/><line x1="500" y1="115" x2="500" y2="162"/>
+            <line x1="453" y1="115" x2="500" y2="115"/><line x1="500" y1="115" x2="547" y2="115"/>
+          </g>
+          <circle cx="500" cy="68" r="14" fill="#e6ecef" stroke="#7d8a92"/><text x="500" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="500" cy="162" r="14" fill="#e6ecef" stroke="#7d8a92"/><text x="500" y="167" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="453" cy="115" r="14" fill="#e6ecef" stroke="#7d8a92"/><text x="453" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="547" cy="115" r="14" fill="#e6ecef" stroke="#7d8a92"/><text x="547" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#3a454d">Si</text>
+          <circle cx="500" cy="115" r="17" fill="#fbe4c5" stroke="#c96f28" stroke-width="1.8"/>
+          <text x="500" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#9f5212">B +3</text>
+          <circle cx="496" cy="91" r="3.5" fill="#c96f28"/><circle cx="504" cy="91" r="3.5" fill="#c96f28"/>
+          <circle cx="496" cy="139" r="3.5" fill="#c96f28"/><circle cx="504" cy="139" r="3.5" fill="#c96f28"/>
+          <circle cx="476" cy="111" r="3.5" fill="#c96f28"/><circle cx="476" cy="119" r="3.5" fill="#c96f28"/>
+          <circle cx="524" cy="111" r="3.5" fill="#c96f28"/>
+          <!-- hole -->
+          <circle cx="524" cy="119" r="5.5" fill="#fff" stroke="#c96f28" stroke-width="2"/>
+          <text x="551" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#9f5212">缺 1 电子 = 空穴</text>
+          <path d="M 527 113 L 543 96" fill="none" stroke="#c96f28" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="500" y="196" text-anchor="middle" font-size="11.5" fill="#9f5212">核少 1 个正，外面少 1 个负</text>
+        </svg>
+      </div>
       <div class="card">
-        <div class="card-title">🧪 三种半导体对照（选填常考）</div>
+        <div class="card-title">📋 概念账本（正负电荷永远抵消！）</div>
         <table class="nice">
-          <thead><tr><th>类型</th><th>掺了什么</th><th>多子（主力军）</th><th>电性</th></tr></thead>
+          <thead><tr><th>类型</th><th>多子</th><th>少子</th><th>整体电性</th></tr></thead>
           <tbody>
-            <tr><td><strong>本征</strong></td><td>纯净无杂质</td><td>自由电子 = 空穴</td><td>电中性</td></tr>
-            <tr><td><strong>N 型</strong></td><td>5 价（磷/砷）</td><td><strong>自由电子</strong></td><td><strong>仍电中性！</strong></td></tr>
-            <tr><td><strong>P 型</strong></td><td>3 价（硼/镓）</td><td><strong>空穴</strong></td><td><strong>仍电中性！</strong></td></tr>
+            <tr><td><strong>本征</strong></td><td>电子 = 空穴</td><td>—</td><td><strong>电中性</strong></td></tr>
+            <tr><td><strong>N 型</strong></td><td>自由电子</td><td>空穴</td><td><strong>电中性！</strong></td></tr>
+            <tr><td><strong>P 型</strong></td><td>空穴</td><td>自由电子</td><td><strong>电中性！</strong></td></tr>
           </tbody>
         </table>
-        <div class="trap-box">
-          <strong>⚠️ 期末高频坑：</strong>N 型半导体带负电吗？<strong>错！</strong>它只是“能跑的自由电子多”，原子核里的正电荷也一样多，整体永远是<strong>电中性</strong>！
-        </div>
-      </div>
-      <div class="card tint">
-        <div class="card-title">🚪 PN 结 = 单向导电的门</div>
-        <ul>
-          <li><strong>正偏（P 接高，N 接低）</strong>：门被推开！内电场<strong>削弱</strong>，耗尽层<strong>变窄</strong> → <strong>导通</strong>。</li>
-          <li><strong>反偏（P 接低，N 接高）</strong>：门被顶死！内电场<strong>增强</strong>，耗尽层<strong>变宽</strong> → <strong>截止</strong>。</li>
-        </ul>
         <div class="analogy-box">
-          <strong>🐱 说人话比喻：</strong>把 PN 结想象成地铁里的<strong>单向闸机</strong>。你顺着箭头走（正偏），闸机哗地打开随便过；你想逆着走（反偏），闸机纹丝不动把你挡在外面。
+          <strong>🐱 为什么叫“空穴”会导电？</strong><br>
+          想象一排坐满人的电影院，最右边有个<strong>空座位</strong>（空穴）。旁边的人往右挪一格，空位就跑到了左边！人（电子）往右挪，看起来就像<strong>空座位（正电荷）在往左移动</strong>。
         </div>
       </div>
     </div>
+    <div class="trap-box">
+      <strong>⚠️ 选填高频 2 大坑：</strong>① <strong>温度升高</strong>时，共价键断裂增加，本征激发变强 → <strong>少子浓度成倍飙升</strong>（这是三极管温漂的根源！），多子几乎不变。② <strong>离子不能跑！</strong>磷原子失去 1 个电子后变成<strong>不能动弹的正离子</strong>（固定在晶格里），硼原子抢来 1 个电子变成<strong>不能动弹的负离子</strong>。
+    </div>
     <div class="quiz">
-      <div class="quiz-q">🎯 小测一下：把 3 价的硼掺进硅里得到 P 型半导体，这块半导体整体带什么电？</div>
+      <div class="quiz-q">🎯 小测：N 型半导体里的“多子”和“少子”分别是什么？温度升高时谁变化最明显？</div>
       <div class="quiz-opts">
-        <button class="quiz-opt" data-correct="false" data-explain="空穴多只是导电的“空位”多，硼原子本身是电中性的，掺进去不会凭空带电。">带正电</button>
-        <button class="quiz-opt" data-correct="false" data-explain="自由电子很少的是 P 型，而且不管哪种半导体，整体正负电荷总数永远相等。">带负电</button>
-        <button class="quiz-opt" data-correct="true" data-explain="完全正确！这是选择题头号陷阱：P 型和 N 型整体都是电中性！">电中性（不带电）</button>
+        <button class="quiz-opt" data-correct="false" data-explain="多子本来就很多（靠掺杂提供），温度升高新增的电子只占零头，变化极小。">多子电子，温度升高多子剧增</button>
+        <button class="quiz-opt" data-correct="true" data-explain="满分！掺杂决定多子，温度决定少子。N 型少子是空穴，基数极小，温度一升就会成倍增加！">多子电子、少子空穴，温度升高少子剧增</button>
+        <button class="quiz-opt" data-correct="false" data-explain="N 型（Negative）掺 5 价磷，多出来的是自由电子，不是空穴。">多子空穴、少子电子，温度升高少子剧增</button>
       </div>
       <div class="quiz-feedback"></div>
     </div>
     <div class="speaker-notes-data">
-      <div class="say">这一页你不需要记什么是共价键，只要记住一句话：<strong>N = Negative（电子多），P = Positive（空穴多）</strong>，但两块料本身都是电中性的！</div>
-      <p class="qa-q">Q：老师常问“正偏时耗尽层变宽还是变窄”怎么记？</p>
-      <p class="qa-a">你就想：<strong>耗尽层 = 挡路的门槛</strong>。导通就是路通了，门槛当然要<strong>变窄</strong>、内电场<strong>削弱</strong>！反过来截止就是门槛堵得死死的，耗尽层<strong>变宽</strong>、内电场<strong>增强</strong>。是不是一下就记住了？</p>
+      <div class="say">很多同学死记“N 型带负电吗？答：不带”，但心里一直犯嘀咕：不是多了自由电子吗？怎么不带负电？</div>
+      <p>看左图就全明白了！你往硅晶体里塞进去的是一颗<strong>完整的磷原子</strong>（核里有 5 个价正电荷，核外有 5 个价电子）。它拿 4 个电子和旁边硅手拉手，第 5 个电子游荡出去了——<strong>磷原子核自己还多了 +1 呢</strong>！总电荷依然是 +5 − 5 = 0！</p>
+      <p><strong>为什么必须强调“少子怕热”？</strong>因为第 15 章讲放大电路为什么会“静态工作点 Q 漂移”，罪魁祸首就是温度一高，少子暴增，导致反向漏电流和 β 一起变大！</p>
     </div>
   </section>
 
-  <!-- Slide 3: Diode & Zener -->
-  <section class="slide" data-title="二极管与稳压管脾气表">
-    <span class="slide-kicker">核心概念 2 / 3</span>
-    <h2>普通二极管 vs 稳压二极管</h2>
-    <div class="cols-2">
-      <div class="card">
-        <div class="card-title">▶| 普通二极管（只让正向过）</div>
-        <p>做题时先看题目说没说“<strong>理想二极管</strong>”：</p>
-        <ul>
-          <li><strong>理想管</strong>：正向导通压降 <span class="f">U<sub>D</sub> = 0 V</span>（直接画成一根导线！）；反偏时相当于<strong>断线开路</strong>。</li>
-          <li><strong>硅管</strong>（最常用）：死区 0.5 V，导通压降 <span class="f">U<sub>D</sub> ≈ 0.7 V</span>。</li>
-          <li><strong>锗管</strong>：死区 0.1 V，导通压降 <span class="f">U<sub>D</sub> ≈ 0.3 V</span>。</li>
-        </ul>
-        <div class="analogy-box">
-          <strong>🐱 记法：</strong>三角形箭头指的方向就是电流允许通过的方向；前面的竖杠像一堵墙，电流从竖杠那头撞过来会被挡住。
+  <!-- Slide 3: Interactive PN Junction Lab -->
+  <section class="slide" data-title="PN 结单向导电性（交互实验）">
+    <span class="slide-kicker">物理直觉 2 / 4 · 交互实验室 ①</span>
+    <h2>PN 结为什么是“单行道”？拖动电压亲自看！</h2>
+    <div class="lab-box">
+      <div class="lab-header">
+        <span class="lab-title">🧪 PN 结耗尽层动态模拟（P 区接左，N 区接右）</span>
+        <div class="lab-toolbar">
+          <button class="lab-btn" data-pn-preset="-2.5">反偏 −2.5 V</button>
+          <button class="lab-btn" data-pn-preset="0">零偏 0 V</button>
+          <button class="lab-btn" data-pn-preset="0.3">正偏未通 0.3 V</button>
+          <button class="lab-btn active" data-pn-preset="0.7">正偏导通 0.7 V</button>
         </div>
       </div>
-      <div class="card warm">
-        <div class="card-title">⚡ 稳压二极管 D<sub>Z</sub>（反着接才稳压！）</div>
-        <p>稳压管有<strong>三种可能状态</strong>，看它两端电压怎么加：</p>
+      <div class="lab-svg-wrap">
+        <svg id="pn-svg" viewBox="0 0 680 185" aria-label="PN结耗尽层交互演示图">
+          <!-- Battery wires -->
+          <path d="M 100 92 L 42 92 L 42 162 L 638 162 L 638 92 L 580 92" fill="none" stroke="#4e5963" stroke-width="2.5"/>
+          <rect x="295" y="148" width="90" height="28" rx="6" fill="#fff" stroke="#cbd5d1"/>
+          <text id="pn-batt-text" x="340" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#24685e">U = +0.7 V (正偏)</text>
+          <!-- P region -->
+          <rect x="100" y="42" width="240" height="100" rx="6" fill="#fbead8" stroke="#c96f28" stroke-width="2"/>
+          <text x="160" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#9f5212">P 区（多子：空穴）</text>
+          <!-- N region -->
+          <rect x="340" y="42" width="240" height="100" rx="6" fill="#e2edf8" stroke="#2563a6" stroke-width="2"/>
+          <text x="520" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#1e4f88">N 区（多子：电子）</text>
+          <!-- Depletion layer -->
+          <rect id="pn-depl-rect" x="315" y="44" width="50" height="96" fill="#ece8df" stroke="#8a8478" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <text id="pn-depl-label" x="340" y="29" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5e5a52">耗尽层宽度：很窄（门槛被推开了！）</text>
+          <!-- Fixed ions inside depletion -->
+          <g id="pn-ions"></g>
+          <!-- Internal E-field arrow (points N -> P, i.e., left) -->
+          <line id="pn-eint-line" x1="365" y1="92" x2="315" y2="92" stroke="#b83b3b" stroke-width="3"/>
+          <polygon id="pn-eint-head" points="310,92 320,86 320,98" fill="#b83b3b"/>
+          <text x="340" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#b83b3b">内电场 ← (由N指向P)</text>
+          <!-- External E-field arrow -->
+          <line id="pn-eext-line" x1="250" y1="78" x2="430" y2="78" stroke="#24685e" stroke-width="2.5" stroke-dasharray="6,3"/>
+          <polygon id="pn-eext-head" points="435,78 424,72 424,84" fill="#24685e"/>
+          <text id="pn-eext-text" x="340" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#24685e">外电场 →（抵消内电场）</text>
+          <!-- Current flow indicator -->
+          <text id="pn-curr-text" x="595" y="30" text-anchor="end" font-size="12.5" font-weight="700" fill="#24685e">✅ 正向电流导通！</text>
+        </svg>
+      </div>
+      <div class="lab-controls">
+        <div class="lab-slider-row">
+          <label for="pn-voltage">外加电压 U<sub>PN</sub></label>
+          <input type="range" id="pn-voltage" min="-3" max="1" step="0.1" value="0.7">
+          <span class="lab-val" id="pn-voltage-val">+0.7 V</span>
+        </div>
+      </div>
+      <div class="lab-metrics">
+        <div class="metric-card" id="pn-card-state">
+          <span class="metric-label">PN 结状态</span>
+          <span class="metric-value" id="pn-state-val">正向导通</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">耗尽层宽度</span>
+          <span class="metric-value" id="pn-width-val">变窄 ↓</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">内电场强度</span>
+          <span class="metric-value" id="pn-field-val">削弱 ↓</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">主导运动</span>
+          <span class="metric-value" id="pn-motion-val">多子扩散导通</span>
+        </div>
+      </div>
+    </div>
+    <div class="cols-2" style="margin-top:12px;">
+      <div class="card">
+        <div class="card-title">1️⃣ 零偏时怎么“自己长出门槛”？</div>
+        <p style="font-size:14px;">刚把 P 和 N 贴在一起时，N 的电子往 P 跑（扩散），P 的空穴往 N 跑。交界处留下<strong>带正电的磷离子</strong>和<strong>带负电的硼离子</strong>（搬不走），形成<strong>内电场（N → P）</strong>挡住大家继续跑，平衡后这片没自由电荷的空地就叫<strong>耗尽层（空间电荷区）</strong>。</p>
+      </div>
+      <div class="card tint">
+        <div class="card-title">2️⃣ 一句话死记正偏 / 反偏</div>
+        <p style="font-size:14px;">• <strong>正偏（P 高 N 低）</strong>：外电场与内电场<strong>方向相反</strong> → 门槛变窄、内电场削弱 → <strong>导通！</strong><br>
+        • <strong>反偏（P 低 N 高）</strong>：外电场与内电场<strong>方向相同</strong> → 门槛变宽、内电场增强 → <strong>截止！</strong>（只剩极小的少子漂移电流）</p>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">试着把上面的滑块从 <strong>−2.5 V</strong> 一路拖到 <strong>+0.8 V</strong>！亲眼看一下灰色那块“耗尽层门槛”是怎么从宽得堵死，一步步被挤薄推开的。</div>
+      <p><strong>考试最常考的填空 4 件套：</strong></p>
+      <p>1. 正偏 = <strong>多子扩散</strong>占优，反偏 = <strong>少子漂移</strong>占优；<br>
+         2. 正偏：内电场<strong>削弱</strong>，耗尽层<strong>变窄</strong>；<br>
+         3. 反偏：内电场<strong>增强</strong>，耗尽层<strong>变宽</strong>；<br>
+         4. 为什么 0.3 V 硅管还不导通？因为硅的内建门槛约 <strong>0.5 V</strong>（死区），外加电压还没顶过门槛呢！</p>
+    </div>
+  </section>
+
+  <!-- Slide 4: Diode V-I Characteristic & 3 Models -->
+  <section class="slide" data-title="二极管的伏安特性与 3 种等效模型">
+    <span class="slide-kicker">核心概念 1 / 4 · 二极管</span>
+    <h2>普通二极管：从真实曲线到 3 种解题模型</h2>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">📈 真实伏安特性（4 个区段）</div>
+        <ol style="font-size:14.5px;line-height:1.75;">
+          <li><strong>正向死区</strong>（<span class="f">0 &lt; U &lt; U<sub>th</sub></span>）：电压还没顶过门槛（硅 <strong>0.5 V</strong>、锗 <strong>0.1 V</strong>），电流几乎为 0。</li>
+          <li><strong>正向导通区</strong>（<span class="f">U ≥ U<sub>导通</sub></span>）：电流垂直起飞！压降几乎被锁死在 <strong>硅 0.7 V / 锗 0.3 V</strong>（这就是为什么叫“稳压钳位”）。</li>
+          <li><strong>反向截止区</strong>（<span class="f">−U<sub>BR</sub> &lt; U &lt; 0</span>）：只有极其微弱的<strong>反向饱和电流 I<sub>S</sub></strong>（少子漂移形成，μA 级甚至 nA 级），做题直接当 <strong>0（断路）</strong>。</li>
+          <li><strong>反向击穿区</strong>（<span class="f">U ≤ −U<sub>BR</sub></span>）：反向电压过大把结击穿，电流急剧飙升！普通管会烧，但<strong>稳压管就专门工作在这里！</strong></li>
+        </ol>
+      </div>
+      <div class="card tint">
+        <div class="card-title">🧰 考场常用 3 种等效模型（怎么选？）</div>
         <table class="nice">
-          <thead><tr><th>外加电压情况</th><th>稳压管工作状态</th><th>等效成什么</th></tr></thead>
+          <thead><tr><th>模型名称</th><th>导通等效成</th><th>截止等效成</th><th>什么时候用</th></tr></thead>
           <tbody>
-            <tr><td><strong>反向，且 |U| ≥ U<sub>Z</sub></strong></td><td><strong>正常稳压击穿</strong></td><td>稳压值 <strong>U<sub>Z</sub></strong> 的电池</td></tr>
-            <tr><td>反向，但 |U| &lt; U<sub>Z</sub></td><td>未击穿截止</td><td>断线（开路）</td></tr>
-            <tr><td><strong>正向导通</strong></td><td>和普通管一样</td><td>0.7 V（硅管）</td></tr>
+            <tr>
+              <td><strong>理想模型</strong></td>
+              <td><strong>一根导线</strong><br><span class="f">U<sub>D</sub> = 0 V</span></td>
+              <td>断线开路</td>
+              <td>题目写“理想二极管 / 忽略压降”</td>
+            </tr>
+            <tr>
+              <td><strong>恒压降模型</strong></td>
+              <td><strong>电池 0.7 V</strong>（硅）<br>或 <strong>0.3 V</strong>（锗）</td>
+              <td>断线开路</td>
+              <td>题目写“硅管 U<sub>D</sub> = 0.7 V”或电源电压较低时</td>
+            </tr>
+            <tr>
+              <td><strong>折线模型</strong></td>
+              <td>0.7 V + 小电阻 r<sub>D</sub></td>
+              <td>断线开路</td>
+              <td>电工学教材一般<strong>不考</strong>，了解即可</td>
+            </tr>
           </tbody>
         </table>
         <div class="trap-box">
-          <strong>⚠️ 命根子规则：</strong>稳压管正常稳压时，<strong>必须反接</strong>（阴极接高电位），并且电路里<strong>必须串联限流电阻 R</strong>，否则电流飙升会直接烧毁！
+          <strong>⚠️ 审题第一秒必看：</strong>题目说“理想管”就别乱减 0.7 V；题目说“硅二极管”就必须扣掉 0.7 V！电源只有 2～3 V 时，0.7 V 的误差非常大。
+        </div>
+      </div>
+    </div>
+    <div class="analogy-box">
+      <strong>🐱 一句话区分硅管与锗管：</strong><strong>硅管门槛高（0.5 V 死区 / 0.7 V 导通），漏电少耐高温（最常用）；锗管门槛低（0.1 V 死区 / 0.3 V 导通），怕热容易漏电。</strong>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">做计算题时，我们从来不会拿指数公式 <span class="f">i = I<sub>S</sub>(e<sup>u/U<sub>T</sub></sup> − 1)</span> 去硬算！考试永远是用“理想”或“恒压降”这两个简化模型。</div>
+      <p>记住一个极简画法：一旦你判定二极管<strong>导通</strong>了——<br>
+         • 理想管 → 擦掉三角形，画一根<strong>纯导线</strong>；<br>
+         • 硅管 → 擦掉三角形，画一个 <strong>0.7 V 小电池</strong>（阳极接正极 +，阴极接负极 −）。</p>
+      <p>一旦判定它<strong>截止</strong>了 → 直接拿橡皮擦掉，留一个<strong>缺口（开路）</strong>。</p>
+    </div>
+  </section>
+
+  <!-- Slide 5: Interactive V-I Curve Lab -->
+  <section class="slide" data-title="伏安特性交互实验室（理想/硅/锗/稳压）">
+    <span class="slide-kicker">核心概念 1 / 4 · 交互实验室 ②</span>
+    <h2>伏安特性曲线：亲眼看工作点怎么沿曲线滑行</h2>
+    <div class="lab-box">
+      <div class="lab-header">
+        <span class="lab-title">📊 选择二极管模型并拖动外加电压 U<sub>AK</sub></span>
+        <div class="lab-toolbar" id="vi-model-btns">
+          <button class="lab-btn active" data-vi-model="si">硅管（0.7 V）</button>
+          <button class="lab-btn" data-vi-model="ge">锗管（0.3 V）</button>
+          <button class="lab-btn" data-vi-model="ideal">理想管（0 V）</button>
+          <button class="lab-btn warn" data-vi-model="zener">稳压管（U<sub>Z</sub> = 4 V）</button>
+        </div>
+      </div>
+      <div class="cols-2-wide-left" style="align-items:center;">
+        <div class="lab-svg-wrap">
+          <svg id="vi-svg" viewBox="0 0 420 250" aria-label="二极管伏安特性曲线">
+            <!-- Grid -->
+            <g stroke="#efece5" stroke-width="1">
+              <line x1="40" y1="45" x2="395" y2="45"/><line x1="40" y1="90" x2="395" y2="90"/>
+              <line x1="40" y1="180" x2="395" y2="180"/><line x1="40" y1="220" x2="395" y2="220"/>
+              <line x1="100" y1="20" x2="100" y2="230"/><line x1="160" y1="20" x2="160" y2="230"/>
+              <line x1="220" y1="20" x2="220" y2="230"/><line x1="340" y1="20" x2="340" y2="230"/>
+            </g>
+            <!-- Axes (origin at x=280, y=135) -->
+            <line x1="30" y1="135" x2="402" y2="135" stroke="#4e5963" stroke-width="2"/>
+            <polygon points="406,135 397,130 397,140" fill="#4e5963"/>
+            <line x1="280" y1="236" x2="280" y2="16" stroke="#4e5963" stroke-width="2"/>
+            <polygon points="280,12 275,21 285,21" fill="#4e5963"/>
+            <text x="398" y="152" text-anchor="end" font-size="12" font-weight="700" fill="#4e5963">U (V)</text>
+            <text x="290" y="24" font-size="12" font-weight="700" fill="#4e5963">I (mA)</text>
+            <text x="272" y="150" text-anchor="end" font-size="11" fill="#76808a">0</text>
+            <text x="220" y="150" text-anchor="middle" font-size="10.5" fill="#76808a">−2</text>
+            <text x="160" y="150" text-anchor="middle" font-size="10.5" fill="#76808a">−4</text>
+            <text x="100" y="150" text-anchor="middle" font-size="10.5" fill="#76808a">−6</text>
+            <text x="340" y="150" text-anchor="middle" font-size="10.5" fill="#76808a">+2</text>
+            <!-- Characteristic curve -->
+            <path id="vi-curve" d="" fill="none" stroke="#24685e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- Guide lines -->
+            <line id="vi-gx" x1="280" y1="135" x2="280" y2="135" stroke="#c96f28" stroke-dasharray="4,3" stroke-width="1.5"/>
+            <line id="vi-gy" x1="280" y1="135" x2="280" y2="135" stroke="#c96f28" stroke-dasharray="4,3" stroke-width="1.5"/>
+            <!-- Operating point -->
+            <circle id="vi-dot" cx="280" cy="135" r="7" fill="#c96f28" stroke="#fff" stroke-width="2.5"/>
+            <text id="vi-note" x="50" y="38" font-size="12" font-weight="700" fill="#24685e">串联限流电阻 200 Ω，电源 E 可调</text>
+          </svg>
+        </div>
+        <div>
+          <div class="lab-slider-row" style="grid-template-columns: 105px minmax(0,1fr) 68px;">
+            <label for="vi-supply">电源 E</label>
+            <input type="range" id="vi-supply" min="-6" max="3" step="0.1" value="1.5">
+            <span class="lab-val" id="vi-supply-val">+1.5 V</span>
+          </div>
+          <div class="lab-metrics">
+            <div class="metric-card" id="vi-state-card">
+              <span class="metric-label">当前工作区</span>
+              <span class="metric-value" id="vi-state-val">正向导通</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">管压降 U<sub>D</sub></span>
+              <span class="metric-value" id="vi-ud-val">+0.70 V</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">回路电流 I<sub>D</sub></span>
+              <span class="metric-value" id="vi-id-val">+4.00 mA</span>
+            </div>
+          </div>
+          <div class="derivation-box" id="vi-eq-box"></div>
         </div>
       </div>
     </div>
     <div class="speaker-notes-data">
-      <div class="say">稳压管就是个“倔强的大坝”！平时反着接，水压不够（不到 <span class="f">U<sub>Z</sub></span>）它死活不开闸；一旦水压冲到 <span class="f">U<sub>Z</sub></span>，它就精准开闸泄洪，把两端电压死死锁在 <span class="f">U<sub>Z</sub></span> 不动。</div>
-      <p><strong>考试最爱坑你两点：</strong></p>
-      <p>1. 忘了先算“稳压管不在的时候，它两端的开路电压够不够 <span class="f">U<sub>Z</sub></span>”。不够的话它根本没击穿，直接开路算！</p>
-      <p>2. 题目把稳压管<strong>正着接</strong>了！那它就是个普通硅二极管，压降只有 0.7 V，千万别傻乎乎代 <span class="f">U<sub>Z</sub></span>！</p>
+      <div class="say">试着切换到<strong>「稳压管（U<sub>Z</sub> = 4 V）」</strong>，然后把电源 E 往左拖到 <strong>−5.5 V</strong>！你会看到橘色小球在 −4 V 的地方猛地掉下去，管压降被死死锁在 <strong>−4.00 V</strong> 不再变大——这就是稳压！</div>
+      <p>再看正向导通：只要串了 200 Ω 电阻，硅管不管你电源加到 +1.5 V 还是 +3.0 V，它的压降永远停在 <strong>+0.70 V</strong>，多出来的电压全被电阻“吃掉”了：<span class="f">I<sub>D</sub> = (E − 0.7) / 200 Ω</span>。</p>
     </div>
   </section>
 
-  <!-- Slide 4: SOP Diode Disconnect -->
-  <section class="slide" data-title="万能方法：断开假设法">
+  <!-- Slide 6: Zener Diode Deep Dive -->
+  <section class="slide" data-title="稳压二极管 3 种工作状态与选型">
+    <span class="slide-kicker">核心概念 2 / 4 · 稳压管</span>
+    <h2>稳压二极管 D<sub>Z</sub>：为什么必须反接、必须串电阻？</h2>
+    <div class="cols-2">
+      <div class="card warm">
+        <div class="card-title">⚡ 稳压管的 3 种可能状态（缺一不可！）</div>
+        <table class="nice">
+          <thead><tr><th>外加电压情况</th><th>工作状态</th><th>等效电路</th></tr></thead>
+          <tbody>
+            <tr><td><strong>反向，且 |U| ≥ U<sub>Z</sub></strong></td><td><strong>正常稳压击穿</strong></td><td>稳压值 <strong>U<sub>Z</sub></strong> 的恒压源</td></tr>
+            <tr><td>反向，且 |U| &lt; U<sub>Z</sub></td><td>未击穿截止</td><td><strong>断线开路</strong>（I<sub>Z</sub> = 0）</td></tr>
+            <tr><td><strong>正向偏置（接反了！）</strong></td><td>普通硅管导通</td><td><strong>0.7 V</strong>（不是 U<sub>Z</sub>！）</td></tr>
+          </tbody>
+        </table>
+        <div class="trap-box">
+          <strong>⚠️ 期末必考阴间题：</strong>如果电路里把一只 <span class="f">U<sub>Z</sub> = 6 V</span> 的稳压管<strong>正着接</strong>了（阳极电位高），输出端电压是多少？答：<strong>0.7 V！</strong>千万别填 6 V！
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🛡️ 稳压管的 2 条“安全红线”</div>
+        <ol style="font-size:14.5px;line-height:1.8;">
+          <li><strong>下限红线 I<sub>Zmin</sub></strong>：电流太小，管子刚蹭到击穿拐点，曲线还没变陡，<strong>稳不住！</strong>（必须保证 <span class="f">I<sub>Z</sub> ≥ I<sub>Zmin</sub></span>）</li>
+          <li><strong>上限红线 I<sub>ZM</sub></strong>：电流太大，功耗 <span class="f">P<sub>Z</sub> = U<sub>Z</sub> · I<sub>Z</sub></span> 超过额定值 <span class="f">P<sub>ZM</sub></span>，<strong>直接过热烧毁！</strong></li>
+        </ol>
+        <div class="eq" style="font-size:16px;">
+          <span class="f">I<sub>ZM</sub></span> = <span class="frac"><span class="num"><span class="f">P<sub>ZM</sub></span></span><span class="den"><span class="f">U<sub>Z</sub></span></span></span> &nbsp;&nbsp; 且必须满足 &nbsp;&nbsp; <strong><span class="f">I<sub>Zmin</sub> ≤ I<sub>Z</sub> ≤ I<sub>ZM</sub></span></strong>
+        </div>
+        <div class="analogy-box" style="margin-top:10px;">
+          <strong>🐱 为什么必须串限流电阻 R？</strong><br>
+          击穿区几乎是竖直的！如果不串 R 直接接一个比 <span class="f">U<sub>Z</sub></span> 大 0.5 V 的电源，根据 <span class="f">I = ΔU / r<sub>Z</sub></span>，电阻几乎为 0，电流会瞬间冲上好几安，稳压管当场冒烟！
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">把稳压管想象成一个“<strong>带安全阀的水坝</strong>”：平时反向电压不到 <span class="f">U<sub>Z</sub></span>，闸门关得死死的（开路）；一旦水位顶到 <span class="f">U<sub>Z</sub></span>，闸门自动泄洪，把水位锁在 <span class="f">U<sub>Z</sub></span> 不动。</div>
+      <p><strong>怎么保证安全？</strong>前面一定要有一根细水管（<strong>限流电阻 R</strong>）控住最大来水量，不然洪水一冲，泄洪闸直接被冲垮（超过 <span class="f">I<sub>ZM</sub></span>）。</p>
+      <p>反过来如果负载电阻 <span class="f">R<sub>L</sub></span> 太小（偷走了太多水），稳压管分不到水，电压掉到 <span class="f">U<sub>Z</sub></span> 以下，闸门就关了，也就失去了稳压作用！</p>
+    </div>
+  </section>
+
+  <!-- Slide 7: SOP Diode Disconnect -->
+  <section class="slide" data-title="万能 SOP ①：断开假设法（3 步 + 原理）">
     <span class="slide-kicker warm">万能解题 SOP · 第 1 招</span>
     <h2>多二极管谁导通？记住“断开假设法”3 步走</h2>
     <div class="cols-2-wide-right">
       <div class="card tint">
-        <div class="card-title">✍️ 看图动笔 3 步</div>
-        <ol>
-          <li><strong>第 1 步（全擦掉算电位）</strong><br>假设图中所有二极管都<strong>断开</strong>，算出每只管子的阳极电位 <span class="f">V<sub>+</sub></span> 和阴极电位 <span class="f">V<sub>−</sub></span>，再算出正向压差 <span class="f">ΔU = V<sub>+</sub> − V<sub>−</sub></span>。</li>
-          <li><strong>第 2 步（压差最大者先导通）</strong><br>
-            • <strong>共阴极</strong>：阳极电位<strong>最高</strong>的那只先导通；<br>
-            • <strong>共阳极</strong>：阴极电位<strong>最低</strong>的那只先导通。<br>
-            把它换成导线（理想管）或 0.7 V（硅管），<strong>锁死公共点电位 V<sub>Y</sub></strong>！</li>
-          <li><strong>第 3 步（回代复核，绝不能省！）</strong><br>用新的 <span class="f">V<sub>Y</sub></span> 回头检查剩下每只管子：只有 <span class="f">V<sub>+</sub> − V<sub>−</sub> &lt; U<sub>导通</sub></span> 才能确认它真的截止！</li>
+        <div class="card-title">✍️ 看图动笔 3 步（严禁凭感觉猜！）</div>
+        <ol style="font-size:14.8px;line-height:1.8;">
+          <li><strong>第 1 步（全部擦掉算开路压差）</strong><br>假设图中所有二极管都<strong>断开</strong>，算出每只管子的阳极电位 <span class="f">V<sub>+</sub></span>、阴极电位 <span class="f">V<sub>−</sub></span>，再算正向压差：
+            <div class="eq" style="margin:6px 0;font-size:15.5px;"><span class="f">ΔU = V<sub>+</sub> − V<sub>−</sub></span></div>
+          </li>
+          <li><strong>第 2 步（压差最大者“先抢跑”钳位）</strong><br>
+            • <strong>共阴极</strong>：阳极电位<strong>最高</strong>的那只先通；<br>
+            • <strong>共阳极</strong>：阴极电位<strong>最低</strong>的那只先通。<br>
+            把它换成导线（理想）或 0.7 V（硅管），<strong>算出新的公共点电位 V<sub>Y</sub>′</strong>！</li>
+          <li><strong>第 3 步（回代复核，绝不能省！）</strong><br>用新的 <span class="f">V<sub>Y</sub>′</span> 回头算其余管子的压差：<br>
+            • 若 <span class="f">ΔU<sub>其余</sub> &lt; U<sub>导通</sub></span> → 确实截止，完工！<br>
+            • 若 <span class="f">ΔU<sub>其余</sub> ≥ U<sub>导通</sub></span> → <strong>它也跟着导通！</strong>（常见于<strong>支路串了电阻</strong>的分压题！）</li>
         </ol>
       </div>
       <figure class="fig tall">
@@ -145,108 +439,301 @@
       </figure>
     </div>
     <div class="speaker-notes-data">
-      <div class="say">遇到两三只二极管挤在一起的题，千万别凭感觉猜！就按右边这张图，当个没有感情的机器走 3 步。</div>
-      <p>为什么第 2 步是“<strong>压差最大的先抢跑</strong>”？你想啊，电源电压是一点点升上去的，最先达到导通门槛的一定是跨在两端压差最大的那只管子。它一导通，就把公共点的电位给“钳死”了，其他管子通常就被顶成反偏，干瞪眼打不开了。</p>
-      <p class="qa-q">Q：那为什么第 3 步不能省？</p>
-      <p class="qa-a">如果二极管支路上<strong>串了电阻</strong>，第一只管导通后电压会分压，公共点没被完全钳死，第二只管就<strong>可能也跟着导通</strong>！下一页的例题 1 右图就是专门练这个陷阱的。</p>
+      <div class="say">为什么第 2 步一定是“<strong>压差最大的先抢跑</strong>”？</div>
+      <p>你可以把通电瞬间想象成<strong>电压从 0 慢慢往上爬</strong>：哪只二极管两端跨的压差最大，它就最先冲过导通门槛（0 V 或 0.7 V），率先导通并把公共点电位“钳住”！</p>
+      <p class="qa-q">Q：如果两只管子压差一模一样大怎么办？</p>
+      <p class="qa-a">那就一起导通，平分总电流（对称电路常见）！</p>
+      <p class="qa-q">Q：什么时候第 3 步复核会“翻车”？</p>
+      <p class="qa-a">就是二极管支路里<strong>串了电阻</strong>的时候！因为电阻要分走一部分压降，第一只管子没能把公共点电位彻底锁死在电源电位上，结果第二只管子也可能达到导通条件！下一页手把手算给你看。</p>
     </div>
   </section>
 
-  <!-- Slide 5: Worked Example 1 (Two Diodes) -->
-  <section class="slide" data-title="例题 1：双二极管钳位（含陷阱）">
+  <!-- Slide 8: Worked Example 1 (No-skip derivation) -->
+  <section class="slide" data-title="例题 1 精讲：双二极管钳位（不跳步）">
     <span class="slide-kicker blue">教材经典例题精讲 · 14.3.4 &amp; 14.3.5</span>
-    <h2>例题 1：双二极管钳位电路计算</h2>
+    <h2>例题 1：双二极管钳位与支路电阻分压陷阱</h2>
     <div class="cols-2-wide-left">
       <div>
         <figure class="fig">
           <img src="../assets/ch14_ex_two_diodes.png" alt="双二极管钳位电路图">
-          <figcaption>左：图 14.04（无支路电阻）｜ 右：图 14.05（串联 1 kΩ 电阻陷阱！）</figcaption>
+          <figcaption>左：图 14.04（共阳极，无支路电阻）｜ 右：图 14.05（共阴极，串联 1 kΩ！）</figcaption>
         </figure>
-        <div class="card" style="margin-top:12px;">
-          <strong>题目（均设理想二极管，导通压降 = 0 V）：</strong><br>
-          ① 左图 14.04：<span class="f">V<sub>A</sub> = +3 V, V<sub>B</sub> = 0 V</span>，求 <span class="f">V<sub>Y</sub></span> 及各管电流；<br>
-          ② 右图 14.05：<span class="f">V<sub>A</sub> = +10 V, V<sub>B</sub> = 0 V</span>，求谁导通？<span class="f">V<sub>Y</sub></span> 等于多少？
+        <div class="card" style="margin-top:10px;font-size:13.8px;">
+          <strong>题目（均设理想管，U<sub>D</sub> = 0 V）：</strong><br>
+          ① <strong>左图 14.04</strong>：<span class="f">V<sub>A</sub> = +3 V, V<sub>B</sub> = 0 V</span>，求 <span class="f">V<sub>Y</sub></span> 及各管电流；<br>
+          ② <strong>右图 14.05</strong>：<span class="f">V<sub>A</sub> = +10 V, V<sub>B</sub> = 0 V</span>，求谁导通与 <span class="f">V<sub>Y</sub></span>；<br>
+          ③ <strong>变式加练</strong>：若右图改为 <span class="f">V<sub>A</sub> = +10 V, V<sub>B</sub> = +9.5 V</span>，又会怎样？
         </div>
       </div>
       <div class="steps-anchor">
         <div class="step-item">
           <span class="step-badge">① 左图·断开算压差</span>
-          阳极公共点 Y 经 3.9 kΩ 接 +12 V，所以 <span class="f">V<sub>+</sub> = +12 V</span>。<br>
-          <span class="f">ΔU<sub>A</sub> = 12 − 3 = 9 V</span>；<span class="f">ΔU<sub>B</sub> = 12 − 0 = 12 V</span>。
+          擦掉 D<sub>A</sub>、D<sub>B</sub> 后电阻 3.9 kΩ 中无电流，压降为 0，故阳极公共点 <span class="f">V<sub>+</sub> = +12 V</span>。<br>
+          <span class="f">ΔU<sub>A</sub> = 12 − 3 = 9 V</span>；<span class="f">ΔU<sub>B</sub> = 12 − 0 = <strong>12 V</strong></span>（最大！）。
         </div>
         <div class="step-item">
-          <span class="step-badge">② 左图·先导通钳位</span>
-          <span class="f">ΔU<sub>B</sub></span> 更大（共阳极，谁阴极低谁先通）→ <strong>D<sub>B</sub> 优先导通！</strong><br>
-          理想管导通直接把 Y 点钳死在 <span class="f"><strong>V<sub>Y</sub> = V<sub>B</sub> = 0 V</strong></span>。
+          <span class="step-badge">② 左图·钳位与电流</span>
+          <strong>D<sub>B</sub> 先导通</strong>，等效为导线，直接把 Y 点锁死在 <span class="f"><strong>V<sub>Y</sub> = V<sub>B</sub> = 0 V</strong></span>。<br>
+          复核 D<sub>A</sub>：<span class="f">U<sub>DA</sub> = V<sub>Y</sub> − V<sub>A</sub> = 0 − 3 = −3 V &lt; 0</span> → <strong>截止（I<sub>DA</sub> = 0）</strong>。<br>
+          电阻电流全进 D<sub>B</sub>：<span class="f">I<sub>DB</sub></span> = <span class="frac"><span class="num">12 − 0 V</span><span class="den">3.9 kΩ</span></span> ≈ <strong>3.08 mA</strong>（单位：V/kΩ = mA！）。
         </div>
         <div class="step-item">
-          <span class="step-badge">③ 左图·复核与算电流</span>
-          D<sub>A</sub> 压降 = <span class="f">V<sub>Y</sub> − V<sub>A</sub> = 0 − 3 = −3 V &lt; 0</span> → <strong>D<sub>A</sub> 截止（I<sub>DA</sub> = 0）</strong>。<br>
-          流过 D<sub>B</sub> 的电流：<span class="f">I<sub>DB</sub> = (12 − 0) / 3.9 kΩ ≈ <strong>3.08 mA</strong></span>。
+          <span class="step-badge">③ 右图·支路电阻分压</span>
+          断开看阴极 <span class="f">V<sub>−</sub> = 0 V</span>，<span class="f">ΔU<sub>A</sub> = 10 V &gt; ΔU<sub>B</sub> = 0 V</span> → <strong>D<sub>A</sub> 先导通</strong>。<br>
+          但 D<sub>A</sub> 支路串了 1 kΩ！它和下方 9 kΩ 串联分压（欧姆定律）：
+          <div class="eq" style="margin:5px 0;font-size:15.5px;"><span class="f">V<sub>Y</sub>′</span> = <span class="frac"><span class="num">9 kΩ</span><span class="den">1 kΩ + 9 kΩ</span></span> × 10 V = <strong>+9.0 V</strong></div>
+          复核 D<sub>B</sub>：<span class="f">U<sub>DB</sub> = 0 − 9 = −9 V &lt; 0</span> → 截止！故 <strong>V<sub>Y</sub> = +9 V</strong>。
         </div>
         <div class="step-item">
-          <span class="step-badge">④ 右图·陷阱复核！</span>
-          断开看 <span class="f">ΔU<sub>A</sub> = 10 V</span>，所以 <strong>D<sub>A</sub> 先导通</strong>。但 D<sub>A</sub> 支路串了 1 kΩ，它和底部 9 kΩ <strong>分压</strong>！
-          <div class="eq"><span class="f">V<sub>Y</sub>′</span> = <span class="frac"><span class="num">9</span><span class="den">1 + 9</span></span> × 10 = <strong>+9 V</strong></div>
-          再查 D<sub>B</sub>：<span class="f">U<sub>DB</sub> = 0 − 9 = −9 V &lt; 0</span> → D<sub>B</sub> 仍截止，最终 <strong>V<sub>Y</sub> = +9 V</strong>！
+          <span class="step-badge">④ 变式：V<sub>B</sub> = +9.5 V</span>
+          同样先算只有 D<sub>A</sub> 通时 <span class="f">V<sub>Y</sub>′ = +9.0 V</span>。再查 D<sub>B</sub>：<br>
+          <span class="f">U<sub>DB</sub> = 9.5 − 9.0 = <strong>+0.5 V &gt; 0</strong></span> → <strong>D<sub>B</sub> 也会跟着导通！</strong><br>
+          最终 D<sub>B</sub>（无电阻）反而把 Y 点钳死在 <strong>V<sub>Y</sub> = +9.5 V</strong>！
         </div>
       </div>
     </div>
     <div class="speaker-notes-data">
-      <div class="say">左图就是最经典的“钳位”：Y 点本来想跟着 +12 V 走，结果被 D<sub>B</sub> 一根导线硬生生拉到了 0 V！</div>
-      <p><strong>右图千万留神！</strong>如果考官把右图的 <span class="f">V<sub>B</sub></span> 悄悄改成 <strong>+9.5 V</strong>，那 D<sub>A</sub> 先导通分压得到 <span class="f">V<sub>Y</sub>′ = +9 V</span> 后，你会发现 D<sub>B</sub> 的阳极 (+9.5 V) 比阴极 (+9 V) 高！于是 <strong>D<sub>B</sub> 也会跟着导通</strong>，两只管同时干活！</p>
-      <p>记住：<strong>只要支路上有电阻，就一定要算分压再复核！</strong></p>
+      <div class="say">注意看<strong>第 ④ 步的反转</strong>！本来 D<sub>A</sub> 先抢跑导通，结果因为它路上串了 1 kΩ 电阻分压，Y 点只抬到了 +9 V，反倒让 +9.5 V 的 D<sub>B</sub> 后来居上导通了！</div>
+      <p>而且 D<sub>B</sub> 一导通就把 Y 点直接钉死在 <strong>+9.5 V</strong>——这时候连最先抢跑的 D<sub>A</sub> 都要反过来再算一遍电流：<span class="f">I<sub>DA</sub> = (10 − 9.5) / 1 kΩ = 0.5 mA</span>（居然还在导通，因为 10 V 仍比 9.5 V 高！）。</p>
+      <p>下一页我们直接做个<strong>实时模拟器</strong>，你亲自拖滑块看这个神奇的反转！</p>
     </div>
   </section>
 
-  <!-- Slide 6: Worked Example 2 (Zener) -->
-  <section class="slide" data-title="例题 2：稳压管限流电阻验算">
+  <!-- Slide 9: Interactive Two-Diode Clamp Simulator -->
+  <section class="slide" data-title="双二极管钳位交互模拟器">
+    <span class="slide-kicker">钳位专题 · 交互实验室 ③</span>
+    <h2>亲手拖滑块：看二极管什么时候“单通”什么时候“双通”</h2>
+    <div class="lab-box">
+      <div class="lab-header">
+        <span class="lab-title">🔌 双二极管钳位实时计算器（理想管 U<sub>D</sub> = 0 V）</span>
+        <div class="lab-toolbar" id="clamp-mode-btns">
+          <button class="lab-btn active" data-clamp-mode="1404">左图 14.04（共阳极无电阻）</button>
+          <button class="lab-btn warn" data-clamp-mode="1405">右图 14.05（共阴极串 1 kΩ）</button>
+          <button class="lab-btn" id="clamp-preset-trap">一键试变式 V<sub>B</sub>=9.5 V</button>
+        </div>
+      </div>
+      <div class="cols-2-wide-left" style="align-items:center;">
+        <div class="lab-svg-wrap">
+          <svg id="clamp-svg" viewBox="0 0 430 225" aria-label="双二极管钳位电路实时图">
+            <!-- Rendered cleanly by JS -->
+          </svg>
+        </div>
+        <div>
+          <div class="lab-slider-row" style="grid-template-columns: 78px minmax(0,1fr) 68px;">
+            <label for="clamp-va">输入 V<sub>A</sub></label>
+            <input type="range" id="clamp-va" min="-2" max="12" step="0.5" value="3">
+            <span class="lab-val" id="clamp-va-val">+3.0 V</span>
+          </div>
+          <div class="lab-slider-row" style="grid-template-columns: 78px minmax(0,1fr) 68px;margin-top:8px;">
+            <label for="clamp-vb">输入 V<sub>B</sub></label>
+            <input type="range" id="clamp-vb" min="-2" max="12" step="0.5" value="0">
+            <span class="lab-val" id="clamp-vb-val">0.0 V</span>
+          </div>
+          <div class="lab-metrics">
+            <div class="metric-card good"><span class="metric-label">输出电位 V<sub>Y</sub></span><span class="metric-value" id="clamp-vy-val">0.00 V</span></div>
+            <div class="metric-card" id="clamp-da-card"><span class="metric-label">D<sub>A</sub> 状态 / 电流</span><span class="metric-value" id="clamp-da-val">截止</span></div>
+            <div class="metric-card" id="clamp-db-card"><span class="metric-label">D<sub>B</sub> 状态 / 电流</span><span class="metric-value" id="clamp-db-val">导通</span></div>
+          </div>
+          <div class="derivation-box" id="clamp-steps-box"></div>
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">玩一下右上角的<strong>「一键试变式 V<sub>B</sub> = 9.5 V」</strong>！</div>
+      <p>你会清清楚楚看到：<br>
+         1. 在<strong>左图 14.04（共阳极）</strong>里，输出永远等于<strong>两路输入里的最小值</strong>（前提是都小于 +12 V）→ 这其实就是数字电路里的<strong>二极管“与门”雏形</strong>！<br>
+         2. 在<strong>右图 14.05（共阴极）</strong>里，输出偏向<strong>两路输入里的最大值</strong> → 如果没有支路电阻，它就是数字电路里的<strong>二极管“或门”雏形</strong>！</p>
+      <p>这就是模电和数电的神奇联动～</p>
+    </div>
+  </section>
+
+  <!-- Slide 10: Worked Example 2 (Zener no-skip derivation) -->
+  <section class="slide" data-title="例题 2 精讲：稳压管限流验算（不跳步）">
     <span class="slide-kicker blue">教材经典例题精讲 · 14.4.1</span>
-    <h2>例题 2：稳压管安全电流验算 &amp; 负载开路故障</h2>
+    <h2>例题 2：稳压管安全电流验算 &amp; 空载烧毁推导</h2>
     <div class="cols-2-wide-left">
       <div>
         <figure class="fig">
           <img src="../assets/ch14_ex_zener_limit.png" alt="稳压管限流电路">
-          <figcaption>图 14.07：稳压管并联在负载 R<sub>2</sub> 两端</figcaption>
+          <figcaption>图 14.07：稳压管 D<sub>Z</sub> 并联在负载 R<sub>2</sub> 两端</figcaption>
         </figure>
-        <div class="card" style="margin-top:12px;">
-          <strong>已知：</strong><span class="f">E = 20 V, R<sub>1</sub> = 900 Ω, R<sub>2</sub> = 1100 Ω</span>，稳压管 <span class="f">U<sub>Z</sub> = 10 V</span>，最大稳定电流 <span class="f">I<sub>ZM</sub> = 8 mA</span>。<br>
-          <strong>求：</strong>① <span class="f">I<sub>Z</sub></span> 是多少？安全吗？<br>② 如果负载 <span class="f">R<sub>2</sub></span> 断开了，会发生什么？
+        <div class="card" style="margin-top:10px;font-size:13.8px;">
+          <strong>已知参数：</strong><span class="f">E = 20 V, R<sub>1</sub> = 900 Ω, R<sub>2</sub> = 1100 Ω</span>，<span class="f">U<sub>Z</sub> = 10 V</span>，最大稳定电流 <span class="f">I<sub>ZM</sub> = 8 mA</span>。<br>
+          <strong>求：</strong>① <span class="f">I<sub>Z</sub></span> 与安全性；② 负载 <span class="f">R<sub>2</sub></span> 断开（空载）时会怎样？③ 如何改 <span class="f">R<sub>1</sub></span> 保平安？
         </div>
       </div>
       <div class="steps-anchor">
         <div class="step-item">
-          <span class="step-badge">第 1 步</span> <strong>先验能否击穿</strong>（把 D<sub>Z</sub> 当作不存在）
-          <div class="eq"><span class="f">U<sub>开</sub></span> = <span class="frac"><span class="num">1100</span><span class="den">900 + 1100</span></span> × 20 = <strong>11 V &gt; U<sub>Z</sub> (10 V)</strong></div>
-          大于 10 V！说明 D<sub>Z</sub> <strong>正常反向击穿</strong>，输出电压被死死锁在 <strong>10 V</strong>。
+          <span class="step-badge">第 1 步</span> <strong>先验能否击穿（把 D<sub>Z</sub> 当作开路）</strong>
+          <div class="eq" style="font-size:15.5px;margin:4px 0;"><span class="f">U<sub>开</sub></span> = <span class="frac"><span class="num">R<sub>2</sub></span><span class="den">R<sub>1</sub> + R<sub>2</sub></span></span> · E = <span class="frac"><span class="num">1100</span><span class="den">900 + 1100</span></span> × 20 = <strong>11 V &gt; 10 V</strong></div>
+          说明反向电压足够击穿！<strong>D<sub>Z</sub> 正常稳压</strong>，输出锁死在 <strong>U<sub>O</sub> = U<sub>Z</sub> = 10 V</strong>。
         </div>
         <div class="step-item">
-          <span class="step-badge">第 2 步</span> <strong>算总电流 I<sub>R1</sub> 和负载电流 I<sub>R2</sub></strong>
-          <div class="eq"><span class="f">I<sub>R1</sub></span> = <span class="frac"><span class="num">20 − 10</span><span class="den">900</span></span> ≈ 11.11 mA, &nbsp; <span class="f">I<sub>R2</sub></span> = <span class="frac"><span class="num">10</span><span class="den">1100</span></span> ≈ 9.09 mA</div>
+          <span class="step-badge">第 2 步</span> <strong>分别算限流电阻电流与负载电流</strong>
+          <div class="eq" style="font-size:15.5px;margin:4px 0;">
+            <span class="f">I<sub>R1</sub></span> = <span class="frac"><span class="num">20 − 10</span><span class="den">900</span></span> = <strong>11.11 mA</strong>,&nbsp;&nbsp;
+            <span class="f">I<sub>R2</sub></span> = <span class="frac"><span class="num">10</span><span class="den">1100</span></span> = <strong>9.09 mA</strong>
+          </div>
+          <small>（小技巧：Ω 算出来是 A，乘 1000 变 mA：10/900 = 0.01111 A = 11.11 mA）</small>
         </div>
         <div class="step-item">
-          <span class="step-badge">第 3 步</span> <strong>KCL 求稳压管电流 I<sub>Z</sub></strong>
-          <div class="eq"><span class="f">I<sub>Z</sub> = I<sub>R1</sub> − I<sub>R2</sub></span> = 11.11 − 9.09 = <strong>2.02 mA &lt; 8 mA（安全！）</strong></div>
+          <span class="step-badge">第 3 步</span> <strong>用节点 KCL 求 I<sub>Z</sub> 并比红线</strong>
+          <div class="eq" style="font-size:15.5px;margin:4px 0;"><span class="f">I<sub>Z</sub> = I<sub>R1</sub> − I<sub>R2</sub></span> = 11.11 − 9.09 = <strong>2.02 mA &lt; 8 mA（安全！）</strong></div>
         </div>
         <div class="step-item">
-          <span class="step-badge">第 4 步</span> <strong>若负载 R<sub>2</sub> 断开（空载）</strong>
-          总电流 11.11 mA 全部灌进稳压管！因为 <strong>11.11 mA &gt; 8 mA</strong>，稳压管会<strong>过热烧毁</strong>！<br>
-          👉 解决办法：把限流电阻 <span class="f">R<sub>1</sub></span> 调大到至少 <span class="f">(20−10)/8mA = <strong>1250 Ω</strong></span>。
+          <span class="step-badge">第 4 步</span> <strong>若 R<sub>2</sub> 断开（空载）&amp; 求最小 R<sub>1</sub></strong>
+          空载时 <span class="f">I<sub>R2</sub> = 0</span>，总电流 <strong>11.11 mA 全进稳压管！</strong>因 <span class="f">11.11 &gt; 8 mA</span> → <strong>过热烧毁！</strong><br>
+          反推安全限流电阻：<span class="f"><span class="frac"><span class="num">E − U<sub>Z</sub></span><span class="den">R<sub>1</sub></span></span> ≤ I<sub>ZM</sub></span> ⇒ <span class="f">R<sub>1</sub> ≥ <span class="frac"><span class="num">20 − 10</span><span class="den">0.008</span></span> = <strong>1250 Ω</strong></span>。
         </div>
       </div>
     </div>
     <div class="speaker-notes-data">
-      <div class="say">稳压管这一题是全书最友好的计算题，本质上就是一个小学分流问题：总水渠 <span class="f">I<sub>R1</sub></span> 流过来 11.11 升，负载 <span class="f">R<sub>2</sub></span> 喝掉了 9.09 升，剩下的 2.02 升全由稳压管兜底！</div>
-      <p>那如果负载突然不喝水了（<span class="f">R<sub>2</sub></span> 断开），全部 11.11 升都得稳压管一个人硬抗，超过它 8 mA 的胃口，它就爆掉了。</p>
-      <p class="qa-q">Q：要是第 1 步算出来 U<sub>开</sub> 只有 8 V（小于 10 V）怎么办？</p>
-      <p class="qa-a">那它压根没击穿，直接写：D<sub>Z</sub> 截止，<span class="f">I<sub>Z</sub> = 0</span>，输出电压就是 8 V！</p>
+      <div class="say">做稳压管题一定要养成条件反射：<strong>永远先算第 1 步 <span class="f">U<sub>开</sub></span>！</strong></div>
+      <p>如果题目悄悄把 <span class="f">R<sub>2</sub></span> 改成了 <strong>500 Ω</strong>，那 <span class="f">U<sub>开</sub> = 500/(900+500)×20 = 7.14 V &lt; 10 V</span>！这时稳压管压根没击穿，直接开路，输出就是 <strong>7.14 V</strong>，<span class="f">I<sub>Z</sub> = 0</span>！</p>
+      <p>很多同学连第 1 步都不做，直接套 <span class="f">I<sub>Z</sub> = I<sub>R1</sub> − I<sub>R2</sub></span>，结果算出负数还懵逼——记住，<strong>算出 <span class="f">I<sub>Z</sub> &lt; 0</span> 就说明根本没击穿！</strong></p>
     </div>
   </section>
 
-  <!-- Slide 7: BJT Three States -->
-  <section class="slide" data-title="三极管三种工作状态（NPN）">
-    <span class="slide-kicker">核心概念 3 / 3</span>
-    <h2>双极型三极管（BJT）：用“水龙头”理解放大/饱和/截止</h2>
+  <!-- Slide 11: Interactive Zener Lab -->
+  <section class="slide" data-title="稳压管稳压与空载烧毁模拟器">
+    <span class="slide-kicker">稳压专题 · 交互实验室 ④</span>
+    <h2>稳压管动态实验台：亲自试一试“空载烧毁”和“未击穿”</h2>
+    <div class="lab-box">
+      <div class="lab-header">
+        <span class="lab-title">⚡ 图 14.07 参数实时调节（U<sub>Z</sub> = 10 V，红线 I<sub>ZM</sub> = 8 mA）</span>
+        <div class="lab-toolbar">
+          <button class="lab-btn active" id="zn-preset-normal">教材原题</button>
+          <button class="lab-btn danger" id="zn-toggle-open">断开负载 R<sub>2</sub>（空载）</button>
+          <button class="lab-btn" id="zn-preset-off">试试未击穿（R<sub>2</sub>=500Ω）</button>
+        </div>
+      </div>
+      <div class="cols-2">
+        <div>
+          <div class="lab-slider-row">
+            <label for="zn-e">电源电压 E</label>
+            <input type="range" id="zn-e" min="8" max="28" step="1" value="20">
+            <span class="lab-val" id="zn-e-val">20 V</span>
+          </div>
+          <div class="lab-slider-row" style="margin-top:8px;">
+            <label for="zn-r1">限流电阻 R<sub>1</sub></label>
+            <input type="range" id="zn-r1" min="400" max="2000" step="50" value="900">
+            <span class="lab-val" id="zn-r1-val">900 Ω</span>
+          </div>
+          <div class="lab-slider-row" style="margin-top:8px;">
+            <label for="zn-r2">负载电阻 R<sub>2</sub></label>
+            <input type="range" id="zn-r2" min="300" max="3000" step="100" value="1100">
+            <span class="lab-val" id="zn-r2-val">1100 Ω</span>
+          </div>
+          <div style="margin-top:14px;">
+            <div class="bar-row"><span>总电流 I<sub>R1</sub></span><div class="bar-track"><div class="bar-fill" id="zn-bar-r1" style="width:45%"></div></div><span class="code-chip" id="zn-txt-r1">11.11 mA</span></div>
+            <div class="bar-row"><span>负载 I<sub>R2</sub></span><div class="bar-track"><div class="bar-fill load" id="zn-bar-r2" style="width:36%"></div></div><span class="code-chip" id="zn-txt-r2">9.09 mA</span></div>
+            <div class="bar-row"><span>稳压管 I<sub>Z</sub></span><div class="bar-track"><div class="bar-fill zener" id="zn-bar-z" style="width:8%"></div></div><span class="code-chip" id="zn-txt-z">2.02 mA</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="lab-metrics" style="margin-top:0;">
+            <div class="metric-card" id="zn-state-card">
+              <span class="metric-label">稳压管状态</span>
+              <span class="metric-value" id="zn-state-val">正常稳压</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">开路压 U<sub>开</sub></span>
+              <span class="metric-value" id="zn-uopen-val">11.00 V</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">实际输出 U<sub>O</sub></span>
+              <span class="metric-value" id="zn-uo-val">10.00 V</span>
+            </div>
+          </div>
+          <div class="derivation-box" id="zn-diag-box" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:12px;">
+      <strong>💡 动手验证一下：</strong>先点红色按钮「断开负载 R<sub>2</sub>（空载）」→ 会立刻报警过流烧毁；然后把上面 <strong>R<sub>1</sub> 滑块向右拖到 ≥ 1250 Ω</strong> → 红灯马上变绿！这就是工程师选限流电阻的真实逻辑。
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这张图把电流分配画成了 3 根进度条！你盯着看：<span class="f">I<sub>R1</sub></span> 永远等于 <span class="f">I<sub>R2</sub> + I<sub>Z</sub></span>。</div>
+      <p><strong>规律一目了然：</strong><br>
+         • 稳压管最危险的时候，是<strong>负载最轻甚至空载（R<sub>2</sub> 越大 / 断开）</strong>以及<strong>电源电压 E 最高</strong>的时候；<br>
+         • 稳压管最容易退出稳压的时候，是<strong>负载最重（R<sub>2</sub> 太小）</strong>以及<strong>电源电压 E 最低</strong>的时候！</p>
+      <p>设计稳压电路的口诀就是：<strong>“最坏情况不烧管，最低情况仍击穿！”</strong></p>
+    </div>
+  </section>
+
+  <!-- Slide 12: BJT Physical Intuition -->
+  <section class="slide" data-title="三极管物理直觉：小电流如何控制大电流？">
+    <span class="slide-kicker">物理直觉 3 / 4 · 三极管结构</span>
+    <h2>三极管 BJT：为什么小电流 I<sub>B</sub> 能指挥大电流 I<sub>C</sub>？</h2>
+    <div class="cols-2-wide-left">
+      <div class="lab-svg-wrap">
+        <svg viewBox="0 0 540 245" aria-label="NPN三极管内部结构与电流分配示意图">
+          <!-- Three semiconductor regions -->
+          <rect x="70" y="55" width="120" height="125" rx="6" fill="#d9ecff" stroke="#2563a6" stroke-width="2"/>
+          <text x="130" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#1e4f88">发射区 (N⁺)</text>
+          <text x="130" y="102" text-anchor="middle" font-size="11.5" fill="#1e4f88">高掺杂！</text>
+          <text x="130" y="118" text-anchor="middle" font-size="11" fill="#4e5963">专管“发射”电子</text>
+
+          <rect x="190" y="55" width="76" height="125" fill="#fbead8" stroke="#c96f28" stroke-width="2"/>
+          <text x="228" y="82" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9f5212">基区 (P)</text>
+          <text x="228" y="101" text-anchor="middle" font-size="11" fill="#9f5212">极薄·轻掺杂</text>
+
+          <rect x="266" y="55" width="180" height="125" rx="6" fill="#e6f2ee" stroke="#24685e" stroke-width="2"/>
+          <text x="356" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5249">集电区 (N)</text>
+          <text x="356" y="102" text-anchor="middle" font-size="11.5" fill="#1b5249">面积很大！</text>
+          <text x="356" y="118" text-anchor="middle" font-size="11" fill="#4e5963">反偏电场把电子全吸走</text>
+
+          <!-- Electron flow arrows -->
+          <path d="M 110 144 L 390 144" stroke="#24685e" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="400,144 386,136 386,152" fill="#24685e"/>
+          <text x="295" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5249">约 98%～99% 的电子直接冲过去 → 形成大电流 I_C</text>
+
+          <!-- Small recombination to base -->
+          <path d="M 228 144 L 228 205" stroke="#c96f28" stroke-width="2.5" stroke-dasharray="4,2"/>
+          <polygon points="228,213 222,202 234,202" fill="#c96f28"/>
+          <text x="228" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#9f5212">B（基极）：只漏出 1%～2% 形成小电流 I_B</text>
+
+          <!-- Terminals labels -->
+          <line x1="25" y1="118" x2="70" y2="118" stroke="#1e4f88" stroke-width="3"/>
+          <text x="25" y="108" font-size="13" font-weight="700" fill="#1e4f88">E</text>
+          <line x1="446" y1="118" x2="495" y2="118" stroke="#1b5249" stroke-width="3"/>
+          <text x="485" y="108" font-size="13" font-weight="700" fill="#1b5249">C</text>
+
+          <!-- Junction labels -->
+          <text x="190" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563a6">发射结（正偏）</text>
+          <line x1="190" y1="43" x2="190" y2="55" stroke="#2563a6" stroke-width="1.5"/>
+          <text x="266" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#24685e">集电结（反偏）</text>
+          <line x1="266" y1="43" x2="266" y2="55" stroke="#24685e" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="card tint">
+        <div class="card-title">💧 核心 3 个公式（电流分配铁律）</div>
+        <div class="eq" style="font-size:17px;justify-content:flex-start;">
+          1. <strong><span class="f">I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub></span></strong> &nbsp;<small>（任何工作区都成立！KCL）</small>
+        </div>
+        <div class="eq" style="font-size:17px;justify-content:flex-start;">
+          2. <strong><span class="f">I<sub>C</sub> = β I<sub>B</sub></span></strong> &nbsp;<small>（仅放大区成立！β 常为 30～150）</small>
+        </div>
+        <div class="eq" style="font-size:17px;justify-content:flex-start;">
+          3. <strong><span class="f">I<sub>E</sub> = (1 + β) I<sub>B</sub></span></strong> &nbsp;<small>（放大区：把 ①② 合并）</small>
+        </div>
+        <div class="analogy-box">
+          <strong>🐱 为什么不直接拿两个二极管背靠背拼？</strong><br>
+          因为普通二极管没有“<strong>基区极薄</strong>”这个结构！三极管的基区薄到电子刚跨进门，来不及和空穴复合，就被旁边集电结反偏的强电场“一把吸走”了！
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">三极管能“四两拨千斤”，靠的全是<strong>“发射区高掺杂、基区极薄且轻掺杂、集电区面积大”</strong>这三个结构秘诀！</div>
+      <p>记住一个极实用的常识：<strong>B 的电流最小（μA 级），C 和 E 的电流几乎一样大（mA 级）</strong>。比如 β = 50 时，如果 <span class="f">I<sub>B</sub> = 0.02 mA</span>，那 <span class="f">I<sub>C</sub> = 1.00 mA</span>，<span class="f">I<sub>E</sub> = 1.02 mA</span>。</p>
+      <p>所以做题时经常近似认为：<span class="f">I<sub>E</sub> ≈ I<sub>C</sub></span>（误差只有 1%～2%），但写 KCL 时要知道 <span class="f">I<sub>E</sub></span> 永远是最大的那股总电流！</p>
+    </div>
+  </section>
+
+  <!-- Slide 13: BJT 3 States Table & Pin ID -->
+  <section class="slide" data-title="三极管 3 个工作区 & 1 秒认引脚">
+    <span class="slide-kicker">核心概念 3 / 4 · 工作区对照</span>
+    <h2>三极管三种工作状态对照表 &amp; 引脚电位识别</h2>
     <table class="nice">
       <thead>
         <tr>
@@ -272,8 +759,8 @@
           <td class="center"><strong>正偏</strong></td>
           <td class="center"><strong>反偏</strong></td>
           <td><span class="f">U<sub>C</sub> &gt; U<sub>B</sub> &gt; U<sub>E</sub></span>（<span class="f">U<sub>BE</sub> ≈ 0.7 V</span>）</td>
-          <td><strong><span class="f">I<sub>C</sub> = β I<sub>B</sub></span></strong>，<span class="f">I<sub>E</sub> = (1+β)I<sub>B</sub></span></td>
-          <td>拧多大多大（精准控制）</td>
+          <td><strong><span class="f">I<sub>C</sub> = β I<sub>B</sub></span></strong>，<span class="f">U<sub>CE</sub> &gt; 0.7 V</span></td>
+          <td>拧多大多大（精准调节）</td>
         </tr>
         <tr>
           <td><strong>饱和区</strong></td>
@@ -287,89 +774,671 @@
     </table>
     <div class="cols-2" style="margin-top:14px;">
       <div class="tip-box" style="margin-top:0;">
-        <strong>💡 已知 3 个引脚电位，1 秒认 B / E / C 和管型：</strong><br>
-        1. 先找<strong>相差 0.7 V（硅）或 0.2～0.3 V（锗）</strong>的两个极 → 必是 <strong>B 和 E</strong>，剩下的孤儿就是 <strong>C</strong>！<br>
-        2. 看 C 的电位：C <strong>最高</strong> → <strong>NPN</strong>；C <strong>最低</strong> → <strong>PNP</strong>！
+        <strong>💡 已知三脚电位，3 步认出 B / E / C、硅锗与 NPN/PNP：</strong><br>
+        1. 两两作差，找相差 <strong>0.7 V（硅）</strong>或 <strong>0.2～0.3 V（锗）</strong>的一对 → 必是 <strong>B 和 E</strong>，剩下那只就是 <strong>C</strong>！<br>
+        2. 看 C 的电位：C <strong>最高</strong> → <strong>NPN</strong>（且 B 比 E 高 0.7 V）；C <strong>最低</strong> → <strong>PNP</strong>（且 E 比 B 高 0.7 V）！<br>
+        3. 若 B 介于 E 和 C 之间 → 正常<strong>放大区</strong>。
       </div>
       <div class="quiz" style="margin-top:0;">
-        <div class="quiz-q">🎯 快问快答：测得某硅管三脚电位为 6 V、2.7 V、2.0 V，则它是？</div>
+        <div class="quiz-q">🎯 快问快答：测得放大电路中某管三脚电位为 ① −6 V，② −2.7 V，③ −2.0 V，它是？</div>
         <div class="quiz-opts">
-          <button class="quiz-opt" data-correct="true" data-explain="2.7 V 和 2.0 V 相差 0.7 V，说明 B=2.7 V、E=2.0 V（硅管），剩下 C=6 V 最高，所以是 NPN 型！">NPN 硅管，B=2.7 V</button>
-          <button class="quiz-opt" data-correct="false" data-explain="C 极是 6 V（最高），且 B 比 E 高 0.7 V，这是 NPN 而不是 PNP。">PNP 硅管，B=2.7 V</button>
+          <button class="quiz-opt" data-correct="false" data-explain="注意负数大小！−2.7 V 和 −2.0 V 相差 0.7 V（硅管），剩下 −6 V 是最低的，不是最高！">NPN 硅管，C = −2.0 V</button>
+          <button class="quiz-opt" data-correct="true" data-explain="太厉害了！−2.0 V 与 −2.7 V 相差 0.7 V → B=−2.7 V、E=−2.0 V；C=−6 V 电位最低 → PNP 硅管！">PNP 硅管，B = −2.7 V，E = −2.0 V</button>
         </div>
         <div class="quiz-feedback"></div>
       </div>
     </div>
     <div class="speaker-notes-data">
-      <div class="say">三极管一点也不神秘！你就把它当成一个“用小水流 <span class="f">I<sub>B</sub></span> 控制大水流 <span class="f">I<sub>C</sub></span>”的阀门。</div>
-      <p><strong>为什么有饱和区？</strong>因为总水管（电源 <span class="f">U<sub>CC</sub></span> 和电阻 <span class="f">R<sub>C</sub></span>）能提供的最大水流是有限的！你把控制把手 <span class="f">I<sub>B</sub></span> 拧得特别大，算出来的 <span class="f">βI<sub>B</sub></span> 早就超过总水管极限了，这时候水流不会继续变大，阀门相当于彻底敞开，两端压降 <span class="f">U<sub>CE</sub></span> 只剩约 0.3 V，这就叫<strong>饱和</strong>！</p>
-      <p>记住核心电流式：<strong><span class="f">I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub></span></strong>，<strong><span class="f">I<sub>C</sub> = β I<sub>B</sub></span></strong>（仅放大区严格成立）。</p>
+      <div class="say">做“认引脚”选择题时，<strong>负电位最容易看反！</strong>记住在数轴上：−2.0 &gt; −2.7 &gt; −6.0，所以 C = −6 V 才是<strong>最低</strong>，说明是 <strong>PNP 型</strong>！</div>
+      <p><strong>怎么秒记饱和区？</strong>NPN 管放大时，电位顺序像台阶：<span class="f">U<sub>C</sub> &gt; U<sub>B</sub> &gt; U<sub>E</sub></span>；一旦 <span class="f">I<sub>B</sub></span> 过大导致 <span class="f">U<sub>C</sub></span> 掉到比 <span class="f">U<sub>B</sub></span> 还低（<span class="f">U<sub>BC</sub> &gt; 0</span>），集电结从反偏变成了正偏，管子就掉进<strong>饱和区</strong>了！</p>
     </div>
   </section>
 
-  <!-- Slide 8: BJT 3-State SOP -->
-  <section class="slide" data-title="三极管三态判别 3 步 SOP">
+  <!-- Slide 14: SOP BJT 3 States (Explicit Algebra) -->
+  <section class="slide" data-title="万能 SOP ②：三极管三态判别（代数模板）">
     <span class="slide-kicker warm">万能解题 SOP · 第 2 招</span>
-    <h2>考试最爱考：“判别图中的三极管在哪个区？”</h2>
-    <div class="card tint" style="padding:20px 24px;">
-      <ol style="font-size:16.5px;line-height:1.9;">
-        <li><strong>先看发射结能不能打开：</strong><br>如果基极接的是负电源，或者算出来 <span class="f">U<sub>BE</sub> ≤ 0.5 V</span> → <strong>直接判截止！</strong>（<span class="f">I<sub>B</sub> = 0, I<sub>C</sub> = 0, U<sub>CE</sub> = U<sub>CC</sub></span>）</li>
-        <li><strong>能打开时，先假设它在“放大区”算一遍：</strong>
-          <div class="eq left"><span class="f">I<sub>B</sub></span> = <span class="frac"><span class="num">U<sub>BB</sub> − 0.7</span><span class="den">R<sub>B</sub></span></span>, &nbsp;&nbsp; <span class="f">I<sub>C</sub>′ = β I<sub>B</sub></span>, &nbsp;&nbsp; <span class="f">U<sub>CE</sub>′ = U<sub>CC</sub> − I<sub>C</sub>′ R<sub>C</sub></span></div>
+    <h2>判别三极管工作区：不跳步代数模板</h2>
+    <div class="card tint" style="padding:18px 22px;">
+      <ol style="font-size:15.2px;line-height:1.85;">
+        <li><strong>第 1 步（查输入回路，看能不能打开发射结）：</strong><br>
+          若基极接负电源或算得 <span class="f">U<sub>BE</sub> ≤ 0.5 V</span> → <strong>直接判截止区！</strong>（<span class="f">I<sub>B</sub> = 0, I<sub>C</sub> = 0, U<sub>CE</sub> = U<sub>CC</sub></span>）</li>
+        <li><strong>第 2 步（假设在“放大区”，写输入 &amp; 输出 KVL）：</strong>
+          <div class="eq left" style="font-size:16px;margin:6px 0;">
+            <span class="f">I<sub>B</sub></span> = <span class="frac"><span class="num"><span class="f">U<sub>BB</sub> − U<sub>BE</sub></span></span><span class="den"><span class="f">R<sub>B</sub></span></span></span>, &nbsp;&nbsp;
+            <span class="f">I<sub>C</sub>′ = β · I<sub>B</sub></span>, &nbsp;&nbsp;
+            <span class="f">U<sub>CE</sub>′ = U<sub>CC</sub> − I<sub>C</sub>′ · R<sub>C</sub></span>
+          </div>
+          <small style="color:var(--ink-soft);">注：NPN 硅管通常取 <span class="f">U<sub>BE</sub> = 0.7 V</span>，饱和压降 <span class="f">U<sub>CES</sub> = 0.3 V</span>。</small>
         </li>
-        <li><strong>检查算出来的 <span class="f">U<sub>CE</sub>′</span> 合不合理：</strong><br>
-          • 如果 <strong><span class="f">U<sub>CE</sub>′ &gt; 0.7 V</span></strong> → 假设成立！确实在<strong>放大区</strong>！<br>
-          • 如果 <strong><span class="f">U<sub>CE</sub>′ ≤ 0.3 V</span>（甚至算出了负数！）</strong> → 假设破产！实际在<strong>饱和区</strong>！此时别写负数，实际 <strong><span class="f">U<sub>CE</sub> ≈ 0.3 V</span></strong>，实际 <strong><span class="f">I<sub>C</sub> ≈ (U<sub>CC</sub> − 0.3) / R<sub>C</sub></span></strong>！
+        <li><strong>第 3 步（判合理性！两种等价方法任选其一）：</strong><br>
+          • <strong>看电压法（最爽）</strong>：算得 <strong><span class="f">U<sub>CE</sub>′ &gt; 0.7 V</span></strong> → <strong>放大区</strong>；若 <strong><span class="f">U<sub>CE</sub>′ ≤ 0.3 V</span>（或负数！）</strong> → <strong>饱和区</strong>！<br>
+          • <strong>看临界电流法</strong>：先算 <span class="f">I<sub>CS</sub> = (U<sub>CC</sub> − 0.3) / R<sub>C</sub></span>，若 <span class="f">I<sub>C</sub>′ &lt; I<sub>CS</sub></span> → <strong>放大区</strong>；若 <span class="f">I<sub>C</sub>′ ≥ I<sub>CS</sub></span> → <strong>饱和区</strong>！
+        </li>
+        <li><strong>第 4 步（若判为饱和区，必须重算实际值！）：</strong>
+          <div class="eq left" style="font-size:16px;margin:6px 0;">
+            实际 <strong><span class="f">U<sub>CE</sub> = U<sub>CES</sub> ≈ 0.3 V</span></strong>, &nbsp;&nbsp; 实际 <strong><span class="f">I<sub>C</sub> = <span class="frac"><span class="num"><span class="f">U<sub>CC</sub> − 0.3</span></span><span class="den"><span class="f">R<sub>C</sub></span></span></span></span></strong>
+          </div>
         </li>
       </ol>
     </div>
     <div class="trap-box">
-      <strong>⚠️ 千万别踩的坑：</strong>在饱和区时，题目如果问“实际 <span class="f">I<sub>C</sub></span> 和 <span class="f">U<sub>CE</sub></span> 是多少？”，你绝对不能写 <span class="f">βI<sub>B</sub></span> 和负数的 <span class="f">U<sub>CE</sub></span>！一旦判出饱和，立刻换成 <span class="f">U<sub>CE</sub> ≈ 0.3 V</span> 反算 <span class="f">I<sub>C</sub></span>！
+      <strong>⚠️ 交卷前自查：</strong>如果题目问“此时实际 <span class="f">I<sub>C</sub></span> 和 <span class="f">U<sub>CE</sub></span> 是多少？”，饱和区<strong>绝对不能</strong>写 <span class="f">βI<sub>B</sub></span> 或负数的 <span class="f">U<sub>CE</sub></span>！一定要把第 4 步补齐！
     </div>
     <div class="speaker-notes-data">
-      <div class="say">这套“先假设放大 → 算 <span class="f">U<sub>CE</sub>′</span> → 看是不是 ≤ 0.3 V”的套路，用起来比记临界饱和电流 <span class="f">I<sub>BS</sub></span> 爽十倍！</div>
-      <p>原理特别简单：现实中的电阻不会发电，集电极和发射极之间的电压不可能掉到负数。只要你一算发现 <span class="f">U<sub>CE</sub>′</span> 变成负数或者 0.1 V 了，就说明“<span class="f">I<sub>C</sub> = βI<sub>B</sub></span> 这句话在这里不成立了”，管子早就饱和顶死啦！</p>
+      <div class="say">为什么我更推荐大家用<strong>“看电压法”</strong>？因为算出来的 <span class="f">U<sub>CE</sub>′</span> 一旦变成负数，大脑会立刻拉响警报：“哎？无源电路怎么可能自己产出负电压？说明假设放大破产啦！”</div>
+      <p><strong>临界值记法：</strong>只要记住硅管发射结 <strong>0.7 V</strong>、饱和管压降 <strong>0.3 V</strong> 就够了！如果 <span class="f">U<sub>CE</sub>′</span> 恰好落在 0.3 V～0.7 V 之间，叫“临界放大/轻微饱和”，一般期末考试不会出这种尴尬数字。</p>
     </div>
   </section>
 
-  <!-- Slide 9: Worked Example 3 (BJT 3 States) -->
-  <section class="slide" data-title="例题 3：三极管三态看图秒杀">
-    <span class="slide-kicker blue">教材经典例题精讲 · 14.5.4</span>
-    <h2>例题 3：三极管三种工作状态看图秒判</h2>
-    <figure class="fig" style="margin-bottom:14px;">
-      <img src="../assets/ch14_ex_bjt_3states.png" alt="三极管三态判别图" style="max-height:240px;">
-      <figcaption>图 14.08：NPN 硅管，U<sub>BE</sub> = 0.7 V，U<sub>CES</sub> = 0.3 V</figcaption>
-    </figure>
-    <div class="cols-3 steps-anchor">
-      <div class="step-item" style="margin:0;">
-        <span class="step-badge">图 (a)</span><br>
-        基极经 50 kΩ 接 <strong>−6 V</strong>，发射极接地 (0 V)。<br>
-        发射结反偏（<span class="f">U<sub>BE</sub> &lt; 0</span>）→ <strong>截止状态！</strong><br>
-        <small><span class="f">I<sub>B</sub> = 0, I<sub>C</sub> = 0, U<sub>CE</sub> = +12 V</span></small>
+  <!-- Slide 15: Interactive BJT 3-State Lab -->
+  <section class="slide" data-title="三极管三态交互实验台（截止/放大/饱和）">
+    <span class="slide-kicker">三态实战 · 交互实验室 ⑤</span>
+    <h2>三极管三态实验台：拖参数看假设成立还是破产！</h2>
+    <div class="lab-box">
+      <div class="lab-header">
+        <span class="lab-title">🎛️ 共射电路固定偏置（U<sub>CC</sub> = 12 V, β = 40, U<sub>BE</sub> = 0.7 V, U<sub>CES</sub> = 0.3 V）</span>
+        <div class="lab-toolbar">
+          <button class="lab-btn" id="bjt-preset-a">图 (a) 截止</button>
+          <button class="lab-btn active" id="bjt-preset-b">图 (b) 饱和</button>
+          <button class="lab-btn" id="bjt-preset-c">图 (c) 放大变式</button>
+        </div>
       </div>
-      <div class="step-item" style="margin:0;">
-        <span class="step-badge">图 (b)</span><br>
-        <span class="f">I<sub>B</sub> = (12 − 0.7) / 47 kΩ ≈ 0.24 mA</span><br>
-        假定放大：<span class="f">I<sub>C</sub>′ = 40 × 0.24 = 9.6 mA</span><br>
-        <span class="f">U<sub>CE</sub>′ = 12 − 9.6 × 1.5 = <strong>−2.4 V &lt; 0.3 V!</strong></span><br>
-        → <strong>饱和状态！</strong>（实际 <span class="f">U<sub>CE</sub> ≈ 0.3 V, I<sub>C</sub> = 7.8 mA</span>）
+      <div class="cols-2">
+        <div>
+          <div class="lab-slider-row">
+            <label for="bjt-ubb">基极电源 U<sub>BB</sub></label>
+            <input type="range" id="bjt-ubb" min="-6" max="12" step="0.5" value="12">
+            <span class="lab-val" id="bjt-ubb-val">+12.0 V</span>
+          </div>
+          <div class="lab-slider-row" style="margin-top:8px;">
+            <label for="bjt-rb">基极电阻 R<sub>B</sub></label>
+            <input type="range" id="bjt-rb" min="10" max="200" step="1" value="47">
+            <span class="lab-val" id="bjt-rb-val">47 kΩ</span>
+          </div>
+          <div class="lab-slider-row" style="margin-top:8px;">
+            <label for="bjt-rc">集电极电阻 R<sub>C</sub></label>
+            <input type="range" id="bjt-rc" min="0.5" max="4" step="0.1" value="1.5">
+            <span class="lab-val" id="bjt-rc-val">1.5 kΩ</span>
+          </div>
+          <div class="derivation-box" id="bjt-steps-box" style="margin-top:12px;"></div>
+        </div>
+        <div>
+          <div class="lab-metrics" style="margin-top:0;">
+            <div class="metric-card" id="bjt-state-card">
+              <span class="metric-label">真实工作区</span>
+              <span class="metric-value" id="bjt-state-val">饱和区</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">实际 I<sub>C</sub></span>
+              <span class="metric-value" id="bjt-ic-val">7.80 mA</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">实际 U<sub>CE</sub></span>
+              <span class="metric-value" id="bjt-uce-val">0.30 V</span>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <div class="bar-row"><span>假定 βI<sub>B</sub></span><div class="bar-track"><div class="bar-fill zener" id="bjt-bar-icp" style="width:65%"></div></div><span class="code-chip" id="bjt-txt-icp">9.60 mA</span></div>
+            <div class="bar-row"><span>天花板 I<sub>CS</sub></span><div class="bar-track"><div class="bar-fill" id="bjt-bar-ics" style="width:52%"></div></div><span class="code-chip" id="bjt-txt-ics">7.80 mA</span></div>
+          </div>
+          <div class="card" style="margin-top:12px;font-size:13.2px;" id="bjt-junc-box"></div>
+        </div>
       </div>
-      <div class="step-item" style="margin:0;">
-        <span class="step-badge">图 (c)</span><br>
-        原书基极接 <strong>−6 V</strong> → 同 (a) <strong>截止状态！</strong><br>
-        <small style="color:var(--ink-soft);"><em>变式：若基极改为接 +3 V，则 I<sub>B</sub> = 0.115 mA，I<sub>C</sub>′ = 4.6 mA，U<sub>CE</sub>′ = 12 − 4.6 = <strong>7.4 V &gt; 0.7 V</strong> → 放大状态！</em></small>
-      </div>
-    </div>
-    <div class="tip-box">
-      <strong>🎉 第 14 章通关！</strong>记住“断开假设法 + 稳压管先验击穿 + 三极管假设放大算 <span class="f">U<sub>CE</sub>′</span>”，本章基础分稳稳拿下。下一页直接进入模电第一大题：<strong>第 15 章 基本放大电路</strong>！
     </div>
     <div class="speaker-notes-data">
-      <div class="say">做完这三张小图，你已经把第 14 章最核心的 3 种题型全部摸透了！</div>
-      <p>特别看一眼图 (b)：算出来的 <span class="f">U<sub>CE</sub>′ = −2.4 V</span>，考试时千万别直接写“U<sub>CE</sub> = −2.4 V”交卷，要霸气地写一句：“因为 <span class="f">U<sub>CE</sub>′ &lt; U<sub>CES</sub></span>，假定不成立，晶体管工作在<strong>饱和区</strong>，实际 <span class="f">U<sub>CE</sub> ≈ 0.3 V</span>，<span class="f">I<sub>C</sub> = (12 − 0.3) / 1.5 = 7.8 mA</span>”。阅卷老师看了绝对开心！</p>
+      <div class="say">试着停在<strong>「图 (b) 饱和」</strong>，然后慢慢把 <strong>R<sub>B</sub> 滑块向右拖大</strong>（从 47 kΩ 拖到 100 kΩ）！</div>
+      <p>你会亲眼看到：<span class="f">I<sub>B</sub></span> 变小 → 假定电流 <span class="f">βI<sub>B</sub></span> 逐渐降到天花板 <span class="f">I<sub>CS</sub></span> 下面 → 假定 <span class="f">U<sub>CE</sub>′</span> 从负数升到正数超过 0.7 V → 管子从<strong>饱和区</strong>丝滑切换到<strong>放大区</strong>！</p>
+      <p>这就是为什么设计放大电路时，不能把 <span class="f">R<sub>B</sub></span> 选太小——选太小就会直接把管子推进饱和区导致严重失真！</p>
+    </div>
+  </section>
+
+  <!-- Slide 16: Worked Example 3 & Chapter Summary -->
+  <section class="slide" data-title="例题 3 精讲 & 第 14 章通关总结">
+    <span class="slide-kicker blue">教材经典例题精讲 · 14.5.4 &amp; 本章收官</span>
+    <h2>例题 3：三极管三态看图秒杀 &amp; 本章避坑清单</h2>
+    <figure class="fig" style="margin-bottom:12px;">
+      <img src="../assets/ch14_ex_bjt_3states.png" alt="三极管三态判别图" style="max-height:225px;">
+      <figcaption>图 14.08：NPN 硅管，U<sub>BE</sub> = 0.7 V，U<sub>CES</sub> = 0.3 V，β = 40</figcaption>
+    </figure>
+    <div class="cols-3 steps-anchor">
+      <div class="step-item" style="margin:0;font-size:13.5px;">
+        <span class="step-badge">图 (a) · 截止</span><br>
+        基极经 50 kΩ 接 <strong>−6 V</strong>，E 极接地 (0 V)。<br>
+        <span class="f">U<sub>BE</sub> &lt; 0 V &lt; 0.5 V</span> → 发射结反偏<br>
+        <strong>结论：截止状态！</strong><br>
+        <span class="f">I<sub>B</sub> = 0, I<sub>C</sub> = 0, U<sub>CE</sub> = +12 V</span>
+      </div>
+      <div class="step-item" style="margin:0;font-size:13.5px;">
+        <span class="step-badge">图 (b) · 饱和</span><br>
+        <span class="f">I<sub>B</sub> = (12 − 0.7) / 47 kΩ = 0.240 mA</span><br>
+        假定放大：<span class="f">I<sub>C</sub>′ = 40 × 0.240 = 9.62 mA</span><br>
+        <span class="f">U<sub>CE</sub>′ = 12 − 9.62 × 1.5 = <strong>−2.43 V &lt; 0.3 V</strong></span><br>
+        <strong>结论：饱和！</strong>实际 <span class="f">U<sub>CE</sub> ≈ 0.3 V</span>，<span class="f">I<sub>C</sub> = (12−0.3)/1.5 = <strong>7.80 mA</strong></span>
+      </div>
+      <div class="step-item" style="margin:0;font-size:13.5px;">
+        <span class="step-badge">图 (c) · 原题 &amp; 变式</span><br>
+        原书基极接 <strong>−6 V</strong> → 同 (a) <strong>截止状态！</strong><br>
+        <small style="color:var(--ink-soft);"><em>变式（改为接 +3 V，R<sub>B</sub>=20 kΩ，R<sub>C</sub>=1 kΩ）：<br>
+        I<sub>B</sub> = (3−0.7)/20 = 0.115 mA；<br>
+        I<sub>C</sub>′ = 4.6 mA；U<sub>CE</sub>′ = 12−4.6 = <strong>7.4 V &gt; 0.7 V</strong> → <strong>放大状态！</strong></em></small>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:12px;">
+      <strong>🎉 第 14 章通关！考前必背 5 条避坑口诀：</strong><br>
+      1. N 型 / P 型半导体整体永远是<strong>电中性</strong>；温度升高主要是<strong>少子</strong>剧增。<br>
+      2. 稳压管正常稳压必须<strong>反接 + 串限流电阻</strong>；正着接就是普通 0.7 V 硅管。<br>
+      3. 多二极管必须走<strong>断开假设法 3 步</strong>，支路有电阻必须<strong>算分压后复核</strong>。<br>
+      4. 稳压管计算先验 <span class="f">U<sub>开</sub> &gt; U<sub>Z</sub></span>；<strong>空载（R<sub>L</sub> 断开）</strong>时稳压管最容易烧毁。<br>
+      5. 三极管判饱和：假定放大算出 <span class="f">U<sub>CE</sub>′ ≤ 0.3 V</span> 立刻改写 <strong><span class="f">U<sub>CE</sub> ≈ 0.3 V</span></strong> 并重算 <span class="f">I<sub>C</sub></span>！
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">恭喜你把第 14 章从底层物理到期末大题全部打穿了！</div>
+      <p>如果这种<strong>“物理直觉图 + 不跳步推导 + 交互实验室”</strong>的精细度正合你胃口，接下来猫猫就可以按同一套高标准，把第 15 章（基本放大电路）、第 16 章（运放）到第 21 章（触发器/时序逻辑）一口气全升级！</p>
+      <p>休息一分钟，点右下角就可以进 <strong>第 15 章 基本放大电路</strong> 啦～</p>
     </div>
   </section>
 
 </div>
+
 <script src="deck-engine.js"></script>
+<script>
+(function () {
+  /* =========================================================
+   * Lab 1: PN Junction Interactive Simulator (Slide 3)
+   * ========================================================= */
+  const pnSlider = document.getElementById('pn-voltage');
+  if (pnSlider) {
+    const pnPresets = Array.from(document.querySelectorAll('[data-pn-preset]'));
+    const pnVal = document.getElementById('pn-voltage-val');
+    const pnDeplRect = document.getElementById('pn-depl-rect');
+    const pnDeplLabel = document.getElementById('pn-depl-label');
+    const pnIons = document.getElementById('pn-ions');
+    const pnBattText = document.getElementById('pn-batt-text');
+    const pnEextLine = document.getElementById('pn-eext-line');
+    const pnEextHead = document.getElementById('pn-eext-head');
+    const pnEextText = document.getElementById('pn-eext-text');
+    const pnCurrText = document.getElementById('pn-curr-text');
+    const pnStateCard = document.getElementById('pn-card-state');
+    const pnStateVal = document.getElementById('pn-state-val');
+    const pnWidthVal = document.getElementById('pn-width-val');
+    const pnFieldVal = document.getElementById('pn-field-val');
+    const pnMotionVal = document.getElementById('pn-motion-val');
+
+    function updatePN(u) {
+      pnSlider.value = u;
+      pnVal.textContent = (u > 0 ? '+' : '') + u.toFixed(1) + ' V';
+      pnPresets.forEach(b => b.classList.toggle('active', Math.abs(parseFloat(b.dataset.pnPreset) - u) < 0.05));
+
+      // Depletion width maps u in [-3, 1] -> width in [176, 26]
+      const w = Math.max(26, Math.min(176, Math.round(76 - u * 34)));
+      const x = 340 - w / 2;
+      pnDeplRect.setAttribute('x', x);
+      pnDeplRect.setAttribute('width', w);
+
+      // Draw fixed ions inside depletion layer
+      const cols = Math.max(1, Math.floor((w / 2 - 6) / 18));
+      let ionsSvg = '';
+      for (let c = 0; c < cols; c++) {
+        const lx = 340 - 12 - c * 18;
+        const rx = 340 + 12 + c * 18;
+        [96, 112].forEach(y => {
+          ionsSvg += `<text x="${lx}" y="${y}" text-anchor="middle" font-size="13" font-weight="700" fill="#c96f28">⊖</text>`;
+          ionsSvg += `<text x="${rx}" y="${y}" text-anchor="middle" font-size="13" font-weight="700" fill="#2563a6">⊕</text>`;
+        });
+      }
+      pnIons.innerHTML = ionsSvg;
+
+      if (u >= 0.5) {
+        pnBattText.textContent = `U = +${u.toFixed(1)} V（正偏导通）`;
+        pnBattText.setAttribute('fill', '#24685e');
+        pnDeplLabel.textContent = '耗尽层宽度：很窄（门槛被推开了！）';
+        pnCurrText.textContent = '✅ 正向电流顺畅导通！';
+        pnCurrText.setAttribute('fill', '#24685e');
+        pnEextLine.setAttribute('opacity', '1'); pnEextHead.setAttribute('opacity', '1'); pnEextText.setAttribute('opacity', '1');
+        pnEextLine.setAttribute('x1', '250'); pnEextLine.setAttribute('x2', '428');
+        pnEextHead.setAttribute('points', '434,78 423,72 423,84');
+        pnEextText.textContent = '外电场 →（抵消内电场）';
+        pnEextText.setAttribute('fill', '#24685e');
+        pnStateCard.className = 'metric-card good';
+        pnStateVal.textContent = '正向导通';
+        pnWidthVal.textContent = '变窄 ↓';
+        pnFieldVal.textContent = '削弱 ↓';
+        pnMotionVal.textContent = '多子扩散主导';
+      } else if (u > 0) {
+        pnBattText.textContent = `U = +${u.toFixed(1)} V（死区未通）`;
+        pnBattText.setAttribute('fill', '#c96f28');
+        pnDeplLabel.textContent = '耗尽层宽度：略窄（还没顶过 0.5 V 门槛）';
+        pnCurrText.textContent = '⏳ 死区内，电流 ≈ 0';
+        pnCurrText.setAttribute('fill', '#c96f28');
+        pnEextLine.setAttribute('opacity', '1'); pnEextHead.setAttribute('opacity', '1'); pnEextText.setAttribute('opacity', '1');
+        pnEextLine.setAttribute('x1', '280'); pnEextLine.setAttribute('x2', '396');
+        pnEextHead.setAttribute('points', '402,78 391,72 391,84');
+        pnEextText.textContent = '外电场 →（还不够强）';
+        pnEextText.setAttribute('fill', '#c96f28');
+        pnStateCard.className = 'metric-card warn';
+        pnStateVal.textContent = '死区未通';
+        pnWidthVal.textContent = '略变窄';
+        pnFieldVal.textContent = '略有削弱';
+        pnMotionVal.textContent = '尚无明显导通';
+      } else if (u === 0) {
+        pnBattText.textContent = 'U = 0.0 V（零偏平衡）';
+        pnBattText.setAttribute('fill', '#4e5963');
+        pnDeplLabel.textContent = '耗尽层宽度：动态平衡（无外加电场）';
+        pnCurrText.textContent = '⚖️ 扩散 = 漂移，净电流 0';
+        pnCurrText.setAttribute('fill', '#4e5963');
+        pnEextLine.setAttribute('opacity', '0'); pnEextHead.setAttribute('opacity', '0'); pnEextText.setAttribute('opacity', '0');
+        pnStateCard.className = 'metric-card';
+        pnStateVal.textContent = '动态平衡';
+        pnWidthVal.textContent = '正常宽度';
+        pnFieldVal.textContent = '初始平衡';
+        pnMotionVal.textContent = '净电流为 0';
+      } else {
+        pnBattText.textContent = `U = ${u.toFixed(1)} V（反偏截止）`;
+        pnBattText.setAttribute('fill', '#b83b3b');
+        pnDeplLabel.textContent = '耗尽层宽度：很宽（门槛堵得死死的！）';
+        pnCurrText.textContent = '🚫 反向截止（仅极小漏电）';
+        pnCurrText.setAttribute('fill', '#b83b3b');
+        pnEextLine.setAttribute('opacity', '1'); pnEextHead.setAttribute('opacity', '1'); pnEextText.setAttribute('opacity', '1');
+        pnEextLine.setAttribute('x1', '428'); pnEextLine.setAttribute('x2', '252');
+        pnEextHead.setAttribute('points', '246,78 257,72 257,84');
+        pnEextText.textContent = '外电场 ←（和内电场叠加！）';
+        pnEextText.setAttribute('fill', '#b83b3b');
+        pnStateCard.className = 'metric-card bad';
+        pnStateVal.textContent = '反向截止';
+        pnWidthVal.textContent = '变宽 ↑';
+        pnFieldVal.textContent = '增强 ↑';
+        pnMotionVal.textContent = '少子漂移主导';
+      }
+    }
+
+    pnSlider.addEventListener('input', () => updatePN(parseFloat(pnSlider.value)));
+    pnPresets.forEach(b => b.addEventListener('click', () => updatePN(parseFloat(b.dataset.pnPreset))));
+    updatePN(0.7);
+  }
+
+  /* =========================================================
+   * Lab 2: Diode V-I Curve Simulator (Slide 5)
+   * ========================================================= */
+  const viSupply = document.getElementById('vi-supply');
+  if (viSupply) {
+    let model = 'si';
+    const btns = Array.from(document.querySelectorAll('[data-vi-model]'));
+    const curveEl = document.getElementById('vi-curve');
+    const dot = document.getElementById('vi-dot');
+    const gx = document.getElementById('vi-gx');
+    const gy = document.getElementById('vi-gy');
+    const supVal = document.getElementById('vi-supply-val');
+    const stateCard = document.getElementById('vi-state-card');
+    const stateVal = document.getElementById('vi-state-val');
+    const udVal = document.getElementById('vi-ud-val');
+    const idVal = document.getElementById('vi-id-val');
+    const eqBox = document.getElementById('vi-eq-box');
+
+    // Coord map: x = 280 + U * 30, y = 135 - I(mA) * 7.5
+    const mx = u => 280 + u * 30;
+    const my = i => 135 - i * 7.5;
+
+    function curvePath(m) {
+      if (m === 'ideal') return `M ${mx(-6.5)} ${my(0)} L ${mx(0)} ${my(0)} L ${mx(0)} ${my(14)}`;
+      if (m === 'ge') return `M ${mx(-6.5)} ${my(-0.15)} L ${mx(0)} ${my(0)} L ${mx(0.15)} ${my(0.2)} L ${mx(0.3)} ${my(2.2)} L ${mx(0.32)} ${my(14)}`;
+      if (m === 'zener') return `M ${mx(-4.05)} ${my(-12.5)} L ${mx(-4.0)} ${my(-1.2)} L ${mx(-3.8)} ${my(-0.1)} L ${mx(0)} ${my(0)} L ${mx(0.5)} ${my(0.2)} L ${mx(0.7)} ${my(2.2)} L ${mx(0.72)} ${my(14)}`;
+      return `M ${mx(-6.5)} ${my(-0.05)} L ${mx(0)} ${my(0)} L ${mx(0.5)} ${my(0.2)} L ${mx(0.7)} ${my(2.2)} L ${mx(0.72)} ${my(14)}`;
+    }
+
+    function updateVI() {
+      const E = parseFloat(viSupply.value);
+      supVal.textContent = (E > 0 ? '+' : '') + E.toFixed(1) + ' V';
+      curveEl.setAttribute('d', curvePath(model));
+      const R = 0.2; // 200 ohm -> mA
+      const vf = model === 'ideal' ? 0 : model === 'ge' ? 0.3 : 0.7;
+      let ud = E, id = 0, st = '', cls = 'metric-card', html = '';
+
+      if (E >= vf) {
+        ud = vf;
+        id = (E - vf) / R;
+        st = '正向导通';
+        cls = 'metric-card good';
+        html = `<div class="d-line"><span class="d-tag">导通等效</span>管子压降锁死在 <b>+${vf.toFixed(1)} V</b>，多余电压全落在 200 Ω 电阻上</div>
+                <div class="d-line"><span class="d-tag">电流计算</span>I<sub>D</sub> = (${E.toFixed(1)} − ${vf.toFixed(1)}) / 0.2 kΩ = <b>${id.toFixed(2)} mA</b></div>`;
+      } else if (model === 'zener' && E <= -4.0) {
+        ud = -4.0;
+        id = (E - (-4.0)) / R; // negative
+        st = '反向稳压击穿';
+        cls = 'metric-card warn';
+        html = `<div class="d-line"><span class="d-tag warn">击穿稳压</span>反向电压已超过 U<sub>Z</sub> = 4.0 V，管压降锁死 <b>−4.00 V</b></div>
+                <div class="d-line"><span class="d-tag warn">电流计算</span>|I<sub>Z</sub>| = (${Math.abs(E).toFixed(1)} − 4.0) / 0.2 kΩ = <b>${Math.abs(id).toFixed(2)} mA</b></div>`;
+      } else {
+        ud = E;
+        id = 0;
+        st = E > 0 ? '正向死区（未通）' : '反向截止';
+        cls = E > 0 ? 'metric-card warn' : 'metric-card';
+        html = `<div class="d-line"><span class="d-tag">截止等效</span>未达到导通/击穿门槛，等效为<b>断线开路</b>（I<sub>D</sub> ≈ 0）</div>
+                <div class="d-line"><span class="d-tag">压降</span>全部电源电压 E 都落在二极管两端：U<sub>D</sub> = <b>${E.toFixed(2)} V</b></div>`;
+      }
+
+      const px = Math.max(40, Math.min(395, mx(ud)));
+      const py = Math.max(24, Math.min(228, my(id)));
+      dot.setAttribute('cx', px); dot.setAttribute('cy', py);
+      gx.setAttribute('x1', px); gx.setAttribute('y1', py); gx.setAttribute('x2', px); gx.setAttribute('y2', 135);
+      gy.setAttribute('x1', px); gy.setAttribute('y1', py); gy.setAttribute('x2', 280); gy.setAttribute('y2', py);
+      stateCard.className = cls;
+      stateVal.textContent = st;
+      udVal.textContent = (ud > 0 ? '+' : '') + ud.toFixed(2) + ' V';
+      idVal.textContent = (id > 0 ? '+' : '') + id.toFixed(2) + ' mA';
+      eqBox.innerHTML = html;
+    }
+
+    btns.forEach(b => b.addEventListener('click', () => {
+      model = b.dataset.viModel;
+      btns.forEach(x => x.classList.toggle('active', x === b));
+      updateVI();
+    }));
+    viSupply.addEventListener('input', updateVI);
+    updateVI();
+  }
+
+  /* =========================================================
+   * Lab 3: Two-Diode Clamp Simulator (Slide 9)
+   * ========================================================= */
+  const clampSvg = document.getElementById('clamp-svg');
+  if (clampSvg) {
+    let mode = '1404';
+    const vaEl = document.getElementById('clamp-va');
+    const vbEl = document.getElementById('clamp-vb');
+    const vaVal = document.getElementById('clamp-va-val');
+    const vbVal = document.getElementById('clamp-vb-val');
+    const vyVal = document.getElementById('clamp-vy-val');
+    const daCard = document.getElementById('clamp-da-card');
+    const dbCard = document.getElementById('clamp-db-card');
+    const daVal = document.getElementById('clamp-da-val');
+    const dbVal = document.getElementById('clamp-db-val');
+    const stepsBox = document.getElementById('clamp-steps-box');
+    const modeBtns = Array.from(document.querySelectorAll('[data-clamp-mode]'));
+
+    function renderClamp() {
+      const va = parseFloat(vaEl.value);
+      const vb = parseFloat(vbEl.value);
+      vaVal.textContent = (va > 0 ? '+' : '') + va.toFixed(1) + ' V';
+      vbVal.textContent = (vb > 0 ? '+' : '') + vb.toFixed(1) + ' V';
+
+      let vy = 0, daOn = false, dbOn = false, ida = 0, idb = 0, steps = '';
+      if (mode === '1404') {
+        // Common anode pulled up to +12V via 3.9k
+        const dA = 12 - va, dB = 12 - vb;
+        if (dA <= 0 && dB <= 0) {
+          vy = 12;
+          steps = `<div class="d-line"><span class="d-tag">断开算压差</span>ΔU<sub>A</sub> = ${dA.toFixed(1)} V, ΔU<sub>B</sub> = ${dB.toFixed(1)} V（都 ≤ 0）</div>
+                   <div class="d-line"><span class="d-tag">结论</span>两只管均截止！V<sub>Y</sub> 等于电源 <b>+12.0 V</b></div>`;
+        } else if (Math.abs(va - vb) < 0.01) {
+          daOn = dbOn = true; vy = va;
+          const itot = (12 - vy) / 3.9;
+          ida = idb = itot / 2;
+          steps = `<div class="d-line"><span class="d-tag">断开算压差</span>ΔU<sub>A</sub> = ΔU<sub>B</sub> = ${dA.toFixed(1)} V（完全相等！）</div>
+                   <div class="d-line"><span class="d-tag">结论</span>两只管<b>同时导通</b>，平分电流各 ${ida.toFixed(2)} mA</div>`;
+        } else if (va < vb) {
+          daOn = true; vy = va; ida = (12 - vy) / 3.9;
+          steps = `<div class="d-line"><span class="d-tag">① 断开算压差</span>ΔU<sub>A</sub> = <b>${dA.toFixed(1)} V</b> &gt; ΔU<sub>B</sub> = ${dB.toFixed(1)} V → <b>D<sub>A</sub> 先导通</b></div>
+                   <div class="d-line"><span class="d-tag">② 钳位与复核</span>V<sub>Y</sub> = ${vy.toFixed(1)} V；D<sub>B</sub> 压差 = ${(vy - vb).toFixed(1)} V &lt; 0 → 截止</div>`;
+        } else {
+          dbOn = true; vy = vb; idb = (12 - vy) / 3.9;
+          steps = `<div class="d-line"><span class="d-tag">① 断开算压差</span>ΔU<sub>B</sub> = <b>${dB.toFixed(1)} V</b> &gt; ΔU<sub>A</sub> = ${dA.toFixed(1)} V → <b>D<sub>B</sub> 先导通</b></div>
+                   <div class="d-line"><span class="d-tag">② 钳位与复核</span>V<sub>Y</sub> = ${vy.toFixed(1)} V；D<sub>A</sub> 压差 = ${(vy - va).toFixed(1)} V &lt; 0 → 截止</div>`;
+        }
+        clampSvg.innerHTML = `
+          <text x="215" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#24685e">+12 V</text>
+          <line x1="215" y1="30" x2="215" y2="52" stroke="#4e5963" stroke-width="2.5"/>
+          <rect x="200" y="52" width="30" height="44" rx="4" fill="#fff" stroke="#4e5963" stroke-width="2"/>
+          <text x="242" y="79" font-size="11.5" fill="#4e5963">3.9 kΩ</text>
+          <line x1="215" y1="96" x2="215" y2="122" stroke="#4e5963" stroke-width="2.5"/>
+          <circle cx="215" cy="122" r="5" fill="#24685e"/>
+          <text x="228" y="126" font-size="13" font-weight="700" fill="#24685e">Y = ${vy.toFixed(1)} V</text>
+          <!-- Branch A -->
+          <path d="M 215 122 L 130 122 L 130 190" fill="none" stroke="${daOn ? '#24685e' : '#b7bec2'}" stroke-width="${daOn ? 3.5 : 2}"/>
+          <polygon points="118,148 142,148 130,170" fill="${daOn ? '#24685e' : '#d5d9dc'}"/>
+          <line x1="118" y1="170" x2="142" y2="170" stroke="${daOn ? '#1b5249' : '#7d8a92'}" stroke-width="2.5"/>
+          <text x="98" y="162" font-size="12" font-weight="700" fill="${daOn ? '#1b5249' : '#7d8a92'}">D_A</text>
+          <text x="130" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2428">V_A = ${va.toFixed(1)} V</text>
+          <!-- Branch B -->
+          <path d="M 215 122 L 300 122 L 300 190" fill="none" stroke="${dbOn ? '#24685e' : '#b7bec2'}" stroke-width="${dbOn ? 3.5 : 2}"/>
+          <polygon points="288,148 312,148 300,170" fill="${dbOn ? '#24685e' : '#d5d9dc'}"/>
+          <line x1="288" y1="170" x2="312" y2="170" stroke="${dbOn ? '#1b5249' : '#7d8a92'}" stroke-width="2.5"/>
+          <text x="322" y="162" font-size="12" font-weight="700" fill="${dbOn ? '#1b5249' : '#7d8a92'}">D_B</text>
+          <text x="300" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2428">V_B = ${vb.toFixed(1)} V</text>
+        `;
+      } else {
+        // 14.05: Common cathode with 1k in branch A, 9k pull-down to GND
+        if (va <= 0 && vb <= 0) {
+          vy = 0;
+          steps = `<div class="d-line"><span class="d-tag">断开算压差</span>两输入都 ≤ 0 V → 均截止，V<sub>Y</sub> = <b>0.0 V</b></div>`;
+        } else {
+          // Suppose only A conducts: VyA = 0.9 * Va
+          const vyA = va > 0 ? 0.9 * va : 0;
+          if (vb > vyA) {
+            dbOn = true; vy = vb; idb = vb / 9;
+            if (va > vy) { daOn = true; ida = (va - vy) / 1; idb = vy / 9 - ida; }
+            steps = `<div class="d-line"><span class="d-tag warn">① 先看 D<sub>A</sub> 分压</span>若只通 D<sub>A</sub>，V<sub>Y</sub>′ = 0.9 × ${va.toFixed(1)} = <b>${vyA.toFixed(2)} V</b></div>
+                     <div class="d-line"><span class="d-tag warn">② 复核 D<sub>B</sub>！</span>V<sub>B</sub> (${vb.toFixed(1)} V) &gt; ${vyA.toFixed(2)} V → <b>D<sub>B</sub> 抢先/同时导通！</b>锁死 V<sub>Y</sub> = <b>${vy.toFixed(1)} V</b>${daOn ? '（D<sub>A</sub> 仍导通！）' : ''}</div>`;
+          } else {
+            daOn = true; vy = vyA; ida = vy / 9;
+            steps = `<div class="d-line"><span class="d-tag">① 先导通并分压</span>D<sub>A</sub> 导通，1 kΩ 与 9 kΩ 分压：V<sub>Y</sub>′ = 0.9 × ${va.toFixed(1)} = <b>${vy.toFixed(2)} V</b></div>
+                     <div class="d-line"><span class="d-tag">② 复核 D<sub>B</sub></span>U<sub>DB</sub> = ${vb.toFixed(1)} − ${vy.toFixed(2)} = ${(vb - vy).toFixed(2)} V ≤ 0 → <b>截止</b></div>`;
+          }
+        }
+        clampSvg.innerHTML = `
+          <!-- Branch A (with 1k series resistor) -->
+          <text x="125" y="25" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2428">V_A = ${va.toFixed(1)} V</text>
+          <line x1="125" y1="32" x2="125" y2="50" stroke="${daOn ? '#c96f28' : '#b7bec2'}" stroke-width="${daOn ? 3.5 : 2}"/>
+          <rect x="112" y="50" width="26" height="34" rx="4" fill="#fff" stroke="${daOn ? '#c96f28' : '#9aa3a8'}" stroke-width="2"/>
+          <text x="86" y="71" font-size="11.5" font-weight="700" fill="#c96f28">1 kΩ</text>
+          <line x1="125" y1="84" x2="125" y2="122" stroke="${daOn ? '#c96f28' : '#b7bec2'}" stroke-width="${daOn ? 3.5 : 2}"/>
+          <polygon points="113,92 137,92 125,112" fill="${daOn ? '#c96f28' : '#d5d9dc'}"/>
+          <line x1="113" y1="112" x2="137" y2="112" stroke="${daOn ? '#9f5212' : '#7d8a92'}" stroke-width="2.5"/>
+          <text x="90" y="106" font-size="12" font-weight="700" fill="${daOn ? '#9f5212' : '#7d8a92'}">D_A</text>
+          <!-- Branch B (direct) -->
+          <text x="300" y="25" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2428">V_B = ${vb.toFixed(1)} V</text>
+          <line x1="300" y1="32" x2="300" y2="122" stroke="${dbOn ? '#24685e' : '#b7bec2'}" stroke-width="${dbOn ? 3.5 : 2}"/>
+          <polygon points="288,88 312,88 300,108" fill="${dbOn ? '#24685e' : '#d5d9dc'}"/>
+          <line x1="288" y1="108" x2="312" y2="108" stroke="${dbOn ? '#1b5249' : '#7d8a92'}" stroke-width="2.5"/>
+          <text x="322" y="102" font-size="12" font-weight="700" fill="${dbOn ? '#1b5249' : '#7d8a92'}">D_B</text>
+          <!-- Node Y and 9k pull-down -->
+          <line x1="125" y1="122" x2="300" y2="122" stroke="#4e5963" stroke-width="2.5"/>
+          <circle cx="215" cy="122" r="5" fill="#24685e"/>
+          <text x="228" y="114" font-size="13" font-weight="700" fill="#24685e">Y = ${vy.toFixed(2)} V</text>
+          <line x1="215" y1="122" x2="215" y2="146" stroke="#4e5963" stroke-width="2.5"/>
+          <rect x="200" y="146" width="30" height="40" rx="4" fill="#fff" stroke="#4e5963" stroke-width="2"/>
+          <text x="242" y="170" font-size="11.5" fill="#4e5963">9 kΩ</text>
+          <line x1="215" y1="186" x2="215" y2="206" stroke="#4e5963" stroke-width="2.5"/>
+          <line x1="196" y1="206" x2="234" y2="206" stroke="#4e5963" stroke-width="3"/>
+          <line x1="203" y1="212" x2="227" y2="212" stroke="#4e5963" stroke-width="2"/>
+        `;
+      }
+
+      vyVal.textContent = vy.toFixed(2) + ' V';
+      daCard.className = daOn ? 'metric-card good' : 'metric-card';
+      dbCard.className = dbOn ? 'metric-card good' : 'metric-card';
+      daVal.textContent = daOn ? `导通 ${ida.toFixed(2)}mA` : '截止 (0)';
+      dbVal.textContent = dbOn ? `导通 ${idb.toFixed(2)}mA` : '截止 (0)';
+      stepsBox.innerHTML = steps;
+    }
+
+    modeBtns.forEach(b => b.addEventListener('click', () => {
+      mode = b.dataset.clampMode;
+      modeBtns.forEach(x => x.classList.toggle('active', x === b));
+      if (mode === '1404') { vaEl.value = 3; vbEl.value = 0; }
+      else { vaEl.value = 10; vbEl.value = 0; }
+      renderClamp();
+    }));
+    document.getElementById('clamp-preset-trap').addEventListener('click', () => {
+      mode = '1405';
+      modeBtns.forEach(x => x.classList.toggle('active', x.dataset.clampMode === '1405'));
+      vaEl.value = 10; vbEl.value = 9.5;
+      renderClamp();
+    });
+    vaEl.addEventListener('input', renderClamp);
+    vbEl.addEventListener('input', renderClamp);
+    renderClamp();
+  }
+
+  /* =========================================================
+   * Lab 4: Zener Regulator Simulator (Slide 11)
+   * ========================================================= */
+  const znE = document.getElementById('zn-e');
+  if (znE) {
+    let r2Open = false;
+    const znR1 = document.getElementById('zn-r1');
+    const znR2 = document.getElementById('zn-r2');
+    const znOpenBtn = document.getElementById('zn-toggle-open');
+
+    function updateZener() {
+      const E = parseFloat(znE.value);
+      const R1 = parseFloat(znR1.value);
+      const R2 = parseFloat(znR2.value);
+      const UZ = 10, IZM = 8;
+
+      document.getElementById('zn-e-val').textContent = `${E} V`;
+      document.getElementById('zn-r1-val').textContent = `${R1} Ω`;
+      document.getElementById('zn-r2-val').textContent = r2Open ? '∞（断开）' : `${R2} Ω`;
+      znR2.disabled = r2Open;
+      znOpenBtn.classList.toggle('active', r2Open);
+
+      const uOpen = r2Open ? E : (R2 / (R1 + R2)) * E;
+      let uo = uOpen, ir1 = 0, ir2 = 0, iz = 0, state = '', cls = '', diag = '';
+
+      if (uOpen < UZ) {
+        uo = uOpen;
+        ir1 = (E - uo) / R1 * 1000;
+        ir2 = r2Open ? 0 : ir1;
+        iz = 0;
+        state = '未击穿截止';
+        cls = 'metric-card warn';
+        diag = `<div class="d-line"><span class="d-tag warn">验击穿失败</span>U<sub>开</sub> = ${uOpen.toFixed(2)} V &lt; U<sub>Z</sub> (10 V)，管子<b>没击穿</b>！</div>
+                <div class="d-line"><span class="d-tag warn">结果</span>等效开路 I<sub>Z</sub> = 0，输出电压直接等于 U<sub>开</sub> = <b>${uo.toFixed(2)} V</b></div>`;
+      } else {
+        uo = UZ;
+        ir1 = (E - UZ) / R1 * 1000;
+        ir2 = r2Open ? 0 : UZ / R2 * 1000;
+        iz = ir1 - ir2;
+        if (iz > IZM) {
+          state = '⚠️ 过流烧毁！';
+          cls = 'metric-card bad';
+          const r1Min = Math.ceil((E - UZ) / (IZM / 1000));
+          diag = `<div class="d-line"><span class="d-tag bad">超红线报警</span>I<sub>Z</sub> = ${ir1.toFixed(2)} − ${ir2.toFixed(2)} = <b>${iz.toFixed(2)} mA &gt; 8 mA</b>！</div>
+                  <div class="d-line"><span class="d-tag bad">救命方案</span>把限流电阻 R<sub>1</sub> 至少调大到 <b>${r1Min} Ω</b> 以上！</div>`;
+        } else {
+          state = '✅ 正常稳压';
+          cls = 'metric-card good';
+          diag = `<div class="d-line"><span class="d-tag">验击穿通过</span>U<sub>开</sub> = ${uOpen.toFixed(2)} V ≥ 10 V → 输出死锁在 <b>10.00 V</b></div>
+                  <div class="d-line"><span class="d-tag">KCL 分流</span>I<sub>Z</sub> = ${ir1.toFixed(2)} − ${ir2.toFixed(2)} = <b>${iz.toFixed(2)} mA ≤ 8 mA</b>（安全）</div>`;
+        }
+      }
+
+      document.getElementById('zn-state-card').className = cls;
+      document.getElementById('zn-state-val').textContent = state;
+      document.getElementById('zn-uopen-val').textContent = uOpen.toFixed(2) + ' V';
+      document.getElementById('zn-uo-val').textContent = uo.toFixed(2) + ' V';
+
+      const scale = 22;
+      document.getElementById('zn-bar-r1').style.width = Math.min(100, (ir1 / scale) * 100) + '%';
+      document.getElementById('zn-bar-r2').style.width = Math.min(100, (ir2 / scale) * 100) + '%';
+      const bz = document.getElementById('zn-bar-z');
+      bz.style.width = Math.min(100, (iz / scale) * 100) + '%';
+      bz.className = iz > IZM ? 'bar-fill danger' : 'bar-fill zener';
+
+      document.getElementById('zn-txt-r1').textContent = ir1.toFixed(2) + ' mA';
+      document.getElementById('zn-txt-r2').textContent = ir2.toFixed(2) + ' mA';
+      document.getElementById('zn-txt-z').textContent = iz.toFixed(2) + ' mA';
+      document.getElementById('zn-diag-box').innerHTML = diag;
+    }
+
+    znE.addEventListener('input', updateZener);
+    znR1.addEventListener('input', updateZener);
+    znR2.addEventListener('input', updateZener);
+    znOpenBtn.addEventListener('click', () => { r2Open = !r2Open; updateZener(); });
+    document.getElementById('zn-preset-normal').addEventListener('click', () => {
+      r2Open = false; znE.value = 20; znR1.value = 900; znR2.value = 1100; updateZener();
+    });
+    document.getElementById('zn-preset-off').addEventListener('click', () => {
+      r2Open = false; znE.value = 20; znR1.value = 900; znR2.value = 500; updateZener();
+    });
+    updateZener();
+  }
+
+  /* =========================================================
+   * Lab 5: BJT 3-State Lab (Slide 15)
+   * ========================================================= */
+  const bjtUbb = document.getElementById('bjt-ubb');
+  if (bjtUbb) {
+    const bjtRb = document.getElementById('bjt-rb');
+    const bjtRc = document.getElementById('bjt-rc');
+    const VCC = 12, BETA = 40, UBE = 0.7, UCES = 0.3;
+
+    function updateBJT() {
+      const UBB = parseFloat(bjtUbb.value);
+      const RB = parseFloat(bjtRb.value);
+      const RC = parseFloat(bjtRc.value);
+      document.getElementById('bjt-ubb-val').textContent = (UBB > 0 ? '+' : '') + UBB.toFixed(1) + ' V';
+      document.getElementById('bjt-rb-val').textContent = `${RB} kΩ`;
+      document.getElementById('bjt-rc-val').textContent = `${RC.toFixed(1)} kΩ`;
+
+      const ICS = (VCC - UCES) / RC;
+      let ib = 0, icp = 0, ucep = VCC, ic = 0, uce = VCC, state = '', cls = '', steps = '', junc = '';
+
+      if (UBB <= 0.5) {
+        state = '截止区';
+        cls = 'metric-card';
+        steps = `<div class="d-line"><span class="d-tag">第 1 步</span>U<sub>BB</sub> = ${UBB.toFixed(1)} V ≤ 0.5 V → <b>发射结打不开！</b></div>
+                 <div class="d-line"><span class="d-tag">结论</span>直接判<b>截止区</b>：I<sub>B</sub> = 0，I<sub>C</sub> = 0，U<sub>CE</sub> = +12.0 V</div>`;
+        junc = `发射结：<b>反偏 / 零偏</b> &nbsp;｜&nbsp; 集电结：<b>反偏</b> &nbsp;｜&nbsp; 相当于 C-E 之间<b>断开</b>`;
+      } else {
+        ib = (UBB - UBE) / RB;
+        icp = BETA * ib;
+        ucep = VCC - icp * RC;
+        if (ucep <= UCES) {
+          state = '饱和区';
+          cls = 'metric-card warn';
+          ic = ICS;
+          uce = UCES;
+          steps = `<div class="d-line"><span class="d-tag">假定放大</span>I<sub>B</sub> = (${UBB.toFixed(1)}−0.7)/${RB} = <b>${ib.toFixed(3)} mA</b>，I<sub>C</sub>′ = 40×${ib.toFixed(3)} = <b>${icp.toFixed(2)} mA</b></div>
+                   <div class="d-line"><span class="d-tag bad">假设破产！</span>U<sub>CE</sub>′ = 12 − ${icp.toFixed(2)}×${RC.toFixed(1)} = <b>${ucep.toFixed(2)} V ≤ 0.3 V</b></div>
+                   <div class="d-line"><span class="d-tag warn">重算实际</span>U<sub>CE</sub> = <b>0.30 V</b>，I<sub>C</sub> = (12−0.3)/${RC.toFixed(1)} = <b>${ic.toFixed(2)} mA</b></div>`;
+          junc = `发射结：<b>正偏</b> &nbsp;｜&nbsp; 集电结：<b>正偏</b> &nbsp;｜&nbsp; 相当于 C-E 之间<b>开关闭合</b>`;
+        } else {
+          state = '放大区';
+          cls = 'metric-card good';
+          ic = icp;
+          uce = ucep;
+          steps = `<div class="d-line"><span class="d-tag">假定放大</span>I<sub>B</sub> = (${UBB.toFixed(1)}−0.7)/${RB} = <b>${ib.toFixed(3)} mA</b>，I<sub>C</sub>′ = 40×${ib.toFixed(3)} = <b>${icp.toFixed(2)} mA</b></div>
+                   <div class="d-line"><span class="d-tag">验算通过！</span>U<sub>CE</sub>′ = 12 − ${icp.toFixed(2)}×${RC.toFixed(1)} = <b>${ucep.toFixed(2)} V &gt; 0.7 V</b> → 确实在放大区！</div>`;
+          junc = `发射结：<b>正偏</b> &nbsp;｜&nbsp; 集电结：<b>反偏</b> &nbsp;｜&nbsp; 满足 <b>I<sub>C</sub> = βI<sub>B</sub></b>`;
+        }
+      }
+
+      document.getElementById('bjt-state-card').className = cls;
+      document.getElementById('bjt-state-val').textContent = state;
+      document.getElementById('bjt-ic-val').textContent = ic.toFixed(2) + ' mA';
+      document.getElementById('bjt-uce-val').textContent = uce.toFixed(2) + ' V';
+      document.getElementById('bjt-steps-box').innerHTML = steps;
+      document.getElementById('bjt-junc-box').innerHTML = junc;
+
+      const scale = Math.max(15, icp * 1.1, ICS * 1.1);
+      document.getElementById('bjt-bar-icp').style.width = Math.min(100, (icp / scale) * 100) + '%';
+      document.getElementById('bjt-bar-ics').style.width = Math.min(100, (ICS / scale) * 100) + '%';
+      document.getElementById('bjt-txt-icp').textContent = icp.toFixed(2) + ' mA';
+      document.getElementById('bjt-txt-ics').textContent = ICS.toFixed(2) + ' mA';
+    }
+
+    const pA = document.getElementById('bjt-preset-a');
+    const pB = document.getElementById('bjt-preset-b');
+    const pC = document.getElementById('bjt-preset-c');
+    function setActive(btn) { [pA, pB, pC].forEach(x => x.classList.toggle('active', x === btn)); }
+
+    pA.addEventListener('click', () => { bjtUbb.value = -6; bjtRb.value = 50; bjtRc.value = 1; setActive(pA); updateBJT(); });
+    pB.addEventListener('click', () => { bjtUbb.value = 12; bjtRb.value = 47; bjtRc.value = 1.5; setActive(pB); updateBJT(); });
+    pC.addEventListener('click', () => { bjtUbb.value = 3; bjtRb.value = 20; bjtRc.value = 1; setActive(pC); updateBJT(); });
+    [bjtUbb, bjtRb, bjtRc].forEach(el => el.addEventListener('input', updateBJT));
+    updateBJT();
+  }
+})();
+</script>
 </body>
 </html>

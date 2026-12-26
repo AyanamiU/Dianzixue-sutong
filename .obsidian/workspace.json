@@ -11,17 +11,13 @@
             "id": "c3a89247431effde",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "bases",
               "state": {
-                "file": "01-模拟电子技术/第14章-二极管和晶体管.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
+                "file": "未命名 1.base",
+                "viewName": "视图"
               },
-              "icon": "lucide-file",
-              "title": "第14章-二极管和晶体管"
+              "icon": "lucide-table",
+              "title": "未命名 1"
             }
           }
         ]
@@ -182,11 +178,33 @@
                 "initialAgentId": "antigravity-cli"
               },
               "icon": "bot-message-square",
-              "title": "New session"
+              "title": "做方法整理笔记"
+            }
+          },
+          {
+            "id": "b876198b35318dab",
+            "type": "leaf",
+            "state": {
+              "type": "file-properties",
+              "state": {
+                "file": "未命名 1.base"
+              },
+              "icon": "lucide-info",
+              "title": "笔记属性"
+            }
+          },
+          {
+            "id": "bbbdf68a1243f4f5",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 7
       }
     ],
     "direction": "horizontal",
@@ -201,11 +219,17 @@
       "templates:插入模板": false,
       "command-palette:打开命令面板": false,
       "bases:新建数据库": false,
-      "agent-client:Open agent client": false
+      "agent-client:Open agent client": false,
+      "obsidian-git:Open Git source control": false
     }
   },
   "active": "3ff85fdb66826f30",
   "lastOpenFiles": [
+    "未命名 1.base",
+    "未命名.base",
+    "01-模拟电子技术/第14章-二极管和晶体管.md",
+    "assets/Pasted image 20261226160719.png",
+    "assets/ch14_sop_diode_6steps.jpg",
     "slides/08-ch19-22-23-overview.html",
     "slides/07-ch21-seq-logic.html",
     "slides/06-ch20-comb-logic.html",
@@ -215,10 +239,7 @@
     "slides/02-ch15-amp.html",
     "slides/01-ch14-diode-bjt.html",
     "slides/index.html",
-    "slides/deck-engine.js",
-    "slides/assets-style.css",
     "00-速通总览（MOC）.md",
-    "01-模拟电子技术/第14章-二极管和晶体管.md",
     "02-数字电子技术/第20章-门电路和组合逻辑电路.md",
     "assets/ch18_series_regulator.png",
     "assets/ch15_emitter_follower.png",
@@ -228,8 +249,6 @@
     "assets/ch17_ex_2stage_feedback.png",
     "assets/ch15_divider_bias_dc.png",
     "assets/ch15_ce_ac_micro.png",
-    "assets/ch14_ex_zener_limit.png",
-    "assets/ch14_ex_two_diodes.png",
     "03-高频大题专项与避坑指南.md",
     "00-全书核心公式与秒杀口诀速查表.md"
   ]
