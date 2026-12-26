@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第14章 二极管和晶体管 · 交互精讲</title>
+  <link rel="stylesheet" href="assets-style.css">
+</head>
+<body data-deck-id="ch14" data-deck-title="第14章 二极管和晶体管" data-next-deck="02-ch15-amp.html" data-next-label="第15章 基本放大电路">
+<div class="slide-stage">
+
+  <!-- Slide 1: Cover -->
+  <section class="slide cover" data-title="封面与本章地图">
+    <span class="slide-kicker">第一篇 · 模拟电子技术 · 第 14 章</span>
+    <h1>二极管和晶体管</h1>
+    <p class="slide-lead">模电的“地基章”：不用背半导体物理，你只需要搞懂两个零件的脾气——<strong>单行道阀门（二极管）</strong>和<strong>水流调节阀（三极管）</strong>。</p>
+    <div class="cover-meta">
+      <span class="pill">重要度：⭐⭐⭐（基础必考）</span>
+      <span class="pill">考试题型：概念选填 + 钳位计算 + 三态判别</span>
+      <span class="pill">预计用时：25 分钟</span>
+    </div>
+    <div class="cover-roadmap">
+      <div class="roadmap-item"><strong>第 2 页</strong>N 型 / P 型半导体 &amp; PN 结</div>
+      <div class="roadmap-item"><strong>第 3 页</strong>二极管 &amp; 稳压管脾气表</div>
+      <div class="roadmap-item"><strong>第 4 页</strong>万能 SOP：断开假设法</div>
+      <div class="roadmap-item"><strong>第 5 页</strong>例题 1：双二极管钳位（含陷阱）</div>
+      <div class="roadmap-item"><strong>第 6 页</strong>例题 2：稳压管限流电阻验算</div>
+      <div class="roadmap-item"><strong>第 7-8 页</strong>三极管三个工作区 &amp; 秒判口诀</div>
+      <div class="roadmap-item"><strong>第 9 页</strong>例题 3：三极管三态看图秒杀</div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">欢迎来到第一讲！很多同学一打开模电就被“空穴、耗尽层、本征激发”劝退了，其实期末考试根本不考那些复杂的物理推导。</div>
+      <p>这一章你只要牢牢抓住 <strong>3 件事</strong>就能拿满分：</p>
+      <p>1. 会用「断开假设法」判断几只二极管谁导通、谁截止；<br>2. 会算稳压管电路里流过稳压管的电流 <span class="f">I<sub>Z</sub></span>，别让它烧掉；<br>3. 看到三极管电路，会秒判它是「截止、放大、还是饱和」。</p>
+      <p>准备好了就按 <strong>右方向键 →</strong> 或点右下角「下一页」，猫猫带你慢慢拆！</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Semiconductor & PN Junction -->
+  <section class="slide" data-title="半导体与 PN 结（说人话版）">
+    <span class="slide-kicker">核心概念 1 / 3</span>
+    <h2>半导体与 PN 结：记住“单行道”就行</h2>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">🧪 三种半导体对照（选填常考）</div>
+        <table class="nice">
+          <thead><tr><th>类型</th><th>掺了什么</th><th>多子（主力军）</th><th>电性</th></tr></thead>
+          <tbody>
+            <tr><td><strong>本征</strong></td><td>纯净无杂质</td><td>自由电子 = 空穴</td><td>电中性</td></tr>
+            <tr><td><strong>N 型</strong></td><td>5 价（磷/砷）</td><td><strong>自由电子</strong></td><td><strong>仍电中性！</strong></td></tr>
+            <tr><td><strong>P 型</strong></td><td>3 价（硼/镓）</td><td><strong>空穴</strong></td><td><strong>仍电中性！</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="trap-box">
+          <strong>⚠️ 期末高频坑：</strong>N 型半导体带负电吗？<strong>错！</strong>它只是“能跑的自由电子多”，原子核里的正电荷也一样多，整体永远是<strong>电中性</strong>！
+        </div>
+      </div>
+      <div class="card tint">
+        <div class="card-title">🚪 PN 结 = 单向导电的门</div>
+        <ul>
+          <li><strong>正偏（P 接高，N 接低）</strong>：门被推开！内电场<strong>削弱</strong>，耗尽层<strong>变窄</strong> → <strong>导通</strong>。</li>
+          <li><strong>反偏（P 接低，N 接高）</strong>：门被顶死！内电场<strong>增强</strong>，耗尽层<strong>变宽</strong> → <strong>截止</strong>。</li>
+        </ul>
+        <div class="analogy-box">
+          <strong>🐱 说人话比喻：</strong>把 PN 结想象成地铁里的<strong>单向闸机</strong>。你顺着箭头走（正偏），闸机哗地打开随便过；你想逆着走（反偏），闸机纹丝不动把你挡在外面。
+        </div>
+      </div>
+    </div>
+    <div class="quiz">
+      <div class="quiz-q">🎯 小测一下：把 3 价的硼掺进硅里得到 P 型半导体，这块半导体整体带什么电？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-correct="false" data-explain="空穴多只是导电的“空位”多，硼原子本身是电中性的，掺进去不会凭空带电。">带正电</button>
+        <button class="quiz-opt" data-correct="false" data-explain="自由电子很少的是 P 型，而且不管哪种半导体，整体正负电荷总数永远相等。">带负电</button>
+        <button class="quiz-opt" data-correct="true" data-explain="完全正确！这是选择题头号陷阱：P 型和 N 型整体都是电中性！">电中性（不带电）</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这一页你不需要记什么是共价键，只要记住一句话：<strong>N = Negative（电子多），P = Positive（空穴多）</strong>，但两块料本身都是电中性的！</div>
+      <p class="qa-q">Q：老师常问“正偏时耗尽层变宽还是变窄”怎么记？</p>
+      <p class="qa-a">你就想：<strong>耗尽层 = 挡路的门槛</strong>。导通就是路通了，门槛当然要<strong>变窄</strong>、内电场<strong>削弱</strong>！反过来截止就是门槛堵得死死的，耗尽层<strong>变宽</strong>、内电场<strong>增强</strong>。是不是一下就记住了？</p>
+    </div>
+  </section>
+
+  <!-- Slide 3: Diode & Zener -->
+  <section class="slide" data-title="二极管与稳压管脾气表">
+    <span class="slide-kicker">核心概念 2 / 3</span>
+    <h2>普通二极管 vs 稳压二极管</h2>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">▶| 普通二极管（只让正向过）</div>
+        <p>做题时先看题目说没说“<strong>理想二极管</strong>”：</p>
+        <ul>
+          <li><strong>理想管</strong>：正向导通压降 <span class="f">U<sub>D</sub> = 0 V</span>（直接画成一根导线！）；反偏时相当于<strong>断线开路</strong>。</li>
+          <li><strong>硅管</strong>（最常用）：死区 0.5 V，导通压降 <span class="f">U<sub>D</sub> ≈ 0.7 V</span>。</li>
+          <li><strong>锗管</strong>：死区 0.1 V，导通压降 <span class="f">U<sub>D</sub> ≈ 0.3 V</span>。</li>
+        </ul>
+        <div class="analogy-box">
+          <strong>🐱 记法：</strong>三角形箭头指的方向就是电流允许通过的方向；前面的竖杠像一堵墙，电流从竖杠那头撞过来会被挡住。
+        </div>
+      </div>
+      <div class="card warm">
+        <div class="card-title">⚡ 稳压二极管 D<sub>Z</sub>（反着接才稳压！）</div>
+        <p>稳压管有<strong>三种可能状态</strong>，看它两端电压怎么加：</p>
+        <table class="nice">
+          <thead><tr><th>外加电压情况</th><th>稳压管工作状态</th><th>等效成什么</th></tr></thead>
+          <tbody>
+            <tr><td><strong>反向，且 |U| ≥ U<sub>Z</sub></strong></td><td><strong>正常稳压击穿</strong></td><td>稳压值 <strong>U<sub>Z</sub></strong> 的电池</td></tr>
+            <tr><td>反向，但 |U| &lt; U<sub>Z</sub></td><td>未击穿截止</td><td>断线（开路）</td></tr>
+            <tr><td><strong>正向导通</strong></td><td>和普通管一样</td><td>0.7 V（硅管）</td></tr>
+          </tbody>
+        </table>
+        <div class="trap-box">
+          <strong>⚠️ 命根子规则：</strong>稳压管正常稳压时，<strong>必须反接</strong>（阴极接高电位），并且电路里<strong>必须串联限流电阻 R</strong>，否则电流飙升会直接烧毁！
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">稳压管就是个“倔强的大坝”！平时反着接，水压不够（不到 <span class="f">U<sub>Z</sub></span>）它死活不开闸；一旦水压冲到 <span class="f">U<sub>Z</sub></span>，它就精准开闸泄洪，把两端电压死死锁在 <span class="f">U<sub>Z</sub></span> 不动。</div>
+      <p><strong>考试最爱坑你两点：</strong></p>
+      <p>1. 忘了先算“稳压管不在的时候，它两端的开路电压够不够 <span class="f">U<sub>Z</sub></span>”。不够的话它根本没击穿，直接开路算！</p>
+      <p>2. 题目把稳压管<strong>正着接</strong>了！那它就是个普通硅二极管，压降只有 0.7 V，千万别傻乎乎代 <span class="f">U<sub>Z</sub></span>！</p>
+    </div>
+  </section>
+
+  <!-- Slide 4: SOP Diode Disconnect -->
+  <section class="slide" data-title="万能方法：断开假设法">
+    <span class="slide-kicker warm">万能解题 SOP · 第 1 招</span>
+    <h2>多二极管谁导通？记住“断开假设法”3 步走</h2>
+    <div class="cols-2-wide-right">
+      <div class="card tint">
+        <div class="card-title">✍️ 看图动笔 3 步</div>
+        <ol>
+          <li><strong>第 1 步（全擦掉算电位）</strong><br>假设图中所有二极管都<strong>断开</strong>，算出每只管子的阳极电位 <span class="f">V<sub>+</sub></span> 和阴极电位 <span class="f">V<sub>−</sub></span>，再算出正向压差 <span class="f">ΔU = V<sub>+</sub> − V<sub>−</sub></span>。</li>
+          <li><strong>第 2 步（压差最大者先导通）</strong><br>
+            • <strong>共阴极</strong>：阳极电位<strong>最高</strong>的那只先导通；<br>
+            • <strong>共阳极</strong>：阴极电位<strong>最低</strong>的那只先导通。<br>
+            把它换成导线（理想管）或 0.7 V（硅管），<strong>锁死公共点电位 V<sub>Y</sub></strong>！</li>
+          <li><strong>第 3 步（回代复核，绝不能省！）</strong><br>用新的 <span class="f">V<sub>Y</sub></span> 回头检查剩下每只管子：只有 <span class="f">V<sub>+</sub> − V<sub>−</sub> &lt; U<sub>导通</sub></span> 才能确认它真的截止！</li>
+        </ol>
+      </div>
+      <figure class="fig tall">
+        <img src="../assets/sop_01_diode_disconnect.svg" alt="断开假设法流程图">
+        <figcaption>仓库原图：sop_01_diode_disconnect.svg</figcaption>
+      </figure>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">遇到两三只二极管挤在一起的题，千万别凭感觉猜！就按右边这张图，当个没有感情的机器走 3 步。</div>
+      <p>为什么第 2 步是“<strong>压差最大的先抢跑</strong>”？你想啊，电源电压是一点点升上去的，最先达到导通门槛的一定是跨在两端压差最大的那只管子。它一导通，就把公共点的电位给“钳死”了，其他管子通常就被顶成反偏，干瞪眼打不开了。</p>
+      <p class="qa-q">Q：那为什么第 3 步不能省？</p>
+      <p class="qa-a">如果二极管支路上<strong>串了电阻</strong>，第一只管导通后电压会分压，公共点没被完全钳死，第二只管就<strong>可能也跟着导通</strong>！下一页的例题 1 右图就是专门练这个陷阱的。</p>
+    </div>
+  </section>
+
+  <!-- Slide 5: Worked Example 1 (Two Diodes) -->
+  <section class="slide" data-title="例题 1：双二极管钳位（含陷阱）">
+    <span class="slide-kicker blue">教材经典例题精讲 · 14.3.4 &amp; 14.3.5</span>
+    <h2>例题 1：双二极管钳位电路计算</h2>
+    <div class="cols-2-wide-left">
+      <div>
+        <figure class="fig">
+          <img src="../assets/ch14_ex_two_diodes.png" alt="双二极管钳位电路图">
+          <figcaption>左：图 14.04（无支路电阻）｜ 右：图 14.05（串联 1 kΩ 电阻陷阱！）</figcaption>
+        </figure>
+        <div class="card" style="margin-top:12px;">
+          <strong>题目（均设理想二极管，导通压降 = 0 V）：</strong><br>
+          ① 左图 14.04：<span class="f">V<sub>A</sub> = +3 V, V<sub>B</sub> = 0 V</span>，求 <span class="f">V<sub>Y</sub></span> 及各管电流；<br>
+          ② 右图 14.05：<span class="f">V<sub>A</sub> = +10 V, V<sub>B</sub> = 0 V</span>，求谁导通？<span class="f">V<sub>Y</sub></span> 等于多少？
+        </div>
+      </div>
+      <div class="steps-anchor">
+        <div class="step-item">
+          <span class="step-badge">① 左图·断开算压差</span>
+          阳极公共点 Y 经 3.9 kΩ 接 +12 V，所以 <span class="f">V<sub>+</sub> = +12 V</span>。<br>
+          <span class="f">ΔU<sub>A</sub> = 12 − 3 = 9 V</span>；<span class="f">ΔU<sub>B</sub> = 12 − 0 = 12 V</span>。
+        </div>
+        <div class="step-item">
+          <span class="step-badge">② 左图·先导通钳位</span>
+          <span class="f">ΔU<sub>B</sub></span> 更大（共阳极，谁阴极低谁先通）→ <strong>D<sub>B</sub> 优先导通！</strong><br>
+          理想管导通直接把 Y 点钳死在 <span class="f"><strong>V<sub>Y</sub> = V<sub>B</sub> = 0 V</strong></span>。
+        </div>
+        <div class="step-item">
+          <span class="step-badge">③ 左图·复核与算电流</span>
+          D<sub>A</sub> 压降 = <span class="f">V<sub>Y</sub> − V<sub>A</sub> = 0 − 3 = −3 V &lt; 0</span> → <strong>D<sub>A</sub> 截止（I<sub>DA</sub> = 0）</strong>。<br>
+          流过 D<sub>B</sub> 的电流：<span class="f">I<sub>DB</sub> = (12 − 0) / 3.9 kΩ ≈ <strong>3.08 mA</strong></span>。
+        </div>
+        <div class="step-item">
+          <span class="step-badge">④ 右图·陷阱复核！</span>
+          断开看 <span class="f">ΔU<sub>A</sub> = 10 V</span>，所以 <strong>D<sub>A</sub> 先导通</strong>。但 D<sub>A</sub> 支路串了 1 kΩ，它和底部 9 kΩ <strong>分压</strong>！
+          <div class="eq"><span class="f">V<sub>Y</sub>′</span> = <span class="frac"><span class="num">9</span><span class="den">1 + 9</span></span> × 10 = <strong>+9 V</strong></div>
+          再查 D<sub>B</sub>：<span class="f">U<sub>DB</sub> = 0 − 9 = −9 V &lt; 0</span> → D<sub>B</sub> 仍截止，最终 <strong>V<sub>Y</sub> = +9 V</strong>！
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">左图就是最经典的“钳位”：Y 点本来想跟着 +12 V 走，结果被 D<sub>B</sub> 一根导线硬生生拉到了 0 V！</div>
+      <p><strong>右图千万留神！</strong>如果考官把右图的 <span class="f">V<sub>B</sub></span> 悄悄改成 <strong>+9.5 V</strong>，那 D<sub>A</sub> 先导通分压得到 <span class="f">V<sub>Y</sub>′ = +9 V</span> 后，你会发现 D<sub>B</sub> 的阳极 (+9.5 V) 比阴极 (+9 V) 高！于是 <strong>D<sub>B</sub> 也会跟着导通</strong>，两只管同时干活！</p>
+      <p>记住：<strong>只要支路上有电阻，就一定要算分压再复核！</strong></p>
+    </div>
+  </section>
+
+  <!-- Slide 6: Worked Example 2 (Zener) -->
+  <section class="slide" data-title="例题 2：稳压管限流电阻验算">
+    <span class="slide-kicker blue">教材经典例题精讲 · 14.4.1</span>
+    <h2>例题 2：稳压管安全电流验算 &amp; 负载开路故障</h2>
+    <div class="cols-2-wide-left">
+      <div>
+        <figure class="fig">
+          <img src="../assets/ch14_ex_zener_limit.png" alt="稳压管限流电路">
+          <figcaption>图 14.07：稳压管并联在负载 R<sub>2</sub> 两端</figcaption>
+        </figure>
+        <div class="card" style="margin-top:12px;">
+          <strong>已知：</strong><span class="f">E = 20 V, R<sub>1</sub> = 900 Ω, R<sub>2</sub> = 1100 Ω</span>，稳压管 <span class="f">U<sub>Z</sub> = 10 V</span>，最大稳定电流 <span class="f">I<sub>ZM</sub> = 8 mA</span>。<br>
+          <strong>求：</strong>① <span class="f">I<sub>Z</sub></span> 是多少？安全吗？<br>② 如果负载 <span class="f">R<sub>2</sub></span> 断开了，会发生什么？
+        </div>
+      </div>
+      <div class="steps-anchor">
+        <div class="step-item">
+          <span class="step-badge">第 1 步</span> <strong>先验能否击穿</strong>（把 D<sub>Z</sub> 当作不存在）
+          <div class="eq"><span class="f">U<sub>开</sub></span> = <span class="frac"><span class="num">1100</span><span class="den">900 + 1100</span></span> × 20 = <strong>11 V &gt; U<sub>Z</sub> (10 V)</strong></div>
+          大于 10 V！说明 D<sub>Z</sub> <strong>正常反向击穿</strong>，输出电压被死死锁在 <strong>10 V</strong>。
+        </div>
+        <div class="step-item">
+          <span class="step-badge">第 2 步</span> <strong>算总电流 I<sub>R1</sub> 和负载电流 I<sub>R2</sub></strong>
+          <div class="eq"><span class="f">I<sub>R1</sub></span> = <span class="frac"><span class="num">20 − 10</span><span class="den">900</span></span> ≈ 11.11 mA, &nbsp; <span class="f">I<sub>R2</sub></span> = <span class="frac"><span class="num">10</span><span class="den">1100</span></span> ≈ 9.09 mA</div>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">第 3 步</span> <strong>KCL 求稳压管电流 I<sub>Z</sub></strong>
+          <div class="eq"><span class="f">I<sub>Z</sub> = I<sub>R1</sub> − I<sub>R2</sub></span> = 11.11 − 9.09 = <strong>2.02 mA &lt; 8 mA（安全！）</strong></div>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">第 4 步</span> <strong>若负载 R<sub>2</sub> 断开（空载）</strong>
+          总电流 11.11 mA 全部灌进稳压管！因为 <strong>11.11 mA &gt; 8 mA</strong>，稳压管会<strong>过热烧毁</strong>！<br>
+          👉 解决办法：把限流电阻 <span class="f">R<sub>1</sub></span> 调大到至少 <span class="f">(20−10)/8mA = <strong>1250 Ω</strong></span>。
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">稳压管这一题是全书最友好的计算题，本质上就是一个小学分流问题：总水渠 <span class="f">I<sub>R1</sub></span> 流过来 11.11 升，负载 <span class="f">R<sub>2</sub></span> 喝掉了 9.09 升，剩下的 2.02 升全由稳压管兜底！</div>
+      <p>那如果负载突然不喝水了（<span class="f">R<sub>2</sub></span> 断开），全部 11.11 升都得稳压管一个人硬抗，超过它 8 mA 的胃口，它就爆掉了。</p>
+      <p class="qa-q">Q：要是第 1 步算出来 U<sub>开</sub> 只有 8 V（小于 10 V）怎么办？</p>
+      <p class="qa-a">那它压根没击穿，直接写：D<sub>Z</sub> 截止，<span class="f">I<sub>Z</sub> = 0</span>，输出电压就是 8 V！</p>
+    </div>
+  </section>
+
+  <!-- Slide 7: BJT Three States -->
+  <section class="slide" data-title="三极管三种工作状态（NPN）">
+    <span class="slide-kicker">核心概念 3 / 3</span>
+    <h2>双极型三极管（BJT）：用“水龙头”理解放大/饱和/截止</h2>
+    <table class="nice">
+      <thead>
+        <tr>
+          <th>工作状态</th>
+          <th class="center">发射结 (B-E)</th>
+          <th class="center">集电结 (B-C)</th>
+          <th>电位特征（NPN 硅管）</th>
+          <th>电流 / 电压特点</th>
+          <th>水龙头比喻</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>截止区</strong></td>
+          <td class="center">反偏 / 零偏</td>
+          <td class="center">反偏</td>
+          <td><span class="f">U<sub>BE</sub> &lt; 0.5 V</span></td>
+          <td><span class="f">I<sub>B</sub> ≈ 0, I<sub>C</sub> ≈ 0, U<sub>CE</sub> ≈ U<sub>CC</sub></span></td>
+          <td>拧死关水（开关<strong>断开</strong>）</td>
+        </tr>
+        <tr>
+          <td><strong>放大区</strong></td>
+          <td class="center"><strong>正偏</strong></td>
+          <td class="center"><strong>反偏</strong></td>
+          <td><span class="f">U<sub>C</sub> &gt; U<sub>B</sub> &gt; U<sub>E</sub></span>（<span class="f">U<sub>BE</sub> ≈ 0.7 V</span>）</td>
+          <td><strong><span class="f">I<sub>C</sub> = β I<sub>B</sub></span></strong>，<span class="f">I<sub>E</sub> = (1+β)I<sub>B</sub></span></td>
+          <td>拧多大多大（精准控制）</td>
+        </tr>
+        <tr>
+          <td><strong>饱和区</strong></td>
+          <td class="center"><strong>正偏</strong></td>
+          <td class="center"><strong>正偏</strong></td>
+          <td><span class="f">U<sub>B</sub> &gt; U<sub>C</sub> &gt; U<sub>E</sub></span>（<span class="f">U<sub>CE</sub> ≈ 0.3 V</span>）</td>
+          <td><span class="f">I<sub>C</sub> &lt; β I<sub>B</sub></span>（已顶到天花板）</td>
+          <td>拧到底了（开关<strong>闭合</strong>）</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="cols-2" style="margin-top:14px;">
+      <div class="tip-box" style="margin-top:0;">
+        <strong>💡 已知 3 个引脚电位，1 秒认 B / E / C 和管型：</strong><br>
+        1. 先找<strong>相差 0.7 V（硅）或 0.2～0.3 V（锗）</strong>的两个极 → 必是 <strong>B 和 E</strong>，剩下的孤儿就是 <strong>C</strong>！<br>
+        2. 看 C 的电位：C <strong>最高</strong> → <strong>NPN</strong>；C <strong>最低</strong> → <strong>PNP</strong>！
+      </div>
+      <div class="quiz" style="margin-top:0;">
+        <div class="quiz-q">🎯 快问快答：测得某硅管三脚电位为 6 V、2.7 V、2.0 V，则它是？</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="true" data-explain="2.7 V 和 2.0 V 相差 0.7 V，说明 B=2.7 V、E=2.0 V（硅管），剩下 C=6 V 最高，所以是 NPN 型！">NPN 硅管，B=2.7 V</button>
+          <button class="quiz-opt" data-correct="false" data-explain="C 极是 6 V（最高），且 B 比 E 高 0.7 V，这是 NPN 而不是 PNP。">PNP 硅管，B=2.7 V</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">三极管一点也不神秘！你就把它当成一个“用小水流 <span class="f">I<sub>B</sub></span> 控制大水流 <span class="f">I<sub>C</sub></span>”的阀门。</div>
+      <p><strong>为什么有饱和区？</strong>因为总水管（电源 <span class="f">U<sub>CC</sub></span> 和电阻 <span class="f">R<sub>C</sub></span>）能提供的最大水流是有限的！你把控制把手 <span class="f">I<sub>B</sub></span> 拧得特别大，算出来的 <span class="f">βI<sub>B</sub></span> 早就超过总水管极限了，这时候水流不会继续变大，阀门相当于彻底敞开，两端压降 <span class="f">U<sub>CE</sub></span> 只剩约 0.3 V，这就叫<strong>饱和</strong>！</p>
+      <p>记住核心电流式：<strong><span class="f">I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub></span></strong>，<strong><span class="f">I<sub>C</sub> = β I<sub>B</sub></span></strong>（仅放大区严格成立）。</p>
+    </div>
+  </section>
+
+  <!-- Slide 8: BJT 3-State SOP -->
+  <section class="slide" data-title="三极管三态判别 3 步 SOP">
+    <span class="slide-kicker warm">万能解题 SOP · 第 2 招</span>
+    <h2>考试最爱考：“判别图中的三极管在哪个区？”</h2>
+    <div class="card tint" style="padding:20px 24px;">
+      <ol style="font-size:16.5px;line-height:1.9;">
+        <li><strong>先看发射结能不能打开：</strong><br>如果基极接的是负电源，或者算出来 <span class="f">U<sub>BE</sub> ≤ 0.5 V</span> → <strong>直接判截止！</strong>（<span class="f">I<sub>B</sub> = 0, I<sub>C</sub> = 0, U<sub>CE</sub> = U<sub>CC</sub></span>）</li>
+        <li><strong>能打开时，先假设它在“放大区”算一遍：</strong>
+          <div class="eq left"><span class="f">I<sub>B</sub></span> = <span class="frac"><span class="num">U<sub>BB</sub> − 0.7</span><span class="den">R<sub>B</sub></span></span>, &nbsp;&nbsp; <span class="f">I<sub>C</sub>′ = β I<sub>B</sub></span>, &nbsp;&nbsp; <span class="f">U<sub>CE</sub>′ = U<sub>CC</sub> − I<sub>C</sub>′ R<sub>C</sub></span></div>
+        </li>
+        <li><strong>检查算出来的 <span class="f">U<sub>CE</sub>′</span> 合不合理：</strong><br>
+          • 如果 <strong><span class="f">U<sub>CE</sub>′ &gt; 0.7 V</span></strong> → 假设成立！确实在<strong>放大区</strong>！<br>
+          • 如果 <strong><span class="f">U<sub>CE</sub>′ ≤ 0.3 V</span>（甚至算出了负数！）</strong> → 假设破产！实际在<strong>饱和区</strong>！此时别写负数，实际 <strong><span class="f">U<sub>CE</sub> ≈ 0.3 V</span></strong>，实际 <strong><span class="f">I<sub>C</sub> ≈ (U<sub>CC</sub> − 0.3) / R<sub>C</sub></span></strong>！
+        </li>
+      </ol>
+    </div>
+    <div class="trap-box">
+      <strong>⚠️ 千万别踩的坑：</strong>在饱和区时，题目如果问“实际 <span class="f">I<sub>C</sub></span> 和 <span class="f">U<sub>CE</sub></span> 是多少？”，你绝对不能写 <span class="f">βI<sub>B</sub></span> 和负数的 <span class="f">U<sub>CE</sub></span>！一旦判出饱和，立刻换成 <span class="f">U<sub>CE</sub> ≈ 0.3 V</span> 反算 <span class="f">I<sub>C</sub></span>！
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这套“先假设放大 → 算 <span class="f">U<sub>CE</sub>′</span> → 看是不是 ≤ 0.3 V”的套路，用起来比记临界饱和电流 <span class="f">I<sub>BS</sub></span> 爽十倍！</div>
+      <p>原理特别简单：现实中的电阻不会发电，集电极和发射极之间的电压不可能掉到负数。只要你一算发现 <span class="f">U<sub>CE</sub>′</span> 变成负数或者 0.1 V 了，就说明“<span class="f">I<sub>C</sub> = βI<sub>B</sub></span> 这句话在这里不成立了”，管子早就饱和顶死啦！</p>
+    </div>
+  </section>
+
+  <!-- Slide 9: Worked Example 3 (BJT 3 States) -->
+  <section class="slide" data-title="例题 3：三极管三态看图秒杀">
+    <span class="slide-kicker blue">教材经典例题精讲 · 14.5.4</span>
+    <h2>例题 3：三极管三种工作状态看图秒判</h2>
+    <figure class="fig" style="margin-bottom:14px;">
+      <img src="../assets/ch14_ex_bjt_3states.png" alt="三极管三态判别图" style="max-height:240px;">
+      <figcaption>图 14.08：NPN 硅管，U<sub>BE</sub> = 0.7 V，U<sub>CES</sub> = 0.3 V</figcaption>
+    </figure>
+    <div class="cols-3 steps-anchor">
+      <div class="step-item" style="margin:0;">
+        <span class="step-badge">图 (a)</span><br>
+        基极经 50 kΩ 接 <strong>−6 V</strong>，发射极接地 (0 V)。<br>
+        发射结反偏（<span class="f">U<sub>BE</sub> &lt; 0</span>）→ <strong>截止状态！</strong><br>
+        <small><span class="f">I<sub>B</sub> = 0, I<sub>C</sub> = 0, U<sub>CE</sub> = +12 V</span></small>
+      </div>
+      <div class="step-item" style="margin:0;">
+        <span class="step-badge">图 (b)</span><br>
+        <span class="f">I<sub>B</sub> = (12 − 0.7) / 47 kΩ ≈ 0.24 mA</span><br>
+        假定放大：<span class="f">I<sub>C</sub>′ = 40 × 0.24 = 9.6 mA</span><br>
+        <span class="f">U<sub>CE</sub>′ = 12 − 9.6 × 1.5 = <strong>−2.4 V &lt; 0.3 V!</strong></span><br>
+        → <strong>饱和状态！</strong>（实际 <span class="f">U<sub>CE</sub> ≈ 0.3 V, I<sub>C</sub> = 7.8 mA</span>）
+      </div>
+      <div class="step-item" style="margin:0;">
+        <span class="step-badge">图 (c)</span><br>
+        原书基极接 <strong>−6 V</strong> → 同 (a) <strong>截止状态！</strong><br>
+        <small style="color:var(--ink-soft);"><em>变式：若基极改为接 +3 V，则 I<sub>B</sub> = 0.115 mA，I<sub>C</sub>′ = 4.6 mA，U<sub>CE</sub>′ = 12 − 4.6 = <strong>7.4 V &gt; 0.7 V</strong> → 放大状态！</em></small>
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>🎉 第 14 章通关！</strong>记住“断开假设法 + 稳压管先验击穿 + 三极管假设放大算 <span class="f">U<sub>CE</sub>′</span>”，本章基础分稳稳拿下。下一页直接进入模电第一大题：<strong>第 15 章 基本放大电路</strong>！
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">做完这三张小图，你已经把第 14 章最核心的 3 种题型全部摸透了！</div>
+      <p>特别看一眼图 (b)：算出来的 <span class="f">U<sub>CE</sub>′ = −2.4 V</span>，考试时千万别直接写“U<sub>CE</sub> = −2.4 V”交卷，要霸气地写一句：“因为 <span class="f">U<sub>CE</sub>′ &lt; U<sub>CES</sub></span>，假定不成立，晶体管工作在<strong>饱和区</strong>，实际 <span class="f">U<sub>CE</sub> ≈ 0.3 V</span>，<span class="f">I<sub>C</sub> = (12 − 0.3) / 1.5 = 7.8 mA</span>”。阅卷老师看了绝对开心！</p>
+    </div>
+  </section>
+
+</div>
+<script src="deck-engine.js"></script>
+</body>
+</html>

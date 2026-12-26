@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第15章 基本放大电路 · 交互精讲</title>
+  <link rel="stylesheet" href="assets-style.css">
+</head>
+<body data-deck-id="ch15" data-deck-title="第15章 基本放大电路" data-prev-deck="01-ch14-diode-bjt.html" data-prev-label="第14章" data-next-deck="03-ch16-opamp.html" data-next-label="第16章 集成运放">
+<div class="slide-stage">
+
+  <!-- Slide 1: Cover -->
+  <section class="slide cover" data-title="封面与考场套路">
+    <span class="slide-kicker warm">第一篇 · 模拟电子技术 · 第 15 章 · 模电第一大题</span>
+    <h1>基本放大电路</h1>
+    <p class="slide-lead">期末 <strong>15～18 分</strong>的必考大题！别被“微变等效电路”这个词吓住，它其实就是<strong>把复杂的放大电路拆成两张小学电路图</strong>来算。</p>
+    <div class="cover-meta">
+      <span class="pill">重要度：⭐⭐⭐⭐⭐</span>
+      <span class="pill">标准 4 连问：Q 点 → 微变等效 → A<sub>u</sub>/r<sub>i</sub>/r<sub>o</sub> → 失真</span>
+      <span class="pill">预计用时：40 分钟</span>
+    </div>
+    <div class="cover-roadmap">
+      <div class="roadmap-item"><strong>第 2 页</strong>为什么要分直流 &amp; 交流通路？</div>
+      <div class="roadmap-item"><strong>第 3 页</strong>共发射极电路核心公式</div>
+      <div class="roadmap-item"><strong>第 4 页</strong>微变等效电路“三步连线法”</div>
+      <div class="roadmap-item"><strong>第 5 页</strong>分压偏置电路（怎么稳 Q 点）</div>
+      <div class="roadmap-item"><strong>第 6 页</strong>射极输出器（共集电极）</div>
+      <div class="roadmap-item"><strong>第 7 页</strong>截止失真 vs 饱和失真看图辨</div>
+      <div class="roadmap-item"><strong>第 8-9 页</strong>例 15.4.2 满分大题逐行推导</div>
+      <div class="roadmap-item"><strong>第 10 页</strong>本章易错点与自测</div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这一章是很多同学最头疼的一章，因为一页纸上既有直流电源 <span class="f">U<sub>CC</sub></span> 又有交流信号 <span class="f">u<sub>i</sub></span>，还有一堆电容。</div>
+      <p>其实秘诀只有一句话：<strong>分开算！先当没有交流，算静止的 Q 点；再当没有直流，算变化的动态指标！</strong>跟着猫猫一页一页推，你会发现这一章比高数简单多了！</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Why DC & AC -->
+  <section class="slide" data-title="直流通路 vs 交流通路铁律">
+    <span class="slide-kicker">核心思想</span>
+    <h2>为什么要拆成“直流通路”和“交流通路”？</h2>
+    <div class="analogy-box" style="margin-top:0;margin-bottom:16px;">
+      <strong>🐱 生活比喻（声带发声 / 骑车上坡）：</strong>你说话的声音是在正常气压上微微抖动。放大电路也一样：先用直流电源 <span class="f">U<sub>CC</sub></span> 把三极管“抬”到一个舒服的中间位置（这就叫<strong>静态工作点 Q</strong>），然后再把微小的交流信号叠加在上面一起波动放大！
+    </div>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">🔋 画【直流通路】（求静态 Q 点）</div>
+        <ul>
+          <li>所有<strong>电容 → 开路（直接擦掉！）</strong><br><small>（因为电容“隔直流”）</small></li>
+          <li>交流信号源 <span class="f">u<sub>i</sub></span> → <strong>置零（短路）</strong></li>
+          <li>目标：算出 <strong><span class="f">I<sub>B</sub>, I<sub>C</sub>, U<sub>CE</sub></span></strong> 这三个静态值！</li>
+        </ul>
+      </div>
+      <div class="card tint">
+        <div class="card-title">〰️ 画【交流通路】（求动态 A<sub>u</sub>, r<sub>i</sub>, r<sub>o</sub>）</div>
+        <ul>
+          <li>所有<strong>大电容 → 短路（画成一根导线！）</strong><br><small>（因为电容“通交流”）</small></li>
+          <li>直流电源 <span class="f">U<sub>CC</sub></span> → <strong>接地（0 V）！</strong><br><small>（理想电压源内阻为 0，电位恒定无交流波动）</small></li>
+          <li>目标：把三极管换成微变等效模型，算 <strong><span class="f">A<sub>u</sub>, r<sub>i</sub>, r<sub>o</sub></span></strong>！</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>💡 考场保命口诀：</strong><strong>直流电容全擦掉，交流电容全拉直；电源 U<sub>CC</sub> 交流里，一律看成接着地！</strong>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这里最容易让新手卡壳的是这句话：“<strong>为什么直流电源 U<sub>CC</sub> 在交流通路里变成接地了？</strong>”</div>
+      <p>想一下：交流信号只关心“变化量”。<span class="f">U<sub>CC</sub></span> 是一条纹丝不动、永远保持 +12 V 的直线，它的<strong>变化量 = 0 V</strong>！在交流世界里，谁的变化量是 0 V？当然是<strong>地（GND）</strong>！所以所有本来接在 <span class="f">+U<sub>CC</sub></span> 上的电阻，在交流图里统统翻下来接到地上！</p>
+    </div>
+  </section>
+
+  <!-- Slide 3: Fixed-bias CE -->
+  <section class="slide" data-title="共发射极放大电路（固定偏置）">
+    <span class="slide-kicker">核心电路 1 / 3</span>
+    <h2>共发射极放大电路：静态 + 动态全套公式</h2>
+    <div class="cols-2" style="margin-bottom:12px;">
+      <figure class="fig">
+        <img src="../assets/ch15_ce_dc_path.png" alt="共射直流通路" style="max-height:220px;">
+        <figcaption>直流通路（图 15.2.1）：电容全开路</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="../assets/ch15_ce_ac_micro.png" alt="共射微变等效电路" style="max-height:220px;">
+        <figcaption>交流通路与微变等效（图 15.3.3 &amp; 15.3.4）</figcaption>
+      </figure>
+    </div>
+    <div class="cols-3">
+      <div class="card">
+        <div class="card-title">① 静态工作点 Q</div>
+        <div class="eq" style="font-size:15.5px;"><span class="f">I<sub>B</sub></span> = <span class="frac"><span class="num">U<sub>CC</sub> − U<sub>BE</sub></span><span class="den">R<sub>B</sub></span></span></div>
+        <div class="eq" style="font-size:15.5px;"><span class="f">I<sub>C</sub> = β I<sub>B</sub></span></div>
+        <div class="eq" style="font-size:15.5px;"><span class="f">U<sub>CE</sub> = U<sub>CC</sub> − I<sub>C</sub> R<sub>C</sub></span></div>
+      </div>
+      <div class="card warm">
+        <div class="card-title">② 算输入电阻 r<sub>be</sub>（秦版公式）</div>
+        <div class="eq" style="font-size:15.5px;"><span class="f">r<sub>be</sub></span> ≈ 200 Ω + (β + 1)<span class="frac"><span class="num">26 mV</span><span class="den">I<sub>E</sub> (mA)</span></span></div>
+        <p style="font-size:13px;color:var(--ink-soft);">注意单位：算出来的 <span class="f">r<sub>be</sub></span> 是<strong>欧姆 Ω</strong>，通常在 <strong>0.7～2 kΩ</strong> 之间！算错数量级一定是单位忘了换算！</p>
+      </div>
+      <div class="card tint">
+        <div class="card-title">③ 动态三指标（令 R<sub>L</sub>′ = R<sub>C</sub> // R<sub>L</sub>）</div>
+        <div class="eq" style="font-size:15.5px;"><span class="f">A<sub>u</sub></span> = <strong>−β</strong> <span class="frac"><span class="num">R<sub>L</sub>′</span><span class="den">r<sub>be</sub></span></span></div>
+        <div class="eq" style="font-size:15.5px;"><span class="f">r<sub>i</sub> = R<sub>B</sub> // r<sub>be</sub> ≈ r<sub>be</sub></span></div>
+        <div class="eq" style="font-size:15.5px;"><span class="f">r<sub>o</sub> = R<sub>C</sub></span></div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">共射电路的三大公式一定要烂熟，记住 3 个最容易丢分的小细节：</div>
+      <p>1. <strong><span class="f">A<sub>u</sub></span> 前面必须有负号！</strong>因为共射放大电路输入和输出是<strong>反相</strong>的（输入往上走，输出往下走）。</p>
+      <p>2. <strong><span class="f">R<sub>L</sub>′ = R<sub>C</sub> // R<sub>L</sub></span></strong>，如果题目没接负载 <span class="f">R<sub>L</sub></span>（空载），那 <span class="f">R<sub>L</sub>′</span> 就只剩 <span class="f">R<sub>C</sub></span>。</p>
+      <p>3. <strong>输出电阻 <span class="f">r<sub>o</sub></span> 永远不包含负载 <span class="f">R<sub>L</sub></span>！</strong>算 <span class="f">r<sub>o</sub></span> 时要把 <span class="f">R<sub>L</sub></span> 断开再往左看。</p>
+    </div>
+  </section>
+
+  <!-- Slide 4: SOP Micro Equivalent -->
+  <section class="slide" data-title="微变等效电路三步连线法">
+    <span class="slide-kicker warm">万能解题 SOP · 第 3 招</span>
+    <h2>考场画微变等效电路：绝不画错的“三步连线法”</h2>
+    <div class="cols-2-wide-right">
+      <div class="card tint">
+        <div class="card-title">✏️ 像拼积木一样画图</div>
+        <ol>
+          <li><strong>先画三极管虚线框</strong><br>左 <strong>B</strong>、右 <strong>C</strong>、下 <strong>E</strong>。<br>
+            • B-E 间画电阻 <strong><span class="f">r<sub>be</sub></span></strong>（箭头标 <span class="f">i<sub>b</sub></span>）；<br>
+            • C-E 间画<strong>向下</strong>的受控电流源 <strong><span class="f">β i<sub>b</sub></span></strong>。</li>
+          <li><strong>确定谁接地</strong><br>
+            • 共射（有旁路电容 <span class="f">C<sub>E</sub></span>）：<strong>E 直接接地</strong>；<br>
+            • 共射（无 <span class="f">C<sub>E</sub></span>）：<strong>E 串 <span class="f">R<sub>E</sub></span> 再接地</strong>；<br>
+            • 射极输出器：<strong>C 直接接地</strong>！</li>
+          <li><strong>外围电阻对号入座（记住 +U<sub>CC</sub> 就是地！）</strong><br>
+            • 接在 B 和 <span class="f">+U<sub>CC</sub></span> 的 <span class="f">R<sub>B</sub></span> → 接在 <strong>B 和地</strong>；<br>
+            • 接在 C 和 <span class="f">+U<sub>CC</sub></span> 的 <span class="f">R<sub>C</sub></span> → 接在 <strong>C 和地</strong>（与 <span class="f">R<sub>L</sub></span> 并联）。</li>
+        </ol>
+      </div>
+      <figure class="fig tall">
+        <img src="../assets/sop_02_bjt_dc_ac_model.svg" alt="直流通路与微变等效电路SOP">
+        <figcaption>仓库原图：sop_02_bjt_dc_ac_model.svg</figcaption>
+      </figure>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">阅卷老师改大题时，很多时候是先看你画的<strong>微变等效电路图</strong>对不对！图画对了，后面写公式几乎不可能出错。</div>
+      <p>画图记住两个关键方向：<span class="f">i<sub>b</sub></span> 是从 B 流向 E 的；受控电流源 <span class="f">βi<sub>b</sub></span> 是从 C 流向 E 的！因为 <span class="f">βi<sub>b</sub></span> 往下拉，电流只能从地经过 <span class="f">R<sub>L</sub>′</span> 往上抽进 C 端，所以输出电压 <span class="f">u<sub>o</sub></span> 的上端是负的、下端是正的——这就是 <span class="f">u<sub>o</sub> = −β i<sub>b</sub> R<sub>L</sub>′</span> 负号的真正来源！</p>
+    </div>
+  </section>
+
+  <!-- Slide 5: Divider Bias -->
+  <section class="slide" data-title="分压式偏置电路（稳 Q 点）">
+    <span class="slide-kicker">核心电路 2 / 3</span>
+    <h2>分压式偏置电路：为什么能自动稳住 Q 点？</h2>
+    <div class="cols-2-wide-right">
+      <div>
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-title">🔗 简答必背：温度升高时的负反馈链</div>
+          <p style="font-size:14.5px;margin:4px 0;">
+            <span class="f">T↑ → I<sub>C</sub>↑ → I<sub>E</sub>↑ → U<sub>E</sub>(=I<sub>E</sub>R<sub>E</sub>)↑</span><br>
+            →（因 <span class="f">U<sub>B</sub></span> 固定）<span class="f">U<sub>BE</sub>(=U<sub>B</sub>−U<sub>E</sub>)↓ → I<sub>B</sub>↓ → <strong>I<sub>C</sub>↓</strong></span>
+          </p>
+        </div>
+        <div class="card tint" style="margin-bottom:12px;">
+          <div class="card-title">📌 静态 Q 点公式（与 C<sub>E</sub> 无关！）</div>
+          <div class="eq" style="font-size:15.5px;"><span class="f">U<sub>B</sub></span> ≈ <span class="frac"><span class="num">R<sub>B2</sub></span><span class="den">R<sub>B1</sub> + R<sub>B2</sub></span></span> <span class="f">U<sub>CC</sub></span>, &nbsp; <span class="f">I<sub>E</sub></span> = <span class="frac"><span class="num">U<sub>B</sub> − U<sub>BE</sub></span><span class="den">R<sub>E</sub></span></span> ≈ <span class="f">I<sub>C</sub></span></div>
+          <div class="eq" style="font-size:15.5px;"><span class="f">U<sub>CE</sub> = U<sub>CC</sub> − I<sub>C</sub>(R<sub>C</sub> + R<sub>E</sub>)</span></div>
+        </div>
+        <div class="card warm">
+          <div class="card-title">⚡ 交流看 C<sub>E</sub> 有没有短路 R<sub>E</sub>！</div>
+          <ul style="font-size:14px;margin:4px 0;">
+            <li><strong>有 C<sub>E</sub> 旁路</strong>：交流图里 <span class="f">R<sub>E</sub></span> 消失！<br><span class="f">A<sub>u</sub> = −β R<sub>L</sub>′ / r<sub>be</sub></span>，<span class="f">r<sub>i</sub> = R<sub>B1</sub> // R<sub>B2</sub> // r<sub>be</sub></span></li>
+            <li><strong>无 C<sub>E</sub>（或留 R<sub>E1</sub>）</strong>：<span class="f">A<sub>u</sub></span> 变小但更稳、<span class="f">r<sub>i</sub></span> 变大！<br><span class="f">A<sub>u</sub> = −β R<sub>L</sub>′ / [r<sub>be</sub> + (1+β)R<sub>E1</sub>]</span></li>
+          </ul>
+        </div>
+      </div>
+      <figure class="fig tall">
+        <img src="../assets/ch15_divider_bias_dc.png" alt="分压式偏置电路">
+        <figcaption>图 15.4.1：最常见的考试原型电路！</figcaption>
+      </figure>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这张图（图 15.4.1）是期末考卷上出现频率<strong>最高</strong>的单管放大电路！</div>
+      <p>左边 <span class="f">R<sub>B1</sub>, R<sub>B2</sub></span> 就像一对“钉子”，把基极电位 <span class="f">U<sub>B</sub></span> 钉死不动。这样哪怕夏天温度升高让 <span class="f">I<sub>C</sub></span> 想往上涨，<span class="f">R<sub>E</sub></span> 上的电压也会立刻跟着涨，把 <span class="f">U<sub>BE</sub></span> 挤小，硬生生把 <span class="f">I<sub>C</sub></span> 拽回来！</p>
+      <p><strong>算 <span class="f">U<sub>CE</sub></span> 千万别漏掉 <span class="f">R<sub>E</sub></span>！</strong>因为 <span class="f">U<sub>CC</sub></span> 从上往下要经过 <span class="f">R<sub>C</sub></span>、三极管、再经过 <span class="f">R<sub>E</sub></span> 才到地！</p>
+    </div>
+  </section>
+
+  <!-- Slide 6: Emitter Follower -->
+  <section class="slide" data-title="射极输出器（共集电极）">
+    <span class="slide-kicker">核心电路 3 / 3</span>
+    <h2>射极输出器（共集电极）：不放大电压，专门“抬轿子”</h2>
+    <figure class="fig" style="margin-bottom:14px;">
+      <img src="../assets/ch15_emitter_follower.png" alt="射极输出器" style="max-height:240px;">
+      <figcaption>左：图 15.6.1 交流中 +U<sub>CC</sub> 接地，所以叫“共集电极” ｜ 右：图 15.6.2 直流通路</figcaption>
+    </figure>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">① 静态 Q 点（绕输入回路一圈）</div>
+        <div class="eq" style="font-size:15.5px;"><span class="f">I<sub>B</sub></span> = <span class="frac"><span class="num">U<sub>CC</sub> − U<sub>BE</sub></span><span class="den">R<sub>B</sub> + (1 + β)R<sub>E</sub></span></span></div>
+        <p style="font-size:13.5px;color:var(--ink-soft);">记住 <span class="f">R<sub>E</sub></span> 下面流过的是 <span class="f">I<sub>E</sub> = (1+β)I<sub>B</sub></span>，所以从基极往里看它被放大了 <span class="f">(1+β)</span> 倍！<br><span class="f">U<sub>CE</sub> = U<sub>CC</sub> − I<sub>E</sub> R<sub>E</sub></span></p>
+      </div>
+      <div class="card tint">
+        <div class="card-title">② 动态三大特点（口诀：同相跟随、高入低出）</div>
+        <div class="eq" style="font-size:15px;"><span class="f">A<sub>u</sub></span> = <span class="frac"><span class="num">(1+β)R<sub>L</sub>′</span><span class="den">r<sub>be</sub> + (1+β)R<sub>L</sub>′</span></span> ≈ <strong>+1（无负号！）</strong></div>
+        <p style="font-size:13.5px;margin:4px 0;">
+          • <strong>输入电阻高</strong>：<span class="f">r<sub>i</sub> = R<sub>B</sub> // [r<sub>be</sub> + (1+β)R<sub>L</sub>′]</span><br>
+          • <strong>输出电阻低</strong>：<span class="f">r<sub>o</sub> = R<sub>E</sub> // <span class="frac"><span class="num">r<sub>be</sub> + (R<sub>B</sub> // R<sub>S</sub>)</span><span class="den">1+β</span></span></span><br>
+          <small>（常放在输入级少吸电流，或输出级增强带载能力！）</small>
+        </p>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">你可能会纳闷：“电压放大倍数还不到 1，要它干嘛？”</div>
+      <p>它的本事是<strong>阻抗变换</strong>！前级信号源很娇气（内阻大、带不动重负载），射极输出器接上去，它“吃得少”（输入电阻高）、“力气大”（输出电阻低、电流放大 <span class="f">1+β</span> 倍），是个完美的“缓冲保镖”！</p>
+    </div>
+  </section>
+
+  <!-- Slide 7: Distortion -->
+  <section class="slide" data-title="截止失真 vs 饱和失真">
+    <span class="slide-kicker warm">必考波形题</span>
+    <h2>看图秒辨：截止失真 &amp; 饱和失真（别看反了！）</h2>
+    <div class="cols-2-wide-right">
+      <div>
+        <div class="card danger" style="margin-bottom:12px;">
+          <div class="card-title">✂️ 图 (a) 截止失真：输出 u<sub>o</sub> 【顶部】削平！</div>
+          <ul>
+            <li>原因：<strong>Q 点太低</strong>（<span class="f">I<sub>B</sub></span> 太小），<span class="f">i<sub>C</sub></span> 底部掉进截止区被削平。</li>
+            <li>因为共射反相（<span class="f">u<sub>CE</sub> = U<sub>CC</sub> − i<sub>C</sub>R<sub>C</sub></span>），所以输出电压 <strong>顶部</strong> 被削平！</li>
+            <li>👉 怎么调？把 Q 点抬高 → <strong>调小 <span class="f">R<sub>B</sub></span></strong>（增大 <span class="f">I<sub>B</sub></span>）！</li>
+          </ul>
+        </div>
+        <div class="card warm">
+          <div class="card-title">✂️ 图 (b) 饱和失真：输出 u<sub>o</sub> 【底部】削平！</div>
+          <ul>
+            <li>原因：<strong>Q 点太高</strong>（<span class="f">I<sub>B</sub></span> 太大），<span class="f">i<sub>C</sub></span> 顶部撞进饱和区被削平。</li>
+            <li>反相到输出电压 <span class="f">u<sub>o</sub></span>，变成 <strong>底部</strong> 被削平！</li>
+            <li>👉 怎么调？把 Q 点压低 → <strong>调大 <span class="f">R<sub>B</sub></span></strong>（减小 <span class="f">I<sub>B</sub></span>）！</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="fig tall">
+        <img src="../assets/ch15_distortion_cutoff_sat.png" alt="截止失真与饱和失真">
+        <figcaption>图 15.3.8：一定看清考卷画的是 u<sub>o</sub> 还是 i<sub>C</sub>！</figcaption>
+      </figure>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这里有一个 80% 同学都会翻车的记忆法：千万别背“顶是饱和、底是截止”——那是电流 <span class="f">i<sub>C</sub></span>，考卷上 99% 画的是<strong>输出电压 <span class="f">u<sub>o</sub></span></strong>！</div>
+      <p>教你一个绝不记反的口诀：<strong>“削顶截止小 R<sub>B</sub>，削底饱和大 R<sub>B</sub>”</strong>（针对共射输出电压 <span class="f">u<sub>o</sub></span>）。</p>
+      <p>或者现推一次：顶削平 = <span class="f">u<sub>CE</sub></span> 顶到了天花板 <span class="f">U<sub>CC</sub></span> → 说明 <span class="f">I<sub>C</sub> = 0</span> → 那当然是<strong>截止失真</strong>！是不是永远不会错？</p>
+    </div>
+  </section>
+
+  <!-- Slide 8: Worked Example Part 1 -->
+  <section class="slide" data-title="例 15.4.2 大题（一）：求静态 Q 点">
+    <span class="slide-kicker blue">教材满分大题 · 例 15.4.2（第 1/2 页）</span>
+    <h2>带未旁路电阻 R<sub>E1</sub> 的分压偏置电路</h2>
+    <div class="cols-2-wide-left">
+      <div>
+        <figure class="fig tall">
+          <img src="../assets/ch15_ex_divider_unbypassed.png" alt="例15.4.2原图与微变等效">
+          <figcaption>上：图 15.4.3 实际电路 ｜ 下：图 15.4.4 微变等效</figcaption>
+        </figure>
+      </div>
+      <div class="steps-anchor">
+        <div class="card" style="margin-bottom:10px;font-size:14px;">
+          <strong>已知：</strong><span class="f">U<sub>CC</sub>=12 V, R<sub>B1</sub>=20 kΩ, R<sub>B2</sub>=10 kΩ, R<sub>C</sub>=2 kΩ, R<sub>E1</sub>=0.2 kΩ, R<sub>E2</sub>=1.8 kΩ, R<sub>L</sub>=6 kΩ, β=50, U<sub>BE</sub>=0.7 V</span>。
+        </div>
+        <div class="step-item">
+          <span class="step-badge">第 1 步</span> <strong>直流通路看图：</strong>电容 C<sub>1</sub>、C<sub>2</sub>、C<sub>E</sub> 全开路！发射极总直流电阻 <span class="f">R<sub>E</sub> = R<sub>E1</sub> + R<sub>E2</sub> = 0.2 + 1.8 = <strong>2 kΩ</strong></span>。
+        </div>
+        <div class="step-item">
+          <span class="step-badge">第 2 步</span> <strong>求基极电位 U<sub>B</sub> 和 I<sub>E</sub></strong>
+          <div class="eq" style="font-size:16px;"><span class="f">U<sub>B</sub></span> ≈ <span class="frac"><span class="num">10</span><span class="den">20 + 10</span></span> × 12 = <strong>4 V</strong>, &nbsp; <span class="f">I<sub>E</sub></span> = <span class="frac"><span class="num">4 − 0.7</span><span class="den">2 kΩ</span></span> = <strong>1.65 mA</strong></div>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">第 3 步</span> <strong>求 I<sub>B</sub>、I<sub>C</sub> 和 U<sub>CE</sub></strong>
+          <div class="eq" style="font-size:15.5px;"><span class="f">I<sub>C</sub> ≈ I<sub>E</sub> = <strong>1.65 mA</strong></span>, &nbsp; <span class="f">I<sub>B</sub></span> = <span class="frac"><span class="num">1.65 mA</span><span class="den">50</span></span> = <strong>33 μA</strong></div>
+          <div class="eq" style="font-size:15.5px;"><span class="f">U<sub>CE</sub> = 12 − 1.65 × (2 + 2) = <strong>5.4 V</strong></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这是一道集大成的期末母题！看到发射极拆成了 <span class="f">R<sub>E1</sub></span> 和 <span class="f">R<sub>E2</sub></span> 两个电阻，千万别慌。</div>
+      <p>记住一个铁律：<strong>算直流时，电容 <span class="f">C<sub>E</sub></span> 是断掉的</strong>，所以 <span class="f">R<sub>E1</sub></span> 和 <span class="f">R<sub>E2</sub></span> 两个都要算进去（加起来 2 kΩ）！到了下一页算交流时，<span class="f">C<sub>E</sub></span> 把 <span class="f">R<sub>E2</sub></span> 短路了，只剩 <span class="f">R<sub>E1</sub> = 0.2 kΩ</span> 留着！</p>
+      <p>（注：教材有时取 <span class="f">U<sub>BE</sub> = 0.6 V</span>，考场上题目给 0.7 就代 0.7，给 0.6 就代 0.6。）</p>
+    </div>
+  </section>
+
+  <!-- Slide 9: Worked Example Part 2 -->
+  <section class="slide" data-title="例 15.4.2 大题（二）：求动态指标">
+    <span class="slide-kicker blue">教材满分大题 · 例 15.4.2（第 2/2 页）</span>
+    <h2>接上页：算 r<sub>be</sub>、A<sub>u</sub>、r<sub>i</sub>、r<sub>o</sub> 与 R<sub>E1</sub> 的作用</h2>
+    <div class="steps-anchor">
+      <div class="step-item">
+        <span class="step-badge">第 4 步</span> <strong>算三极管输入电阻 r<sub>be</sub> 与并联负载 R<sub>L</sub>′</strong>
+        <div class="eq"><span class="f">r<sub>be</sub></span> ≈ 200 + (50 + 1) × <span class="frac"><span class="num">26</span><span class="den">1.65</span></span> ≈ 1004 Ω ≈ <strong>1.0 kΩ</strong>, &nbsp;&nbsp; <span class="f">R<sub>L</sub>′ = R<sub>C</sub> // R<sub>L</sub> = 2 // 6 = <strong>1.5 kΩ</strong></span></div>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">第 5 步</span> <strong>求电压放大倍数 A<sub>u</sub>（交流只剩 R<sub>E1</sub> = 0.2 kΩ！）</strong>
+        输入电压 <span class="f">u<sub>i</sub> = i<sub>b</sub>[r<sub>be</sub> + (1+β)R<sub>E1</sub>]</span>，输出电压 <span class="f">u<sub>o</sub> = −β i<sub>b</sub> R<sub>L</sub>′</span>：
+        <div class="eq"><span class="f">A<sub>u</sub></span> = −<span class="frac"><span class="num">β R<sub>L</sub>′</span><span class="den">r<sub>be</sub> + (1+β)R<sub>E1</sub></span></span> = −<span class="frac"><span class="num">50 × 1.5</span><span class="den">1.0 + 51 × 0.2</span></span> = −<span class="frac"><span class="num">75</span><span class="den">11.2</span></span> ≈ <strong>−6.7</strong></div>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">第 6 步</span> <strong>求输入电阻 r<sub>i</sub> 和输出电阻 r<sub>o</sub></strong>
+        <div class="eq"><span class="f">r<sub>i</sub> = R<sub>B1</sub> // R<sub>B2</sub> // [r<sub>be</sub> + (1+β)R<sub>E1</sub>]</span> = 20 // 10 // 11.2 = 6.67 // 11.2 ≈ <strong>4.18 kΩ</strong></div>
+        <div class="eq"><span class="f">r<sub>o</sub> = R<sub>C</sub> = <strong>2 kΩ</strong></span> &nbsp; <span style="font-size:14px;color:var(--ink-muted);">（记住绝不含 R<sub>L</sub>！）</span></div>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">第 7 步</span> <strong>问：留着 R<sub>E1</sub> 不旁路有啥好处？</strong><br>
+        引入适度的<strong>电流串联交流负反馈</strong>：虽然 |<span class="f">A<sub>u</sub></span>| 变小了，但大幅<strong>提高了输入电阻 r<sub>i</sub></strong>（从 0.87 kΩ → 4.18 kΩ）、减小非线性失真、让放大倍数更稳定！
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">你有没有注意到，这一页最神奇的数字是那个 <span class="f">(1+β)R<sub>E1</sub> = 51 × 0.2 = 10.2 kΩ</span>！</div>
+      <p>明明 <span class="f">R<sub>E1</sub></span> 才 0.2 kΩ（很小），为什么威力这么大？因为流过它的是发射极电流 <span class="f">i<sub>e</sub> = (1+β)i<sub>b</sub></span>，比基极电流大了 51 倍！所以在输入侧看来，它就像一个 10.2 kΩ 的大电阻，既把输入电阻撑大了好几倍，又让 <span class="f">A<sub>u</sub></span> 变得没那么依赖飘忽不定的 <span class="f">β</span>！</p>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz & Summary -->
+  <section class="slide" data-title="考场防坑清单与自测">
+    <span class="slide-kicker">本章收官检查</span>
+    <h2>交卷前必查的 4 个高频丢分点</h2>
+    <div class="cols-2">
+      <div class="card danger">
+        <div class="card-title">🚫 这 4 个坑踩一个就扣 2～4 分</div>
+        <ol>
+          <li>共射电路算 <span class="f">A<sub>u</sub></span> <strong>忘了写负号</strong>！</li>
+          <li>算输出电阻 <span class="f">r<sub>o</sub></span> 时手欠把负载 <span class="f">R<sub>L</sub></span> 并进去了！</li>
+          <li>分压偏置算 <span class="f">U<sub>CE</sub></span> 时漏掉了 <span class="f">R<sub>E</sub></span>！</li>
+          <li>把 <span class="f">r<sub>be</sub></span> 单位写成 kΩ 却没除以 1000，或 <span class="f">26 mV / I<sub>E</sub></span> 忘了 <span class="f">I<sub>E</sub></span> 用 mA！</li>
+        </ol>
+      </div>
+      <div class="quiz" style="margin-top:0;">
+        <div class="quiz-q">🎯 最后测一下：某共射电路输出电压 u<sub>o</sub> 波形“顶部”被削平了，想消除失真应该怎么调 R<sub>B</sub>？</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="true" data-explain="稳稳答对！输出 u<sub>o</sub> 顶部削平 = 截止失真（Q 点太低），需要减小 R<sub>B</sub> 来增大 I<sub>B</sub>、抬高 Q 点！">调小 R<sub>B</sub></button>
+          <button class="quiz-opt" data-correct="false" data-explain="调大 R<sub>B</sub> 会让 I<sub>B</sub> 更小、Q 点更低，顶部削得更狠！那是饱和失真（底部削平）的做法。">调大 R<sub>B</sub></button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:16px;">
+      <strong>🎉 太棒啦！最硬核的一章已经被你拿下！</strong>接下来是全书最轻松、最爽的送分章：<strong>第 16 章 集成运算放大器</strong>（只需要两句话：“虚短”和“虚断”！）。
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">给自己点个赞！第 15 章是整本《电工学下册》里计算量最大的一章，能看到这里已经打败一半同学了。</div>
+      <p>如果哪一步微变等效还觉得有点生，不用死磕，先往后看第 16 章找回自信，考前再回来把例 15.4.2 自己盖住答案推一遍就稳了！</p>
+    </div>
+  </section>
+
+</div>
+<script src="deck-engine.js"></script>
+</body>
+</html>

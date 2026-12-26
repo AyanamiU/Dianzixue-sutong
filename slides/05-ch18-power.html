@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第18章 直流稳压电源 · 交互精讲</title>
+  <link rel="stylesheet" href="assets-style.css">
+</head>
+<body data-deck-id="ch18" data-deck-title="第18章 直流稳压电源" data-prev-deck="04-ch17-feedback.html" data-prev-label="第17章" data-next-deck="06-ch20-comb-logic.html" data-next-label="第20章 组合逻辑">
+<div class="slide-stage">
+
+  <!-- Slide 1: Cover -->
+  <section class="slide cover" data-title="封面与四步变身">
+    <span class="slide-kicker">第一篇 · 模拟电子技术 · 第 18 章</span>
+    <h1>直流稳压电源</h1>
+    <p class="slide-lead">这一章讲的就是你每天用的<strong>手机充电器</strong>：怎么把墙上 220 V 交流电一步步变成稳稳当当的直流电！</p>
+    <div class="eq" style="justify-content:flex-start;font-family:var(--font-sans);font-size:15.5px;margin-top:16px;">
+      220V 交流 → <strong>① 降压</strong>（变压器） → <strong>② 整流</strong>（二极管桥） → <strong>③ 滤波</strong>（大电容） → <strong>④ 稳压</strong>（串联稳压/7815）
+    </div>
+    <div class="cover-meta">
+      <span class="pill">重要度：⭐⭐⭐（必考计算）</span>
+      <span class="pill">核心数字：0.45 / 0.9 / 1.2 / 1.414</span>
+      <span class="pill">预计用时：20 分钟</span>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">模拟电子技术的最后一站！内容非常少、套路非常固定。</div>
+      <p>记住 4 个神奇系数 <strong>0.45、0.9、1.2、1.414</strong>，再看懂串联型稳压电路里的那个电位器滑片，这一章基本 100% 拿分！</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Bridge Rectifier & Cap Filter -->
+  <section class="slide" data-title="单相桥式整流与电容滤波">
+    <span class="slide-kicker">核心考点 1 / 3</span>
+    <h2>单相桥式整流 + 电容滤波（含 4 种故障速查）</h2>
+    <div class="cols-2-wide-right">
+      <div>
+        <div class="tip-box" style="margin-top:0;margin-bottom:12px;">
+          <strong>✏️ 防画反口诀（考场画整流桥必查！）：</strong><br>
+          看图中 4 只二极管：<strong>四个三角形箭头全部指向右侧「+」端！</strong>电解电容标 <strong>+</strong> 号的那一头必须接输出正极！
+        </div>
+        <table class="nice">
+          <thead><tr><th>工作 / 故障状态</th><th class="center">U<sub>O</sub></th><th class="center">I<sub>D</sub></th><th class="center">U<sub>RM</sub></th></tr></thead>
+          <tbody>
+            <tr><td><strong>正常带载</strong>（有电容 C）</td><td class="center"><strong>≈ 1.2 U<sub>2</sub></strong></td><td class="center">—</td><td class="center">√2 U<sub>2</sub></td></tr>
+            <tr><td><strong>负载 R<sub>L</sub> 断开</strong>（空载）</td><td class="center"><strong>√2 U<sub>2</sub> ≈ 1.414 U<sub>2</sub></strong></td><td class="center">0</td><td class="center">√2 U<sub>2</sub></td></tr>
+            <tr><td><strong>电容 C 开路</strong>（纯桥式）</td><td class="center"><strong>0.9 U<sub>2</sub></strong></td><td class="center">I<sub>O</sub>/2</td><td class="center">√2 U<sub>2</sub></td></tr>
+            <tr><td><strong>无电容且一管开路</strong>（半波）</td><td class="center"><strong>0.45 U<sub>2</sub></strong></td><td class="center">I<sub>O</sub></td><td class="center">√2 U<sub>2</sub></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="fig tall">
+        <img src="../assets/ch18_ex_bridge_cap.png" alt="单相桥式电容滤波电路">
+        <figcaption>图 18.2.4：单相桥式整流 + 电容滤波</figcaption>
+      </figure>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">选择题最喜欢考<strong>故障判断</strong>！比如：“测得输出电压从 12 V 突然掉到了 9 V，可能是哪个零件坏了？”</div>
+      <p>你心里一算：12 / 1.2 = 10 V（副边有效值 <span class="f">U<sub>2</sub></span>）；现在变成 9 V = <strong>0.9 U<sub>2</sub></strong> → 立刻秒答：<strong>滤波电容 C 脱焊开路了！</strong></p>
+      <p>要是突然飙升到 14.1 V（1.414 U<sub>2</sub>）→ <strong>负载 R<sub>L</sub> 断开（空载）了！</strong></p>
+    </div>
+  </section>
+
+  <!-- Slide 3: Series Regulator -->
+  <section class="slide" data-title="串联型稳压电路剖析">
+    <span class="slide-kicker">核心考点 2 / 3</span>
+    <h2>串联型稳压电路：四大组成部分 + 调压范围</h2>
+    <div class="cols-2-wide-right">
+      <div>
+        <div class="card" style="margin-bottom:10px;font-size:14px;">
+          <div class="card-title">🧩 四大组成部分（必考填空）</div>
+          <ol style="margin:4px 0;">
+            <li><strong>调整管 T</strong>：与负载<strong>串联</strong>，吃掉多余电压；</li>
+            <li><strong>基准电压电路</strong>：<span class="f">R<sub>3</sub></span> + 稳压管 <span class="f">D<sub>Z</sub></span>（提供恒定 <span class="f">U<sub>Z</sub></span>）；</li>
+            <li><strong>取样电路</strong>：<span class="f">R<sub>1</sub></span>（含电位器）和 <span class="f">R<sub>2</sub></span> 分压；</li>
+            <li><strong>比较放大电路</strong>：运放（电压串联负反馈）。</li>
+          </ol>
+        </div>
+        <div class="card tint">
+          <div class="card-title">📐 用“虚短 U<sub>F</sub> = U<sub>Z</sub>”秒推 U<sub>O</sub>！</div>
+          <div class="eq" style="font-size:16px;"><span class="f">U<sub>O</sub></span> = <span style="font-size:21px;">(</span>1 + <span class="frac"><span class="num">R<sub>1</sub>′</span><span class="den">R<sub>1</sub>″ + R<sub>2</sub></span></span><span style="font-size:21px;">)</span> <span class="f">U<sub>Z</sub></span></div>
+          <p style="font-size:13.5px;margin:4px 0;">
+            • 滑片<strong>移到最上端</strong>（<span class="f">R<sub>1</sub>′ = 0</span>）：<strong>U<sub>O</sub> 最小</strong>！<br>
+            • 滑片<strong>移到最下端</strong>（<span class="f">R<sub>1</sub>″ = 0</span>）：<strong>U<sub>O</sub> 最大</strong>！
+          </p>
+        </div>
+      </div>
+      <figure class="fig tall">
+        <img src="../assets/ch18_series_regulator.png" alt="串联型稳压电路">
+        <figcaption>图 18.3.3：自动稳压靠运放负反馈调节 T 的 U<sub>CE</sub></figcaption>
+      </figure>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这里最容易搞反的是：“<strong>电位器滑片往上移，输出电压 U<sub>O</sub> 变大还是变小？</strong>”</div>
+      <p>别猜，直接看图：滑片往上移，相当于“把更多的 <span class="f">U<sub>O</sub></span> 拿去给反相端当反馈” → 如果 <span class="f">U<sub>O</sub></span> 不变，反馈电压就比 <span class="f">U<sub>Z</sub></span> 大了 → 运放赶紧把 <span class="f">U<sub>O</sub></span> 压小！所以记住：<strong>滑片向上 → U<sub>O</sub> 变小；滑片向下 → U<sub>O</sub> 变大！</strong></p>
+    </div>
+  </section>
+
+  <!-- Slide 4: 7815 / 7915 -->
+  <section class="slide" data-title="三端集成稳压器 7815/7915">
+    <span class="slide-kicker">核心考点 3 / 3</span>
+    <h2>三端集成稳压器：正负双电源接法</h2>
+    <figure class="fig" style="margin-bottom:14px;">
+      <img src="../assets/ch18_7815_7915_dual.png" alt="7815和7915双电源接法" style="max-height:260px;">
+      <figcaption>图 18.3.5：W7815 输出 +15 V，W7915 输出 −15 V</figcaption>
+    </figure>
+    <div class="cols-2">
+      <div class="card tint">
+        <div class="card-title">➕ W78XX（正电压系列）</div>
+        <p style="font-size:14.5px;">例如 <strong>W7815</strong> 输出 <strong>+15 V</strong>（W7805 = +5 V）。<br>引脚顺序：<strong>1 入、2 出、3 地</strong>（按图符号标号）。</p>
+      </div>
+      <div class="card warm">
+        <div class="card-title">➖ W79XX（负电压系列）</div>
+        <p style="font-size:14.5px;">例如 <strong>W7915</strong> 输出 <strong>−15 V</strong>。<br>注意与 78 系列不同，不要插反接反烧芯片！</p>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">做实验和画选填题的时候经常碰到 78 和 79 系列：记住 <strong>78 出正、79 出负，后面两位数字就是输出电压值！</strong></div>
+      <p>比如 W7805 就是 +5 V，W7812 就是 +12 V，W7915 就是 −15 V！而且稳压器要求输入电压比输出电压至少高 2～3 V，才能正常稳压。</p>
+    </div>
+  </section>
+
+  <!-- Slide 5: Worked Example 1 -->
+  <section class="slide" data-title="例 18.2.1：桥式整流选型计算">
+    <span class="slide-kicker blue">教材经典例题精讲 · 例 18.2.1</span>
+    <h2>例题：怎么给整流电路挑选二极管和电容？</h2>
+    <div class="card" style="margin-bottom:12px;">
+      <strong>题目（对应图 18.2.4）：</strong>交流电源频率 <span class="f">f = 50 Hz</span>，负载 <span class="f">R<sub>L</sub> = 200 Ω</span>，要求输出直流电压 <span class="f">U<sub>O</sub> = 30 V</span>。试选择整流二极管及滤波电容 C（<strong>含容量与耐压！</strong>）。
+    </div>
+    <div class="steps-anchor">
+      <div class="step-item">
+        <span class="step-badge">第 1 步</span> <strong>求变压器副边有效值 U<sub>2</sub></strong>（正常带载用 1.2）：
+        <div class="eq" style="font-size:16.5px;"><span class="f">U<sub>2</sub></span> = <span class="frac"><span class="num">U<sub>O</sub></span><span class="den">1.2</span></span> = <span class="frac"><span class="num">30</span><span class="den">1.2</span></span> = <strong>25 V</strong></div>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">第 2 步</span> <strong>选整流二极管（电流 &amp; 反向耐压）：</strong>
+        <div class="eq" style="font-size:16px;"><span class="f">I<sub>D</sub></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="f">I<sub>O</sub></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> × <span class="frac"><span class="num">30</span><span class="den">200</span></span> = <strong>75 mA</strong>, &nbsp;&nbsp; <span class="f">U<sub>RM</sub> = √2 U<sub>2</sub> ≈ <strong>35.4 V</strong></span></div>
+        留余量：选最大整流电流 ≥ 100 mA、耐压 ≥ 50 V 的整流管。
+      </div>
+      <div class="step-item">
+        <span class="step-badge">第 3 步</span> <strong>选滤波电容 C（别漏掉写耐压值！）：</strong>
+        取 <span class="f">R<sub>L</sub> C = 5 × (T/2)</span>，其中 <span class="f">T = 1/50 = 0.02 s, T/2 = 0.01 s</span>：
+        <div class="eq" style="font-size:16.5px;"><span class="f">C</span> = <span class="frac"><span class="num">5 × 0.01</span><span class="den">200</span></span> = 2.5 × 10<sup>−4</sup> F = <strong>250 μF</strong>, &nbsp;&nbsp; 耐压 ≥ 35.4 V → 选 <strong>50 V</strong>！</div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这道题有一个<strong>专门用来扣 2 分的小坑</strong>：很多同学算出 250 μF 就停笔了，忘了写<strong>电容耐压值</strong>！</div>
+      <p>而且电容耐压值必须按<strong>空载最高峰值 √2 U<sub>2</sub> = 35.4 V</strong> 来留余量（不能按 30 V 选，否则负载一拔掉电容就鼓包炸裂！），所以规范答案写“耐压 50 V”。</p>
+    </div>
+  </section>
+
+  <!-- Slide 6: Quiz -->
+  <section class="slide" data-title="本章故障快问快答">
+    <span class="slide-kicker">本章收官检查</span>
+    <h2>实战排障：用数字一眼定位坏了哪个元件！</h2>
+    <div class="quiz">
+      <div class="quiz-q">🎯 题目：单相桥式电容滤波整流电路，已知变压器副边 U<sub>2</sub> = 20 V。正常输出约 24 V，某天万用表测得输出变成 <strong>18 V</strong>，最可能的故障是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-correct="false" data-explain="负载开路（空载）时输出会飙升到 √2 × 20 ≈ 28.3 V，而不是下降。">负载 R<sub>L</sub> 断开</button>
+        <button class="quiz-opt" data-correct="true" data-explain="精准秒杀！18 V = 0.9 × 20 V = 0.9 U<sub>2</sub>，正是纯桥式整流（没有电容滤波）的电压！说明电容 C 开路了。">滤波电容 C 脱焊开路</button>
+        <button class="quiz-opt" data-correct="false" data-explain="无电容且一只管开路会退化为半波整流，电压是 0.45 × 20 = 9 V。">所有二极管全部烧断</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+    <div class="tip-box" style="margin-top:16px;">
+      <strong>🎉 模拟电子技术（前 50%～55% 分数）全部通关！</strong>接下来切换到更像“解谜游戏”的<strong>数字电子技术</strong>：没有微变等效、没有 0.7 V，世界里只有 <strong>0 和 1</strong>！
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">恭喜你！你已经把整本下册里最抽象的“模拟电子技术”全部刷完啦！</div>
+      <p>接下来进入<strong>数电篇（第 20、21 章）</strong>，很多平时模电头疼的同学，到了数电反而学得特别开心，因为规则干净利落、非 0 即 1！</p>
+    </div>
+  </section>
+
+  <!-- Slide 7: Analog Summary Card -->
+  <section class="slide" data-title="模电篇一页总复盘">
+    <span class="slide-kicker warm">中场加油站 · 模电一页总结</span>
+    <h2>歇口气！模电 5 章你已经带走了这 5 把武器</h2>
+    <div class="cols-3">
+      <div class="card"><strong>第 14 章 · 器件</strong><br>断开假设法 + 稳压管先验击穿 + 三极管假定放大算 <span class="f">U<sub>CE</sub>′</span>。</div>
+      <div class="card"><strong>第 15 章 · 放大</strong><br>直流电容开路求 Q；交流电容短路、<span class="f">U<sub>CC</sub></span> 接地求 <span class="f">A<sub>u</sub>/r<sub>i</sub>/r<sub>o</sub></span>；削顶截止小 R<sub>B</sub>。</div>
+      <div class="card"><strong>第 16 章 · 运放</strong><br>负反馈用虚短+虚断+KCL；正反馈（滞回）只有虚断没虚短。</div>
+    </div>
+    <div class="cols-2" style="margin-top:14px;">
+      <div class="card tint"><strong>第 17 章 · 反馈</strong><br>瞬时极性标 ⊕/⊖ → 串大并小，压小流大 → 深度负反馈 <span class="f">A<sub>f</sub> ≈ 1/F</span>。</div>
+      <div class="card warm"><strong>第 18 章 · 电源</strong><br>桥式整流箭头全指 +；0.45 / 0.9 / 1.2 / 1.414；电容别忘写耐压值！</div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">喝口水伸个懒腰～ 准备好的话，就点右下角「第 20 章 组合逻辑」，开启数电闯关！</div>
+    </div>
+  </section>
+
+</div>
+<script src="deck-engine.js"></script>
+</body>
+</html>

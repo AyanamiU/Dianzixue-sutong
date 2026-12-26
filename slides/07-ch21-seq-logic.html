@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第21章 触发器和时序逻辑电路 · 交互精讲</title>
+  <link rel="stylesheet" href="assets-style.css">
+</head>
+<body data-deck-id="ch21" data-deck-title="第21章 触发器和时序逻辑电路" data-prev-deck="06-ch20-comb-logic.html" data-prev-label="第20章" data-next-deck="08-ch19-22-23-overview.html" data-next-label="选学速览 (19/22/23章)">
+<div class="slide-stage">
+
+  <!-- Slide 1: Cover -->
+  <section class="slide cover" data-title="封面与三大压轴题">
+    <span class="slide-kicker blue">第二篇 · 数字电子技术 · 第 21 章 · 数电压轴大题</span>
+    <h1>触发器和时序逻辑电路</h1>
+    <p class="slide-lead">期末 <strong>15～20 分</strong>的压轴题！但它其实是<strong>流程最死板、最像填空游戏</strong>的大题——只要会背 JK/D 两个口诀，按 6 步算到底，稳拿满分！</p>
+    <div class="cover-meta">
+      <span class="pill">重要度：⭐⭐⭐⭐⭐</span>
+      <span class="pill">三大题型：画波形 / 计数器分析 / 74LS290 &amp; 555</span>
+      <span class="pill">预计用时：40 分钟</span>
+    </div>
+    <div class="cover-roadmap">
+      <div class="roadmap-item"><strong>第 2 页</strong>JK / D / T 触发器口诀表</div>
+      <div class="roadmap-item"><strong>第 3 页</strong>画波形图神器：垂直虚线法</div>
+      <div class="roadmap-item"><strong>第 4-5 页</strong>例 21.4.1 同步七进制（6 步满分模板）</div>
+      <div class="roadmap-item"><strong>第 6 页</strong>例 21.4.2 异步十进制减法技巧</div>
+      <div class="roadmap-item"><strong>第 7 页</strong>74LS290 清零法改任意进制</div>
+      <div class="roadmap-item"><strong>第 8 页</strong>555 定时器多谐振荡器计算</div>
+      <div class="roadmap-item"><strong>第 9-10 页</strong>考场防坑清单 &amp; 自测</div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">来到全书最后一个大 BOSS——第 21 章！</div>
+      <p>其实时序电路和组合电路只有一个区别：<strong>它有记忆！</strong>上一秒的状态 <span class="f">Q<sup>n</sup></span> 会影响下一秒的状态 <span class="f">Q<sup>n+1</sup></span>。别怕，跟着猫猫把 JK 口诀和 6 步分析模板过一遍，你会爱上这道压轴题的！</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Flip-flop table -->
+  <section class="slide" data-title="JK / D / T 触发器特征方程">
+    <span class="slide-kicker blue">核心基础 · 必背</span>
+    <h2>四大触发器口诀表（一辈子受用）</h2>
+    <table class="nice">
+      <thead><tr><th>触发器</th><th>特征方程（次态方程）</th><th>速记口诀</th><th>时钟符号识别</th></tr></thead>
+      <tbody>
+        <tr><td><strong>JK 触发器</strong></td><td><span class="f">Q<sup>n+1</sup> = J<span class="ov">Q</span><sup>n</sup> + <span class="ov">K</span>Q<sup>n</sup></span></td><td><strong>00 保、01 置 0、10 置 1、11 翻</strong></td><td><code>o▷C1</code>（圆圈+三角 = <strong>下降沿</strong>）</td></tr>
+        <tr><td><strong>D 触发器</strong></td><td><span class="f">Q<sup>n+1</sup> = D</span></td><td><strong>有效沿一来，Q 直接抄 D</strong></td><td><code>▷C1</code>（无圆圈 = <strong>上升沿</strong>）</td></tr>
+        <tr><td><strong>T / T′ 触发器</strong></td><td><span class="f">Q<sup>n+1</sup> = T ⊕ Q<sup>n</sup></span></td><td><code>T=1</code> 来一拍翻一次（二分频）</td><td><code>J=K=1</code> 或 <code>D=Q̅</code> 就是 T′</td></tr>
+        <tr><td><strong>异步清零/置位</strong></td><td><span class="f"><span class="ov">R</span><sub>D</sub>=0 ⇒ Q=0</span>；<span class="f"><span class="ov">S</span><sub>D</sub>=0 ⇒ Q=1</span></td><td><strong>最高特权！不看时钟立刻生效</strong></td><td>框顶/底小圆圈，正常须接 <code>1</code></td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box">
+      <strong>💡 超级好用的记忆：</strong>JK 触发器就像两个按钮——<strong>J = 置 1 键（Jump to 1）</strong>，<strong>K = 置 0 键（Kill to 0）</strong>，两个都不按就保持，两个同时按就疯狂翻转！
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这个表格是第 21 章的“九九乘法表”，考前一定要背得滚瓜烂熟！</div>
+      <p>特别是 <strong>JK 口诀：00 保、01 置 0、10 置 1、11 翻</strong>。还有看图时千万先盯住时钟脚 <code>C1</code> 前面<strong>有没有小圆圈 <code>o</code></strong>——有圈看<strong>下降沿</strong>，没圈看<strong>上升沿</strong>！</p>
+    </div>
+  </section>
+
+  <!-- Slide 3: Waveform SOP -->
+  <section class="slide" data-title="画波形图神器：垂直虚线法">
+    <span class="slide-kicker warm">万能解题 SOP · 第 5 招</span>
+    <h2>画触发器波形图：绝不画错的“垂直虚线法”</h2>
+    <div class="cols-2" style="margin-bottom:12px;">
+      <figure class="fig">
+        <img src="../assets/sop_05_flipflop_dashed_line.svg" alt="垂直虚线法图解" style="max-height:240px;">
+        <figcaption>仓库原图：sop_05_flipflop_dashed_line.svg</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="../assets/ch21_jk_d_waveforms.png" alt="JK触发器波形对照" style="max-height:240px;">
+        <figcaption>教材原图 21.1.7：JK 触发器波形示例</figcaption>
+      </figure>
+    </div>
+    <div class="card tint">
+      <ol style="font-size:15px;margin:4px 0;">
+        <li><strong>先看圆圈画虚线：</strong>有 <code>o</code> 在每一个 CP <strong>下降沿</strong>画垂直虚线；没 <code>o</code> 在<strong>上升沿</strong>画虚线！</li>
+        <li><strong>先处理异步端：</strong>如果某一段 <code><span class="ov">R</span><sub>D</sub> = 0</code>，先把那一段的 Q 强行画成 <code>0</code>（它不管时钟！）。</li>
+        <li><strong>只读虚线【紧挨着左边那一瞬间】的 J、K（或 D）：</strong>算出新状态后，<strong>一路画水平直线</strong>直到下一条虚线！</li>
+      </ol>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">画波形图最怕“在两根虚线中间偷偷改状态”！</div>
+      <p>记住：除了异步端 <span class="ov">R</span><sub>D</sub>/<span class="ov">S</span><sub>D</sub> 为 0 的时候，<strong>输出 Q 只有在虚线上那一瞬间才允许跳变</strong>，其他时候不管 J、K 怎么上蹿下跳，Q 都必须画成一条稳稳的水平线！</p>
+    </div>
+  </section>
+
+  <!-- Slide 4: Sync Mod-7 Part 1 -->
+  <section class="slide" data-title="例 21.4.1 同步七进制（第 1-3 步）">
+    <span class="slide-kicker blue">教材满分模板 · 例 21.4.1（第 1/2 页）</span>
+    <h2>同步时序电路 6 步分析法（先看图写方程）</h2>
+    <figure class="fig" style="margin-bottom:12px;">
+      <img src="../assets/ch21_ex_sync_mod7.png" alt="同步七进制计数器电路图" style="max-height:230px;">
+      <figcaption>图 21.4.1：三个 JK 触发器时钟端全部并接在同一根 CP 母线上</figcaption>
+    </figure>
+    <div class="steps-anchor">
+      <div class="step-item">
+        <span class="step-badge">第 1 步</span> <strong>判同步/异步：</strong>FF<sub>0</sub>, FF<sub>1</sub>, FF<sub>2</sub> 的时钟脚全部连在同一根 CP 上 → <strong>同步时序逻辑电路</strong>！
+      </div>
+      <div class="step-item">
+        <span class="step-badge">第 2 步</span> <strong>写驱动方程（顺着每个 J、K 引脚往回追）：</strong><br>
+        • FF<sub>0</sub>：<span class="f">J<sub>0</sub> = <span class="ov2">Q<sub>2</sub> Q<sub>1</sub></span></span>，<span class="f">K<sub>0</sub> = 1</span>（TTL 悬空视为高电平 <code>1</code>！）<br>
+        • FF<sub>1</sub>：<span class="f">J<sub>1</sub> = Q<sub>0</sub></span>，<span class="f">K<sub>1</sub> = <span class="ov2"><span class="ov">Q</span><sub>2</sub> <span class="ov">Q</span><sub>0</sub></span> = Q<sub>2</sub> + Q<sub>0</sub></span><br>
+        • FF<sub>2</sub>：<span class="f">J<sub>2</sub> = Q<sub>1</sub> Q<sub>0</sub></span>，<span class="f">K<sub>2</sub> = Q<sub>1</sub></span>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">第 3 步</span> <strong>代入特征方程 <span class="f">Q<sup>n+1</sup> = J<span class="ov">Q</span><sup>n</sup> + <span class="ov">K</span>Q<sup>n</sup></span> 得次态方程：</strong>
+        <div class="eq left" style="font-size:15.5px;flex-direction:column;align-items:flex-start;">
+          <span><span class="f">Q<sub>0</sub><sup>n+1</sup> = <span class="ov2">Q<sub>2</sub> Q<sub>1</sub></span> · <span class="ov">Q</span><sub>0</sub></span></span>
+          <span><span class="f">Q<sub>1</sub><sup>n+1</sup> = Q<sub>0</sub> <span class="ov">Q</span><sub>1</sub> + <span class="ov">Q</span><sub>2</sub> <span class="ov">Q</span><sub>0</sub> Q<sub>1</sub></span></span>
+          <span><span class="f">Q<sub>2</sub><sup>n+1</sup> = Q<sub>1</sub> Q<sub>0</sub> <span class="ov">Q</span><sub>2</sub> + <span class="ov">Q</span><sub>1</sub> Q<sub>2</sub></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">在同步电路分析题里，<strong>前 3 步写完就已经拿到一半的分数了！</strong></div>
+      <p>特别注意一个隐藏小知识：<strong>TTL 逻辑门/触发器引脚悬空，相当于接高电平 <code>1</code></strong>，所以这里的 <span class="f">K<sub>0</sub> = 1</span>！</p>
+    </div>
+  </section>
+
+  <!-- Slide 5: Sync Mod-7 Part 2 -->
+  <section class="slide" data-title="例 21.4.1 同步七进制（第 4-6 步）">
+    <span class="slide-kicker blue">教材满分模板 · 例 21.4.1（第 2/2 页）</span>
+    <h2>状态循环表、自启动检查与满分结论！</h2>
+    <div class="cols-2-wide-left">
+      <div class="steps-anchor">
+        <div class="step-item">
+          <span class="step-badge">第 4 步</span> <strong>从 000 出发逐拍代算（务必算完所有无效态！）</strong><br>
+          <code>000 → 001 → 010 → 011 → 100 → 101 → 110 → 000</code><br>
+          <span style="color:var(--accent);font-weight:600;">共 7 个有效状态循环！</span><br>
+          <strong>检查剩余无效态 <code>111</code>：</strong>代入次态方程得 <code>Q<sub>2</sub><sup>n+1</sup>Q<sub>1</sub><sup>n+1</sup>Q<sub>0</sub><sup>n+1</sup> = <strong>000</strong></code>（1 拍直接回到主循环！）。
+        </div>
+        <div class="step-item">
+          <span class="step-badge">第 6 步</span> <strong>标准满分结论（一句话凑齐 4 个关键词）：</strong>
+          <div class="eq" style="background:#eef5f2;font-family:var(--font-sans);font-size:16px;">
+            该电路是 <strong>①同步</strong> <strong>②七进制</strong> <strong>③加法</strong> 计数器，且 <strong>④能自启动</strong>！
+          </div>
+        </div>
+      </div>
+      <figure class="fig tall">
+        <img src="../assets/ch21_ex_sync_mod7_state.png" alt="同步七进制状态循环图">
+        <figcaption>第 5 步：图 21.4.2 状态循环图（别忘画 111→000 箭头！）</figcaption>
+      </figure>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">判“能不能自启动”就看一件事：<strong>有没有某个无效状态算完之后回不到主循环里</strong>（比如它自己原地踏步，或者几个无效态抱团死循环）？</div>
+      <p>如果所有无效状态都能跳进主循环，就答<strong>“具有自启动功能”</strong>！漏算无效态 <code>111</code> 在考试里至少扣 3 分，交卷前一定数一下总共有没有 2<sup>n</sup> 个状态！</p>
+    </div>
+  </section>
+
+  <!-- Slide 6: Async Counter -->
+  <section class="slide" data-title="例 21.4.2 异步十进制减法技巧">
+    <span class="slide-kicker blue">教材经典例题 · 例 21.4.2</span>
+    <h2>异步计数器：记住“谁没收到下降沿，谁就原地不动！”</h2>
+    <figure class="fig" style="margin-bottom:12px;">
+      <img src="../assets/ch21_ex_async_mod10.png" alt="异步十进制减法计数器" style="max-height:220px;">
+      <figcaption>图 21.4.3：异步十进制减法计数器</figcaption>
+    </figure>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">📌 先写时钟脉冲方程</div>
+        <ul style="font-size:14.5px;margin:4px 0;">
+          <li><span class="f">CP<sub>0</sub> = CP</span>（每来一个外部脉冲，FF<sub>0</sub> 必动）</li>
+          <li><span class="f">CP<sub>1</sub> = <span class="ov">Q</span><sub>0</sub></span>（只有 <span class="ov">Q</span><sub>0</sub> 从 1→0，即 <strong>Q<sub>0</sub> 从 0→1</strong> 时才触发！）</li>
+          <li><span class="f">CP<sub>2</sub> = <span class="ov">Q</span><sub>1</sub></span>（Q<sub>1</sub> 从 0→1 时触发）</li>
+          <li><span class="f">CP<sub>3</sub> = <span class="ov">Q</span><sub>0</sub></span>（Q<sub>0</sub> 从 0→1 时触发）</li>
+        </ul>
+      </div>
+      <div class="card tint">
+        <div class="card-title">⚡ 考场一眼判加/减法规律</div>
+        <p style="font-size:14.5px;margin:4px 0;">对于<strong>下降沿</strong>触发器：</p>
+        <ul style="font-size:14.5px;">
+          <li>低位 <strong><code>Q</code></strong> 接高位 <code>CP</code> → <strong>加法计数器</strong>！</li>
+          <li>低位 <strong><code><span class="ov">Q</span></code></strong> 接高位 <code>CP</code> → <strong>减法计数器</strong>！</li>
+        </ul>
+        <p style="font-size:13.5px;color:var(--ink-soft);">本题循环：<code>0000 → 1001 → 1000 → 0111 → … → 0000</code>（共 10 个状态，能自启动）。</p>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">做异步计数器时，千万别像同步那样所有触发器一起代方程！</div>
+      <p>一定要先问一句：<strong>“这一拍哪个触发器的时钟脚收到了下降沿？”</strong>没收到下降沿的触发器，直接原封不动抄上一拍的值！</p>
+    </div>
+  </section>
+
+  <!-- Slide 7: 74LS290 -->
+  <section class="slide" data-title="74LS290 清零法改任意进制">
+    <span class="slide-kicker blue">中规模集成计数器 · 图 21.3.11</span>
+    <h2>芯片改任意进制：记住“清零接 N，置数接 N−1”！</h2>
+    <figure class="fig" style="margin-bottom:12px;">
+      <img src="../assets/ch21_74ls290_mod6_9.png" alt="74LS290构成六进制和九进制" style="max-height:240px;">
+      <figcaption>图 21.3.11：(a) 六进制计数器 ｜ (b) 九进制计数器（均用异步清零端 R<sub>0(1)</sub>·R<sub>0(2)</sub>=1）</figcaption>
+    </figure>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">🔍 一眼秒读图 (a) 和图 (b)</div>
+        <ul style="font-size:14.5px;margin:4px 0;">
+          <li><strong>图 (a)：</strong><code>R<sub>0(1)</sub></code> 接 <code>Q<sub>1</sub></code>，<code>R<sub>0(2)</sub></code> 接 <code>Q<sub>2</sub></code> → 刚跳到 <code>0110</code>（<strong>6</strong>）瞬间清零回 <code>0000</code> → <strong>六进制</strong>！</li>
+          <li><strong>图 (b)：</strong><code>R<sub>0(1)</sub></code> 接 <code>Q<sub>0</sub></code>，<code>R<sub>0(2)</sub></code> 接 <code>Q<sub>3</sub></code> → 刚跳到 <code>1001</code>（<strong>9</strong>）瞬间清零回 <code>0000</code> → <strong>九进制</strong>！</li>
+        </ul>
+      </div>
+      <div class="card warm">
+        <div class="card-title">⚠️ 考场对比：异步清零 vs 同步置数</div>
+        <ul style="font-size:14px;margin:4px 0;">
+          <li><strong>异步清零（如 74LS290）：</strong>一撞到就瞬间抹零，所以反馈接的是 <strong>N</strong>（那个瞬间过渡态不算有效态）！</li>
+          <li><strong>同步置数（如 74LS160/161 的 LD̅）：</strong>要等下一个 CP 才归零，所以反馈接的是 <strong>N − 1</strong>！</li>
+        </ul>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">做 74LS290 题简直爽飞：只要顺着 <code>R<sub>0(1)</sub></code> 和 <code>R<sub>0(2)</sub></code> 两根线找到它们接了哪两个 Q，把这两个位置写 1、其他位置写 0，转成十进制就是几进制！</div>
+      <p>比如图 (a) 接了 Q<sub>2</sub> 和 Q<sub>1</sub> → 二进制 <code>0110</code> → 十进制 <strong>6</strong> → <strong>六进制</strong>！</p>
+    </div>
+  </section>
+
+  <!-- Slide 8: 555 Timer -->
+  <section class="slide" data-title="555 定时器多谐振荡器">
+    <span class="slide-kicker blue">教材经典例题 · 图 21.5.5</span>
+    <h2>555 定时器多谐振荡器：背会充放电两个式子就满分</h2>
+    <div class="cols-2-wide-left">
+      <figure class="fig tall">
+        <img src="../assets/ch21_555_multivibrator.png" alt="555多谐振荡器">
+        <figcaption>图 21.5.5：u<sub>C</sub> 在 1/3 U<sub>CC</sub> 与 2/3 U<sub>CC</sub> 间往复充放电</figcaption>
+      </figure>
+      <div class="steps-anchor">
+        <div class="card" style="margin-bottom:8px;font-size:14px;">
+          <strong>已知：</strong><span class="f">R<sub>1</sub>=10 kΩ, R<sub>2</sub>=20 kΩ, C=0.1 μF, U<sub>CC</sub>=12 V</span>。
+        </div>
+        <div class="step-item">
+          <span class="step-badge">① 阈值范围</span>
+          <span class="f">u<sub>C</sub></span> 在 <strong>1/3 U<sub>CC</sub> = 4 V</strong> 与 <strong>2/3 U<sub>CC</sub> = 8 V</strong> 之间震荡！
+        </div>
+        <div class="step-item">
+          <span class="step-badge">② 充电（高电平脉宽，经 R<sub>1</sub>+R<sub>2</sub>）</span>
+          <div class="eq" style="font-size:15.5px;"><span class="f">t<sub>p1</sub> ≈ 0.7(R<sub>1</sub>+R<sub>2</sub>)C = 0.7×30k×0.1μ = <strong>2.1 ms</strong></span></div>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">③ 放电（低电平脉宽，仅经 R<sub>2</sub>）</span>
+          <div class="eq" style="font-size:15.5px;"><span class="f">t<sub>p2</sub> ≈ 0.7 R<sub>2</sub> C = 0.7×20k×0.1μ = <strong>1.4 ms</strong></span></div>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">④ 周期 T、频率 f、占空比 D</span>
+          <div class="eq" style="font-size:15px;"><span class="f">T = 3.5 ms, &nbsp; f = 1/T ≈ <strong>285.7 Hz</strong>, &nbsp; D = t<sub>p1</sub>/T = <strong>60%</strong></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">为什么充电经 <strong>R<sub>1</sub>+R<sub>2</sub></strong>、而放电只经 <strong>R<sub>2</sub></strong>？</div>
+      <p>因为放电的时候 7 脚内部三极管导通直接接地，把 R<sub>1</sub> 甩在上面不管了！所以高电平时间总是比低电平时间长（占空比永远 &gt; 50%），周期公式就是 <strong>T = 0.7(R<sub>1</sub> + 2R<sub>2</sub>)C</strong>！</p>
+    </div>
+  </section>
+
+  <!-- Slide 9: Pitfall Checklist -->
+  <section class="slide" data-title="数电压轴题考场防坑清单">
+    <span class="slide-kicker warm">考场避坑</span>
+    <h2>交卷前必查的 4 个细节</h2>
+    <div class="card danger" style="padding:20px 26px;">
+      <ol style="font-size:15.5px;line-height:1.95;">
+        <li><strong>时钟边沿看错：</strong>没看清 <code>C1</code> 端有没有小圆圈 <code>o</code>，上升沿和下降沿画反整题白给！</li>
+        <li><strong>TTL 悬空当成 0：</strong>触发器 J/K 端悬空时应视为 <strong><code>1</code>（高电平）</strong>！</li>
+        <li><strong>忘算无效状态：</strong>分析完主循环后，一定要把所有没出现在主循环里的二进制数全代入验算，证明能否自启动！</li>
+        <li><strong>清零法 vs 置数法搞混：</strong>异步清零接 <strong>N</strong>；同步置数接 <strong>N−1</strong>！</li>
+      </ol>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这 4 条只要全部避开，第 21 章的 15～20 分压轴大题就是你的提分王牌！</div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide" data-title="本章小测与恭喜通关">
+    <span class="slide-kicker">本章收官检查</span>
+    <h2>最后一题，测测你稳没稳！</h2>
+    <div class="quiz">
+      <div class="quiz-q">🎯 题目：如果把 74LS290（8421 BCD 十进制接法）的异步清零端 R<sub>0(1)</sub> 接 Q<sub>0</sub>，R<sub>0(2)</sub> 接 Q<sub>2</sub>，它构成了几进制计数器？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-correct="false" data-explain="Q₂=1, Q₀=1 对应的二进制数是 0101，不是 0100。">四进制</button>
+        <button class="quiz-opt" data-correct="true" data-explain="满分！Q₃Q₂Q₁Q₀ = 0101 = 十进制 5，异步清零瞬间抹零，有效状态 0000～0100 共 5 个，是五进制计数器！">五进制</button>
+        <button class="quiz-opt" data-correct="false" data-explain="六进制需要接 Q₂ 和 Q₁（0110 = 6）。">六进制</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+    <div class="tip-box" style="margin-top:16px;">
+      <strong>🏆 恭喜你！全书最核心、占分超过 90% 的 7 大重点章节全部学完啦！</strong>最后一讲是 15 分钟看完的「选学概念速览」（第 19 / 22 / 23 章），专门帮你捡漏选择填空题！
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">太厉害啦！从一开始觉得“看不懂也学不进去”，到现在能一口气刷完模电+数电全部压轴题，猫猫给你鼓大掌！</div>
+    </div>
+  </section>
+
+</div>
+<script src="deck-engine.js"></script>
+</body>
+</html>

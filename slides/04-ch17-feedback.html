@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第17章 电子电路中的反馈 · 交互精讲</title>
+  <link rel="stylesheet" href="assets-style.css">
+</head>
+<body data-deck-id="ch17" data-deck-title="第17章 电子电路中的反馈" data-prev-deck="03-ch16-opamp.html" data-prev-label="第16章" data-next-deck="05-ch18-power.html" data-next-label="第18章 直流电源">
+<div class="slide-stage">
+
+  <!-- Slide 1: Cover -->
+  <section class="slide cover" data-title="封面与考场题型">
+    <span class="slide-kicker">第一篇 · 模拟电子技术 · 第 17 章</span>
+    <h1>电子电路中的反馈</h1>
+    <p class="slide-lead">考试最爱给你一张两级电路图，连问 4 句：<strong>①交/直？ ②正/负？ ③什么组态？ ④对 r<sub>i</sub>、r<sub>o</sub> 有啥影响？</strong> 学会铅笔标号 4 步法，一眼看穿！</p>
+    <div class="cover-meta">
+      <span class="pill">重要度：⭐⭐⭐⭐</span>
+      <span class="pill">必背口诀：串大并小，压小流大</span>
+      <span class="pill">预计用时：25 分钟</span>
+    </div>
+    <div class="cover-roadmap">
+      <div class="roadmap-item"><strong>第 2 页</strong>负反馈闭环公式 &amp; 深度负反馈</div>
+      <div class="roadmap-item"><strong>第 3 页</strong>四大组态影响速查表</div>
+      <div class="roadmap-item"><strong>第 4 页</strong>万能 SOP：铅笔标号 4 步判反馈</div>
+      <div class="roadmap-item"><strong>第 5-6 页</strong>例 17.2.6 两级电路母题 + 变式</div>
+      <div class="roadmap-item"><strong>第 7 页</strong>正弦波振荡器起振条件</div>
+      <div class="roadmap-item"><strong>第 8 页</strong>本章快问快答自测</div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">反馈这一章几乎<strong>不考复杂计算</strong>，考的全是“看图判断”！</div>
+      <p>很多同学在这里懵圈，是因为把“正/负”、“电压/电流”、“串联/并联”混为一谈了。其实这三个标签<strong>完全独立</strong>，一个一个判，简单到像贴快递标签！</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Basic Formula -->
+  <section class="slide" data-title="负反馈基本公式与深度估算">
+    <span class="slide-kicker">核心概念 1 / 3</span>
+    <h2>反馈放大公式 &amp; 深度负反馈估算</h2>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">📐 通用闭环放大倍数</div>
+        <div class="eq"><span class="f">A<sub>f</sub></span> = <span class="frac"><span class="num">X<sub>o</sub></span><span class="den">X<sub>i</sub></span></span> = <span class="frac"><span class="num">A</span><span class="den">1 + AF</span></span></div>
+        <p style="font-size:14px;">其中 <span class="f">1 + AF</span> 叫<strong>反馈深度</strong>：</p>
+        <ul>
+          <li><span class="f">|1 + AF| &gt; 1</span> → <strong>负反馈</strong>（放大倍数变小，但超级稳定！）</li>
+          <li><span class="f">|1 + AF| &lt; 1</span> → <strong>正反馈</strong>（容易自激振荡）</li>
+        </ul>
+      </div>
+      <div class="card tint">
+        <div class="card-title">⚡ 深度负反馈（考场估算大招！）</div>
+        <p style="font-size:14px;">当 <span class="f">1 + AF ≫ 1</span> 时：</p>
+        <div class="eq"><span class="f">A<sub>f</sub></span> ≈ <span class="frac"><span class="num">1</span><span class="den">F</span></span> &nbsp;⟺&nbsp; <strong><span class="f">X<sub>i</sub> ≈ X<sub>f</sub></span></strong></div>
+        <p style="font-size:14px;">串联负反馈直接用 <strong><span class="f">u<sub>i</sub> ≈ u<sub>f</sub></span></strong> 秒算放大倍数！放大倍数只取决于稳定的电阻比，几乎不再受三极管 <span class="f">β</span> 飘动影响！</p>
+      </div>
+    </div>
+    <div class="analogy-box">
+      <strong>🐱 说人话比喻：</strong>开环放大就像闭着眼睛踩油门；<strong>负反馈</strong>就是你一边踩一边盯着仪表盘，车速太快就松一点，太慢就补一点——所以开得稳稳当当！
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">记住这句“<strong>牺牲放大倍数，换取稳定性</strong>”——这就是负反馈在工程界封神的原因！</div>
+      <p>而且在深度负反馈下算 <span class="f">A<sub>uf</sub></span> 超简单：只要写出反馈网络分压比 <span class="f">F = u<sub>f</sub> / u<sub>o</sub></span>，直接取倒数 <span class="f">1/F</span> 就完了！</p>
+    </div>
+  </section>
+
+  <!-- Slide 3: 4 Configurations Table -->
+  <section class="slide" data-title="四大负反馈组态与性能影响">
+    <span class="slide-kicker">核心概念 2 / 3 · 必背</span>
+    <h2>四大负反馈组态：记住 8 字神口诀</h2>
+    <div class="eq" style="font-size:22px;background:#fdf4e7;border-color:#eed6b5;color:#994d10;">
+      <strong>「串大并小（看 r<sub>i</sub>），压小流大（看 r<sub>o</sub>）」</strong>
+    </div>
+    <table class="nice" style="margin-top:14px;">
+      <thead>
+        <tr><th>负反馈组态</th><th class="center">稳定谁</th><th class="center">对输入电阻 r<sub>if</sub></th><th class="center">对输出电阻 r<sub>of</sub></th><th>典型电路</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>电压串联负反馈</strong></td><td class="center">稳输出电压 <span class="f">u<sub>o</sub></span></td><td class="center"><strong>增大</strong> (1+AF) 倍</td><td class="center"><strong>减小</strong>至 1/(1+AF)</td><td>同相比例运放、射极输出器、图 17.2.6</td></tr>
+        <tr><td><strong>电压并联负反馈</strong></td><td class="center">稳输出电压 <span class="f">u<sub>o</sub></span></td><td class="center"><strong>减小</strong>至 1/(1+AF)</td><td class="center"><strong>减小</strong>至 1/(1+AF)</td><td>反相比例运放</td></tr>
+        <tr><td><strong>电流串联负反馈</strong></td><td class="center">稳输出电流 <span class="f">i<sub>o</sub></span></td><td class="center"><strong>增大</strong> (1+AF) 倍</td><td class="center"><strong>增大</strong> (1+AF) 倍</td><td>无旁路电容 <span class="f">C<sub>E</sub></span> 的共射电路</td></tr>
+        <tr><td><strong>电流并联负反馈</strong></td><td class="center">稳输出电流 <span class="f">i<sub>o</sub></span></td><td class="center"><strong>减小</strong>至 1/(1+AF)</td><td class="center"><strong>增大</strong> (1+AF) 倍</td><td>后级 <span class="f">e<sub>2</sub></span> 经 <span class="f">R<sub>f</sub></span> 引回前级 <span class="f">b<sub>1</sub></span></td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box">
+      <strong>💡 记忆窍门：</strong>理想电压源要求输出电阻越小越好 → 所以<strong>电压反馈让 r<sub>o</sub> 减小</strong>！理想电流源要求输出电阻越大越好 → 所以<strong>电流反馈让 r<sub>o</sub> 增大</strong>！
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">考试问“引入该反馈后输入电阻和输出电阻怎么变？”，不用想电路，只要判断出是哪四个字（比如“电压串联”），立刻套口诀：<strong>串 → r<sub>i</sub> 变大；压 → r<sub>o</sub> 变小！</strong></div>
+      <p>此外负反馈还会统一带来几个通用好处：<strong>展宽通频带、减小非线性失真、提高放大倍数稳定性</strong>（但增益会降低）。</p>
+    </div>
+  </section>
+
+  <!-- Slide 4: SOP Polarity Method -->
+  <section class="slide" data-title="万能 SOP：铅笔标号 4 步判反馈">
+    <span class="slide-kicker warm">万能解题 SOP · 第 4 招</span>
+    <h2>看图四步判反馈（考场上直接用铅笔标！）</h2>
+    <div class="cols-2-wide-right">
+      <div class="card tint">
+        <div class="card-title">✏️ 4 个独立标签，一个个贴</div>
+        <ol style="font-size:14.2px;">
+          <li><strong>认交/直流：</strong>看反馈通路 <span class="f">R<sub>f</sub></span>。<br>
+            串隔直电容 → 仅<strong>交流</strong>；并大旁路电容 → 仅<strong>直流</strong>；啥电容都没隔开 → <strong>交直流共存</strong>！</li>
+          <li><strong>标 ⊕ / ⊖（判正/负）：</strong><br>
+            设输入端 <strong>⊕</strong>，顺着放大级推：<br>
+            • 三极管 <strong>b→c 反号</strong>，<strong>b→e 同号</strong>；运放 <strong>+ 同号，− 反号</strong>。<br>
+            • 回到输入侧：<strong>不同端同号 = 负反馈</strong>（串联）；<strong>同一节点异号 = 负反馈</strong>（并联）！</li>
+          <li><strong>令 u<sub>o</sub> = 0（判压/流）：</strong><br>
+            手指按住输出端对地短路：反馈消失 → <strong>电压</strong>；还有信号 → <strong>电流</strong>！</li>
+          <li><strong>看汇合点（判串/并）：</strong><br>
+            输入与反馈加在<strong>不同端</strong> → <strong>串联</strong>；加在<strong>同一点</strong> → <strong>并联</strong>！</li>
+        </ol>
+      </div>
+      <figure class="fig tall">
+        <img src="../assets/sop_04_feedback_polarity.svg" alt="瞬时极性法图解">
+        <figcaption>仓库原图：sop_04_feedback_polarity.svg</figcaption>
+      </figure>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这里最容易把人绕晕的是第 2 步：“<strong>为什么同样是同号，有时算负反馈、有时算正反馈？</strong>”</div>
+      <p>想清楚两者的物理接法：</p>
+      <p>• <strong>串联反馈</strong>（输入在 B、反馈在 E）：净输入是 <strong>u<sub>BE</sub> = u<sub>B</sub> − u<sub>E</sub></strong>！它俩<strong>同时变大（同号）</strong>，相减反而变小了 → 所以是<strong>负反馈</strong>！</p>
+      <p>• <strong>并联反馈</strong>（输入和反馈都接在同一个点 B）：它们是电流抢地盘，反馈点是 <strong>⊖</strong> 才会把输入端 <strong>⊕</strong> 的电流抽走削弱 → 所以<strong>异号才是负反馈</strong>！</p>
+    </div>
+  </section>
+
+  <!-- Slide 5: Worked Example 1 Part 1 -->
+  <section class="slide" data-title="例 17.2.6 两级电路母题（剖析）">
+    <span class="slide-kicker blue">教材经典母题 · 例 17.2.6（第 1/2 页）</span>
+    <h2>两级共射放大电路：反馈全方位拆解</h2>
+    <figure class="fig" style="margin-bottom:12px;">
+      <img src="../assets/ch17_ex_2stage_feedback.png" alt="两级放大电路反馈图" style="max-height:240px;">
+      <figcaption>图 17.2.6：反馈电阻 R<sub>f</sub> 从 C<sub>2</sub> 直接连回 E<sub>1</sub></figcaption>
+    </figure>
+    <div class="steps-anchor">
+      <div class="step-item">
+        <span class="step-badge">① 先清点局部反馈（R<sub>E1</sub> 和 R<sub>E2</sub>）</span>
+        • <strong>R<sub>E2</sub></strong>：并联了大电容 <span class="f">C<sub>E2</sub></span>，交流被短路 → <strong>只有本级直流电流负反馈（稳 Q<sub>2</sub>），无交流反馈</strong>！<br>
+        • <strong>R<sub>E1</sub></strong>：<strong>没</strong>并旁路电容 → 既有本级<strong>交直流电流串联负反馈</strong>，又参与级间反馈！
+      </div>
+      <div class="step-item">
+        <span class="step-badge">② 瞬时极性法判 R<sub>f</sub> 的正/负</span>
+        设输入 <strong>B<sub>1</sub>(⊕)</strong> → T<sub>1</sub> 共射反相 → <strong>C<sub>1</sub>(⊖) = B<sub>2</sub>(⊖)</strong> → T<sub>2</sub> 共射反相 → <strong>C<sub>2</sub>(⊕)</strong> → 经 R<sub>f</sub> 引回 <strong>E<sub>1</sub>(⊕)</strong>！<br>
+        输入在 B<sub>1</sub>(⊕)，反馈在 E<sub>1</sub>(⊕)，<strong>不同端且同号</strong>（使 <span class="f">u<sub>be1</sub> = u<sub>b1</sub> − u<sub>e1</sub></span> 变小）→ <strong>负反馈！</strong>
+      </div>
+      <div class="step-item">
+        <span class="step-badge">③ 判完整组态</span>
+        • R<sub>f</sub> 直通无隔直电容 → <strong>交直流</strong>；<br>
+        • 从输出端 C<sub>2</sub>（u<sub>o</sub> 处）引出，令 u<sub>o</sub>=0 反馈消失 → <strong>电压反馈</strong>；<br>
+        • 输入在 B<sub>1</sub>、反馈在 E<sub>1</sub>（不同端）→ <strong>串联反馈</strong>。<br>
+        👉 结论：<strong>交直流电压串联负反馈</strong>（<span class="f">r<sub>i</sub></span> 增大，<span class="f">r<sub>o</sub></span> 减小）！
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">图 17.2.6 是几乎每所工科大学期末必考的“反馈母题”！</div>
+      <p>教你在考场上偷个懒：判“电压还是电流”时，只要看反馈线右端是不是<strong>直接搭在输出端 <span class="f">u<sub>o</sub></span> 那个极上</strong>（隔直电容交流短路，算同一节点）。这里 C<sub>2</sub> 就是输出端，所以直接判<strong>电压反馈</strong>！</p>
+    </div>
+  </section>
+
+  <!-- Slide 6: Worked Example 1 Part 2 -->
+  <section class="slide" data-title="例 17.2.6 估算 A_uf 与改接变式">
+    <span class="slide-kicker blue">教材经典母题 · 例 17.2.6（第 2/2 页）</span>
+    <h2>深度负反馈估算 A<sub>uf</sub> &amp; 考官最爱的变式追问</h2>
+    <div class="cols-2">
+      <div class="card tint">
+        <div class="card-title">📐 深度负反馈下估算 A<sub>uf</sub></div>
+        <p style="font-size:14.5px;">看反馈支路：输出 <span class="f">u<sub>o</sub></span> 经 <span class="f">R<sub>f</sub></span> 和 <span class="f">R<sub>E1</sub></span> 分压回到 E<sub>1</sub>，所以：</p>
+        <div class="eq" style="font-size:16px;"><span class="f">u<sub>f</sub> = u<sub>e1</sub></span> = <span class="frac"><span class="num">R<sub>E1</sub></span><span class="den">R<sub>E1</sub> + R<sub>f</sub></span></span> <span class="f">u<sub>o</sub></span></div>
+        <p style="font-size:14.5px;">深度负反馈满足 <span class="f">u<sub>i</sub> ≈ u<sub>f</sub></span>（即 <span class="f">A<sub>uf</sub> ≈ 1/F</span>）：</p>
+        <div class="eq" style="font-size:17px;"><span class="f">A<sub>uf</sub></span> ≈ <span class="frac"><span class="num">R<sub>E1</sub> + R<sub>f</sub></span><span class="den">R<sub>E1</sub></span></span> = <strong>1 + <span class="frac"><span class="num">R<sub>f</sub></span><span class="den">R<sub>E1</sub></span></span></strong></div>
+        <p style="font-size:13.5px;color:var(--ink-soft);">💡 你看！它和<strong>同相比例运放</strong>公式一模一样，因为本质都是电压串联负反馈！</p>
+      </div>
+      <div class="card danger">
+        <div class="card-title">🔥 变式追问：若把 R<sub>f</sub> 左端改接到 B<sub>1</sub>？</div>
+        <ol style="font-size:14.5px;">
+          <li>极性推到输出端依然是 <strong>C<sub>2</sub>(⊕)</strong>；</li>
+          <li>现在经 <span class="f">R<sub>f</sub></span> 直接送回了 <strong>B<sub>1</sub>(⊕)</strong>；</li>
+          <li>与原输入 B<sub>1</sub>(⊕) 是<strong>同一节点且同号</strong>，助长了输入电流！</li>
+        </ol>
+        <div class="eq" style="background:#fff;font-size:16px;">👉 变成：<strong>电压并联正反馈！</strong></div>
+        <p style="font-size:13.5px;">电路不能正常放大，会发生自激振荡或直接饱和锁死！</p>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">把这两页看透，第 17 章所有变式题在你眼里都是“换件衣服的老熟人”！</div>
+      <p>如果考官把 <span class="f">R<sub>f</sub></span> 右端从 C<sub>2</sub> 改接到 E<sub>2</sub>（不在输出端 C<sub>2</sub> 上了），那它就从电压反馈变成了<strong>电流反馈</strong>！就这么简单！</p>
+    </div>
+  </section>
+
+  <!-- Slide 7: Sinusoidal Oscillator -->
+  <section class="slide" data-title="正弦波振荡条件（概念小题）">
+    <span class="slide-kicker">核心概念 3 / 3</span>
+    <h2>正弦波振荡电路：没输入信号也能自己“唱出”正弦波</h2>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">🎵 两大条件（填空必背）</div>
+        <div class="eq">幅度条件：<strong>|AF| = 1</strong> <small style="font-size:13px;">（起振需 |AF| &gt; 1）</small></div>
+        <div class="eq">相位条件：<strong>φ<sub>A</sub> + φ<sub>F</sub> = 2nπ</strong> <small style="font-size:13px;">（必须是<strong>正反馈</strong>！）</small></div>
+      </div>
+      <div class="card tint">
+        <div class="card-title">🌉 RC 文氏电桥正弦波振荡器</div>
+        <div class="eq">振荡频率：<span class="f">f<sub>0</sub></span> = <span class="frac"><span class="num">1</span><span class="den">2π R C</span></span></div>
+        <p style="font-size:14.5px;">选频网络在 <span class="f">f<sub>0</sub></span> 处反馈系数 <span class="f">F = 1/3</span>，所以同相放大级必须满足：<br>
+        <strong><span class="f">A<sub>u</sub> = 1 + R<sub>F</sub> / R<sub>1</sub> &gt; 3 &nbsp;⇒&nbsp; R<sub>F</sub> &gt; 2 R<sub>1</sub></span></strong></p>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">RC 文氏电桥这一块一般就考 1 道填空或选择：频率公式 <strong>1/(2πRC)</strong> 和起振条件 <strong>R<sub>F</sub> &gt; 2R<sub>1</sub></strong>，顺手背下来稳赚 2～3 分！</div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Quiz -->
+  <section class="slide" data-title="本章小测">
+    <span class="slide-kicker">本章收官检查</span>
+    <h2>快问快答：检验口诀熟不熟</h2>
+    <div class="quiz">
+      <div class="quiz-q">🎯 题目：反相比例运放电路（第 16 章学过的）属于哪种反馈？它让输入电阻 r<sub>i</sub> 和输出电阻 r<sub>o</sub> 怎么变？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-correct="false" data-explain="反相比例运放的输入信号和反馈信号都在【反相端 −】同一个节点汇合，所以是并联反馈。">电压串联负反馈；r<sub>i</sub> 增大，r<sub>o</sub> 减小</button>
+        <button class="quiz-opt" data-correct="true" data-explain="完全正确！输出端引出 = 电压反馈；都在 − 端汇合 = 并联反馈。口诀“串大并小，压小流大” → r<sub>i</sub> 减小，r<sub>o</sub> 减小！">电压并联负反馈；r<sub>i</sub> 减小，r<sub>o</sub> 减小</button>
+        <button class="quiz-opt" data-correct="false" data-explain="反馈电阻直接连在输出端 u<sub>o</sub> 上，令 u<sub>o</sub>=0 反馈消失，所以是电压反馈，不是电流反馈。">电流并联负反馈；r<sub>i</sub> 减小，r<sub>o</sub> 增大</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+    <div class="tip-box" style="margin-top:16px;">
+      <strong>🎉 第 17 章搞定！</strong>下面进入模电最后一章必修内容：<strong>第 18 章 直流稳压电源</strong>（超短超好懂，把手机充电器原理看明白！）。
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">把第 16 章的反相/同相比例运放和第 17 章的反馈组态打通之后，你对模电的感觉会瞬间通透一大截！</div>
+    </div>
+  </section>
+
+</div>
+<script src="deck-engine.js"></script>
+</body>
+</html>

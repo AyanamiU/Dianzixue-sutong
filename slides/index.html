@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电工学（下册·电子技术）交互式精讲 Slides 总目录</title>
+  <link rel="stylesheet" href="assets-style.css">
+  <style>
+    .hub-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    .hero {
+      background:
+        radial-gradient(circle at 92% 16%, rgba(36, 104, 94, 0.12), transparent 36%),
+        radial-gradient(circle at 8% 84%, rgba(201, 111, 40, 0.10), transparent 32%),
+        #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 44px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: 34px;
+      margin: 8px 0 12px;
+      line-height: 1.25;
+    }
+    .hero p {
+      color: var(--ink-soft);
+      font-size: 16px;
+      max-width: 780px;
+      margin: 0;
+    }
+    .hero-tips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .hero-tip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .hero-tip strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 28px 0 14px;
+    }
+    .section-head h2 {
+      font-size: 20px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .deck-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+    }
+    .deck-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .deck-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+    .tag.warm { background: var(--warm-light); color: var(--warm); }
+    .tag.blue { background: var(--blue-light); color: var(--blue); }
+    .tag.gray { background: #efede7; color: var(--ink-muted); }
+    .stars { font-size: 12px; letter-spacing: 1px; }
+    .deck-card h3 {
+      font-size: 19px;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .deck-card p {
+      font-size: 13.8px;
+      color: var(--ink-soft);
+      margin: 0 0 14px;
+      flex: 1;
+    }
+    .deck-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .mini-bar {
+      height: 6px;
+      background: #ece8e0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mini-bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #43a192);
+      transition: width 0.3s ease;
+    }
+    .hub-footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .reset-btn:hover { border-color: var(--red); color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="hub-wrap">
+    <section class="hero">
+      <span class="slide-kicker">🐱 零痛陪学版 · 离线双击即可用</span>
+      <h1>电工学（下册·电子技术）<br>交互式 Slides 精讲全套</h1>
+      <p>
+        对标秦曾煌《电工学 下册 电子技术（第六版）》，把原本密密麻麻的公式和电路图拆成了<strong>「一页只讲一件事 + 右侧猫猫逐字说人话 + 一步一步点开推导 + 即学即测小练习」</strong>。看不懂别慌，从第一讲慢慢点过去就行，每讲都配有教材原图！
+      </p>
+      <div class="hero-tips">
+        <div class="hero-tip">
+          <strong>① 先看左图，再看右栏讲解</strong>
+          每一页右侧都有「猫猫逐字精讲」，用生活比喻帮你把抽象概念讲成大白话。
+        </div>
+        <div class="hero-tip">
+          <strong>② 例题一定要「点下一步」</strong>
+          别一口气看完答案！按 <span class="code-chip">Space</span> 或点按钮，每揭开一步先问自己「为什么」。
+        </div>
+        <div class="hero-tip">
+          <strong>③ 零联网依赖 & 自动记进度</strong>
+          所有公式、电路图和交互都在本地，看到哪一页会自动存进浏览器，下次接着学。
+        </div>
+        <div class="hero-tip">
+          <strong>④ 最省力通关顺序</strong>
+          如果时间紧，优先刷完 <strong>第15 → 16 → 20 → 21 章</strong>（这 4 章占了期末大半江山！）。
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>⚡ 第一篇：模拟电子技术（约占期末 50%～55%）</h2>
+      <span style="font-size:13px;color:var(--ink-muted);" id="overall-summary">正在统计进度…</span>
+    </div>
+    <div class="deck-grid">
+      <a class="deck-card" href="01-ch14-diode-bjt.html" data-deck-id="ch14">
+        <div class="deck-card-top">
+          <span class="tag">第 14 章</span>
+          <span class="stars">⭐⭐⭐</span>
+        </div>
+        <h3>二极管和晶体管</h3>
+        <p>从“单行道阀门”看懂 PN 结、二极管断开假设法、稳压管限流电阻、三极管“放大/饱和/截止”三态判别与 3 道原图例题。</p>
+        <div class="deck-meta"><span>9 页 · 约 25 分钟</span><span class="progress-text">未开始</span></div>
+        <div class="mini-bar"><span></span></div>
+      </a>
+
+      <a class="deck-card" href="02-ch15-amp.html" data-deck-id="ch15">
+        <div class="deck-card-top">
+          <span class="tag warm">第 15 章 · 模电第一大题</span>
+          <span class="stars">⭐⭐⭐⭐⭐</span>
+        </div>
+        <h3>基本放大电路</h3>
+        <p>彻底搞懂为什么要分“直流通路”和“交流通路”、手把手画微变等效电路、分压偏置稳 Q 点、射极输出器、失真削顶/削底与完整大题。</p>
+        <div class="deck-meta"><span>10 页 · 约 40 分钟</span><span class="progress-text">未开始</span></div>
+        <div class="mini-bar"><span></span></div>
+      </a>
+
+      <a class="deck-card" href="03-ch16-opamp.html" data-deck-id="ch16">
+        <div class="deck-card-top">
+          <span class="tag warm">第 16 章 · 全书送分王</span>
+          <span class="stars">⭐⭐⭐⭐⭐</span>
+        </div>
+        <h3>集成运算放大器</h3>
+        <p>用“傻瓜式两句话”掌握虚短和虚断！一路通关反相/同相比例、积分、滞回比较器、T 型反馈开关题、PI 调节器与三角波发生器。</p>
+        <div class="deck-meta"><span>10 页 · 约 35 分钟</span><span class="progress-text">未开始</span></div>
+        <div class="mini-bar"><span></span></div>
+      </a>
+
+      <a class="deck-card" href="04-ch17-feedback.html" data-deck-id="ch17">
+        <div class="deck-card-top">
+          <span class="tag">第 17 章</span>
+          <span class="stars">⭐⭐⭐⭐</span>
+        </div>
+        <h3>电子电路中的反馈</h3>
+        <p>把最容易懵的“瞬时极性法”拆成铅笔标号 4 步走！电压/电流、串联/并联、“串大并小压小流大”、两级放大母题与变式全讲透。</p>
+        <div class="deck-meta"><span>8 页 · 约 25 分钟</span><span class="progress-text">未开始</span></div>
+        <div class="mini-bar"><span></span></div>
+      </a>
+
+      <a class="deck-card" href="05-ch18-power.html" data-deck-id="ch18">
+        <div class="deck-card-top">
+          <span class="tag">第 18 章</span>
+          <span class="stars">⭐⭐⭐</span>
+        </div>
+        <h3>直流稳压电源</h3>
+        <p>桥式整流防画反口诀、四种故障输出电压速查、串联型稳压电路四大模块与调压范围推导、W7815/W7915 双电源与选型例题。</p>
+        <div class="deck-meta"><span>7 页 · 约 20 分钟</span><span class="progress-text">未开始</span></div>
+        <div class="mini-bar"><span></span></div>
+      </a>
+    </div>
+
+    <div class="section-head">
+      <h2>💻 第二篇：数字电子技术（约占期末 45%～50%）</h2>
+    </div>
+    <div class="deck-grid">
+      <a class="deck-card" href="06-ch20-comb-logic.html" data-deck-id="ch20">
+        <div class="deck-card-top">
+          <span class="tag blue">第 20 章 · 数电大题①</span>
+          <span class="stars">⭐⭐⭐⭐⭐</span>
+        </div>
+        <h3>门电路和组合逻辑电路</h3>
+        <p>先认清国标矩形门符号，再练化简 5 大神公式！精讲双控灯、优先级裁决、74LS138 译码器和 74LS151 数据选择器连线满分套路。</p>
+        <div class="deck-meta"><span>9 页 · 约 30 分钟</span><span class="progress-text">未开始</span></div>
+        <div class="mini-bar"><span></span></div>
+      </a>
+
+      <a class="deck-card" href="07-ch21-seq-logic.html" data-deck-id="ch21">
+        <div class="deck-card-top">
+          <span class="tag blue">第 21 章 · 数电压轴题</span>
+          <span class="stars">⭐⭐⭐⭐⭐</span>
+        </div>
+        <h3>触发器和时序逻辑电路</h3>
+        <p>垂直虚线法画波形图、同步七进制计数器 6 步标准推导、异步十进制减法规律、74LS290 清零改进制、以及 555 定时器周期与占空比。</p>
+        <div class="deck-meta"><span>10 页 · 约 40 分钟</span><span class="progress-text">未开始</span></div>
+        <div class="mini-bar"><span></span></div>
+      </a>
+
+      <a class="deck-card" href="08-ch19-22-23-overview.html" data-deck-id="ch19_22_23">
+        <div class="deck-card-top">
+          <span class="tag gray">选学速览 · 第 19 / 22 / 23 章</span>
+          <span class="stars">⭐</span>
+        </div>
+        <h3>晶闸管、存储器与 DAC/ADC</h3>
+        <p>不考大题、只抓选择填空得分点：晶闸管导通关断与可控整流公式、ROM/RAM 对比与容量计算、DAC 分辨率及 ADC 四步与采样定理。</p>
+        <div class="deck-meta"><span>7 页 · 约 15 分钟</span><span class="progress-text">未开始</span></div>
+        <div class="mini-bar"><span></span></div>
+      </a>
+    </div>
+
+    <div class="hub-footer">
+      <p>提示：浏览器里按 <span class="code-chip">Ctrl + P</span> 可以把任意一章 Slide 打印/导出为 PDF 笔记。<button class="reset-btn" id="reset-progress">清空学习进度</button></p>
+    </div>
+  </div>
+
+  <script>
+    function renderProgress() {
+      let store = {};
+      try { store = JSON.parse(localStorage.getItem('dianzixue_slide_progress') || '{}'); } catch (e) {}
+      let totalSeen = 0, totalAll = 0;
+      document.querySelectorAll('.deck-card').forEach(card => {
+        const id = card.dataset.deckId;
+        const p = store[id];
+        const bar = card.querySelector('.mini-bar > span');
+        const txt = card.querySelector('.progress-text');
+        if (p && p.total) {
+          const pct = Math.min(100, Math.round((p.max / p.total) * 100));
+          bar.style.width = pct + '%';
+          txt.textContent = pct >= 100 ? '✅ 已看完' : `已看到 ${p.max}/${p.total} 页 (${pct}%)`;
+          totalSeen += p.max;
+          totalAll += p.total;
+        } else {
+          bar.style.width = '0%';
+          txt.textContent = '未开始';
+        }
+      });
+      const summary = document.getElementById('overall-summary');
+      if (totalSeen > 0) {
+        summary.textContent = `已累计浏览 ${totalSeen} 页，继续加油喵！`;
+      } else {
+        summary.textContent = '建议从第 14 章或第 16 章（最容易上手）开始！';
+      }
+    }
+    document.getElementById('reset-progress').addEventListener('click', () => {
+      if (confirm('确定清空本地保存的观看进度吗？')) {
+        localStorage.removeItem('dianzixue_slide_progress');
+        renderProgress();
+      }
+    });
+    renderProgress();
+  </script>
+</body>
+</html>

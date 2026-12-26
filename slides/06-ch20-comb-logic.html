@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第20章 门电路和组合逻辑电路 · 交互精讲</title>
+  <link rel="stylesheet" href="assets-style.css">
+</head>
+<body data-deck-id="ch20" data-deck-title="第20章 门电路和组合逻辑电路" data-prev-deck="05-ch18-power.html" data-prev-label="第18章" data-next-deck="07-ch21-seq-logic.html" data-next-label="第21章 触发器与时序">
+<div class="slide-stage">
+
+  <!-- Slide 1: Cover -->
+  <section class="slide cover" data-title="封面与三大必考题型">
+    <span class="slide-kicker blue">第二篇 · 数字电子技术 · 第 20 章 · 数电大题①</span>
+    <h1>门电路和组合逻辑电路</h1>
+    <p class="slide-lead">欢迎来到清爽的 <strong>0 和 1 世界</strong>！没有小信号、没有 0.7 V，只有逻辑积木——看懂符号、背会 5 条化简公式、再拿下 <strong>74LS138</strong> 和 <strong>74LS151</strong> 两块神器芯片，这一章稳稳满分！</p>
+    <div class="cover-meta">
+      <span class="pill">重要度：⭐⭐⭐⭐⭐</span>
+      <span class="pill">三大题型：看图分析 / 全与非门设计 / 芯片连线</span>
+      <span class="pill">预计用时：30 分钟</span>
+    </div>
+    <div class="cover-roadmap">
+      <div class="roadmap-item"><strong>第 2 页</strong>国标矩形门符号一眼认全</div>
+      <div class="roadmap-item"><strong>第 3 页</strong>化简 5 大神公式（含摩根定律）</div>
+      <div class="roadmap-item"><strong>第 4 页</strong>例题 1：两地控制一灯（全与非门）</div>
+      <div class="roadmap-item"><strong>第 5 页</strong>例题 2：优先排队电路看图写式</div>
+      <div class="roadmap-item"><strong>第 6 页</strong>设计题 5 步拿满分模板</div>
+      <div class="roadmap-item"><strong>第 7 页</strong>例题 3：74LS138 译码器三人表决</div>
+      <div class="roadmap-item"><strong>第 8 页</strong>例题 4：74LS151 数据选择器秒连</div>
+      <div class="roadmap-item"><strong>第 9 页</strong>本章快问快答</div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">从这里开始进入数电！很多同学觉得数电比模电友好十倍，因为它就是纯粹的逻辑推理游戏。</div>
+      <p>本章最大的收获就是学会用 <strong>74LS138</strong>（3-8 译码器）和 <strong>74LS151</strong>（8 选 1 数据选择器）这两块芯片实现任意三人逻辑函数——几乎是期末必考送分题！</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Logic Gate Symbols -->
+  <section class="slide" data-title="国标矩形门符号一眼认全">
+    <span class="slide-kicker blue">基础必会 1 / 2</span>
+    <h2>先认清秦曾煌教材里的国标矩形门符号</h2>
+    <table class="nice">
+      <thead><tr><th>方框符号</th><th>门电路名称</th><th>逻辑表达式</th><th>一句说人话</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code-chip">[ &amp; ]</span></td><td><strong>与门</strong></td><td><span class="f">Y = AB</span></td><td>全 1 才出 1，有 0 就出 0</td></tr>
+        <tr><td><span class="code-chip">[ &amp; ]o</span></td><td><strong>与非门</strong></td><td><span class="f">Y = <span class="ov">AB</span></span></td><td>先“与”再取反（最爱考！）</td></tr>
+        <tr><td><span class="code-chip">[ ≥1 ]</span></td><td><strong>或门</strong></td><td><span class="f">Y = A + B</span></td><td>有 1 就出 1，全 0 才出 0</td></tr>
+        <tr><td><span class="code-chip">[ ≥1 ]o</span></td><td><strong>或非门</strong></td><td><span class="f">Y = <span class="ov">A+B</span></span></td><td>先“或”再取反</td></tr>
+        <tr><td><span class="code-chip">[ 1 ]o</span></td><td><strong>非门</strong></td><td><span class="f">Y = <span class="ov">A</span></span></td><td>唱反调（0 变 1，1 变 0）</td></tr>
+        <tr><td><span class="code-chip">[ =1 ]</span></td><td><strong>异或门</strong></td><td><span class="f">Y = A ⊕ B = <span class="ov">A</span>B + A<span class="ov">B</span></span></td><td><strong>相异出 1，相同出 0</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="cols-2" style="margin-top:12px;">
+      <div class="card">
+        <div class="card-title">🔸 OC 门（菱形带下横线）</div>
+        <p style="font-size:14px;">集电极开路门：外接上拉电阻把输出端直接连在一起，可以实现<strong>“线与”</strong>逻辑！</p>
+      </div>
+      <div class="card tint">
+        <div class="card-title">🔺 三态门（带 ▽ 符号）</div>
+        <p style="font-size:14px;">除了 0 和 1，还有<strong>高阻态</strong>（像拔掉插头），专门用来接在<strong>总线</strong>上分时传数据！</p>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">认准方框右边那个<strong>小圆圈 <code>o</code></strong>——它永远代表<strong>“取反（非）”</strong>！</div>
+      <p>比如看到 <code>[&amp;]o</code> 就是与非门，看到 <code>[≥1]o</code> 就是或非门，超级直观。</p>
+    </div>
+  </section>
+
+  <!-- Slide 3: 5 Simplification Laws -->
+  <section class="slide" data-title="逻辑代数化简 5 大神公式">
+    <span class="slide-kicker blue">基础必会 2 / 2</span>
+    <h2>背会这 5 条，化简题横着走</h2>
+    <table class="nice">
+      <thead><tr><th>名称</th><th>公式</th><th>什么时候用它</th></tr></thead>
+      <tbody>
+        <tr><td><strong>① 摩根定律（反演律）</strong></td><td><span class="f"><span class="ov">A·B</span> = <span class="ov">A</span> + <span class="ov">B</span></span> ； <span class="f"><span class="ov">A+B</span> = <span class="ov">A</span> · <span class="ov">B</span></span></td><td><strong>拆大非号、转全与非门唯一神器！</strong></td></tr>
+        <tr><td><strong>② 吸收律</strong></td><td><span class="f">A + AB = A</span></td><td>看到“单项 + 它乘别人”，把长项直接吞掉</td></tr>
+        <tr><td><strong>③ 消因子律</strong></td><td><span class="f">A + <span class="ov">A</span>B = A + B</span></td><td>看到“A + 反A乘B”，直接删掉反A！</td></tr>
+        <tr><td><strong>④ 合并律</strong></td><td><span class="f">AB + A<span class="ov">B</span> = A</span></td><td>两项只差一个变量一正一反，直接合并消去</td></tr>
+        <tr><td><strong>⑤ 冗余项律</strong></td><td><span class="f">AB + <span class="ov">A</span>C + BC = AB + <span class="ov">A</span>C</span></td><td>如果 A 和 反A 分别牵着 B 和 C，多出的 BC 是废项</td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box">
+      <strong>💡 摩根定律顺口溜：</strong><strong>“断长杠，变符号（与变或、或变与）”！</strong>遇到两层长杠（<span class="ov2"><span class="ov">X</span></span>）直接相互抵消！
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">在数电里化简，最重要的不是背 20 条定律，而是把 <strong>①摩根 ②吸收 ③消因子</strong> 这三条用到形成肌肉记忆！</div>
+      <p>特别是第 ③ 条 <span class="f">A + <span class="ov">A</span>B = A + B</span>，考卷上出镜率奇高，很多人一眼没看出来它能消掉 <span class="ov">A</span>，结果卡半天。</p>
+    </div>
+  </section>
+
+  <!-- Slide 4: Worked Example 1 (Two-way lamp) -->
+  <section class="slide" data-title="例题 1：两地控制一灯（全与非门）">
+    <span class="slide-kicker blue">教材经典例题 · 图 20.11.4</span>
+    <h2>例题 1：从门电路图分析“双控灯”功能</h2>
+    <figure class="fig" style="margin-bottom:12px;">
+      <img src="../assets/ch20_two_way_lamp.png" alt="两地控制一灯电路" style="max-height:230px;">
+      <figcaption>图 20.11.4：全与非门实现的两地开关控灯电路</figcaption>
+    </figure>
+    <div class="cols-2-wide-left steps-anchor">
+      <div>
+        <div class="step-item">
+          <span class="step-badge">① 逐级往右写</span>
+          左非门输出 <span class="f"><span class="ov">A</span></span>、<span class="f"><span class="ov">B</span></span>；中间两个与非门：
+          <span class="f">Y<sub>1</sub> = <span class="ov2"><span class="ov">A</span>B</span></span>，<span class="f">Y<sub>2</sub> = <span class="ov2">A<span class="ov">B</span></span></span>；<br>
+          总输出：<span class="f">Y = <span class="ov2">Y<sub>1</sub> · Y<sub>2</sub></span></span>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">② 摩根定律拆大非号</span>
+          <div class="eq" style="font-size:17px;"><span class="f">Y = <span class="ov">Y<sub>1</sub></span> + <span class="ov">Y<sub>2</sub></span> = <span class="ov">A</span>B + A<span class="ov">B</span> = <strong>A ⊕ B</strong></span></div>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">③ 总结功能</span>
+          A、B <strong>相异时灯亮，相同时灯灭</strong>！无论灯当前是亮是灭，拨动任意一个开关都能改变灯的状态（楼梯/走廊双控灯）。
+        </div>
+      </div>
+      <div>
+        <table class="nice">
+          <thead><tr><th class="center">A</th><th class="center">B</th><th class="center">Y = A⊕B</th><th class="center">灯</th></tr></thead>
+          <tbody>
+            <tr><td class="center">0</td><td class="center">0</td><td class="center">0</td><td class="center">灭</td></tr>
+            <tr><td class="center">0</td><td class="center">1</td><td class="center"><strong>1</strong></td><td class="center"><strong>亮</strong></td></tr>
+            <tr><td class="center">1</td><td class="center">0</td><td class="center"><strong>1</strong></td><td class="center"><strong>亮</strong></td></tr>
+            <tr><td class="center">1</td><td class="center">1</td><td class="center">0</td><td class="center">灭</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">做“看图分析组合逻辑”题，秘诀就是在<strong>考卷的每一个门输出端旁边顺手把式子标出来</strong>，别指望用眼睛心算！</div>
+      <p>你看这道题拆完大非号立刻露出真面目：<span class="f"><span class="ov">A</span>B + A<span class="ov">B</span> = A ⊕ B</span>（异或逻辑）！</p>
+    </div>
+  </section>
+
+  <!-- Slide 5: Worked Example 2 (Priority circuit) -->
+  <section class="slide" data-title="例题 2：多输出优先裁决电路">
+    <span class="slide-kicker blue">教材经典例题 · 例 20.6.5</span>
+    <h2>例题 2：逐路追踪写 L<sub>1</sub>～L<sub>4</sub> 表达式</h2>
+    <div class="cols-2-wide-left">
+      <figure class="fig tall">
+        <img src="../assets/ch20_ex_comb_circuit.png" alt="优先级裁决电路">
+        <figcaption>图 20.6.5：与非门 + 非门 = 与门！</figcaption>
+      </figure>
+      <div class="steps-anchor">
+        <div class="step-item">
+          <span class="step-badge">L<sub>1</sub></span> 直接连输入 A → <strong><span class="f">L<sub>1</sub> = A</span></strong>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">L<sub>2</sub></span> 输入为 <span class="f"><span class="ov">A</span></span> 和 B，过与非再取非 → <strong><span class="f">L<sub>2</sub> = <span class="ov">A</span>B</span></strong>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">L<sub>3</sub></span> 输入为 <span class="f"><span class="ov">A</span>, <span class="ov">B</span>, C</span> → <strong><span class="f">L<sub>3</sub> = <span class="ov">A</span><span class="ov">B</span>C</span></strong>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">L<sub>4</sub></span> 输入为 <span class="f"><span class="ov">A</span>, <span class="ov">B</span>, <span class="ov">C</span>, D</span> → <strong><span class="f">L<sub>4</sub> = <span class="ov">A</span><span class="ov">B</span><span class="ov">C</span>D</span></strong>
+        </div>
+        <div class="tip-box">
+          <strong>功能一句话：优先级裁决电路！</strong>A 优先级最高，D 最低：只有前面所有高优先级输入都是 0，本路输入 1 才能亮！
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">图里这种“与非门后面紧跟一个非门”，其实就是<strong>一个普通的与门</strong>（双重取反抵消了）！</div>
+      <p>沿着竖线认真数清每根输入线接的是原变量还是非门输出，一分都不会丢！</p>
+    </div>
+  </section>
+
+  <!-- Slide 6: Design SOP -->
+  <section class="slide" data-title="全与非门设计题 5 步模板">
+    <span class="slide-kicker warm">万能解题 SOP · 组合设计</span>
+    <h2>考试让你“设计一个电路并用全与非门画出”，照这 5 步写！</h2>
+    <div class="card tint" style="padding:20px 26px;">
+      <ol style="font-size:16px;line-height:1.95;">
+        <li><strong>设变量：</strong>写明输入、输出分别代表什么，以及 <code>1</code> 和 <code>0</code> 的物理含义（如：<code>1=同意，0=反对</code>）——<em>漏写扣 1～2 分！</em></li>
+        <li><strong>列真值表：</strong>按 000→111 顺序枚举，千万别漏行。</li>
+        <li><strong>写出最简“与或式”：</strong>只挑输出为 <strong>1</strong> 的行写最小项相加，再用 5 大公式化简。</li>
+        <li><strong>取两次非变“与非-与非式”：</strong>用摩根定律拆开<strong>里面那层</strong>长非号，保留<strong>最外层</strong>长非号！<br>
+          <span class="f">例：Y = AB + BC + CA = <span class="ov2"><span class="ov">AB</span> · <span class="ov">BC</span> · <span class="ov">CA</span></span></span></li>
+        <li><strong>画国标逻辑图：</strong>每个小非号画一个输入端 <code>[&amp;]o</code>，最外层非号画一个总汇合 <code>[&amp;]o</code>！</li>
+      </ol>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">第 4 步转换的时候记住一个超级简单的口诀：<strong>“加变乘，每项头上戴小帽，全体头上戴大帽！”</strong></div>
+      <p>比如 <span class="f">Y = AB + BC + CA</span> → 先把加号变乘号，每项头上加横杠（<span class="ov">AB</span>·<span class="ov">BC</span>·<span class="ov">CA</span>），最后整个头上再加一条大横杠！画出来就正好是两级全与非门！</p>
+    </div>
+  </section>
+
+  <!-- Slide 7: 74LS138 Decoder -->
+  <section class="slide" data-title="例题 3：74LS138 译码器三人表决">
+    <span class="slide-kicker blue">教材经典例题 · 例 20.9.2</span>
+    <h2>例题 3：用 74LS138 实现三人表决器 Y = AB + BC + CA</h2>
+    <div class="cols-2-wide-left">
+      <figure class="fig tall">
+        <img src="../assets/ch20_ex_74ls138_vote.png" alt="74LS138实现三人表决器">
+        <figcaption>图 20.9.3：考场照着这张连线图画必拿满分！</figcaption>
+      </figure>
+      <div class="steps-anchor">
+        <div class="step-item">
+          <span class="step-badge">第 1 步</span> <strong>展开为最小项之和 m<sub>i</sub></strong>
+          <div class="eq" style="font-size:15.5px;"><span class="f">Y = m<sub>3</sub> + m<sub>5</sub> + m<sub>6</sub> + m<sub>7</sub></span></div>
+          <small>（011=3，101=5，110=6，111=7，至少两人同意！）</small>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">第 2 步</span> <strong>双非摩根配低电平输出 <span class="ov">Y</span><sub>i</sub> = <span class="ov">m</span><sub>i</sub></strong>
+          <div class="eq" style="font-size:15.5px;"><span class="f">Y = <span class="ov2"><span class="ov">Y</span><sub>3</sub> · <span class="ov">Y</span><sub>5</sub> · <span class="ov">Y</span><sub>6</sub> · <span class="ov">Y</span><sub>7</sub></span></span></div>
+        </div>
+        <div class="step-item">
+          <span class="step-badge">第 3 步</span> <strong>画图三要素（缺一扣分！）</strong>
+          <ul style="font-size:14px;margin:4px 0;">
+            <li><strong>① 使能端必须接通：</strong><code>S<sub>1</sub>=1</code>，<code><span class="ov">S</span><sub>2</sub>=<span class="ov">S</span><sub>3</sub>=0</code>（接地）！</li>
+            <li><strong>② 地址高低位对齐：</strong><code>A→A<sub>2</sub>, B→A<sub>1</sub>, C→A<sub>0</sub></code>！</li>
+            <li><strong>③ 输出接【与非门】：</strong>把 <span class="ov">Y</span><sub>3</sub>,<span class="ov">Y</span><sub>5</sub>,<span class="ov">Y</span><sub>6</sub>,<span class="ov">Y</span><sub>7</sub> 接进 4 输入与非门 <code>[&amp;]o</code>！（其他输出悬空）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">这题简直是送分界的扛把子！记住三个最容易忘的细节：</div>
+      <p>1. <strong>使能端！</strong>十个同学里有两个忘画 <code>S<sub>1</sub>=1, <span class="ov">S</span><sub>2</sub>=<span class="ov">S</span><sub>3</sub>=0</code>，芯片根本没开机，白白丢 3 分！<br>
+      2. <strong>外接的是【与非门】，不是或门！</strong>因为 74LS138 的输出是<strong>低电平有效</strong>（带小圆圈）！<br>
+      3. <strong>地址别接反！</strong>高位 A 必须接 A<sub>2</sub>，低位 C 接 A<sub>0</sub>！</p>
+    </div>
+  </section>
+
+  <!-- Slide 8: 74LS151 MUX -->
+  <section class="slide" data-title="例题 4：74LS151 数据选择器秒连">
+    <span class="slide-kicker blue">教材经典例题 · 例 20.10.1</span>
+    <h2>例题 4：用 74LS151（8 选 1）实现同一函数，连门都不用！</h2>
+    <div class="cols-2-wide-left">
+      <figure class="fig tall">
+        <img src="../assets/ch20_ex_74ls151.png" alt="74LS151实现三人表决器">
+        <figcaption>图 20.10.4：有项接 1，没项接 0！</figcaption>
+      </figure>
+      <div class="card tint">
+        <div class="card-title">⚡ 1 秒钟秒连法（真·白送分）</div>
+        <p style="font-size:15px;">因为 <code>74LS151</code> 输出方程是：</p>
+        <div class="eq" style="font-size:16.5px;"><span class="f">Y = ∑ m<sub>i</sub> D<sub>i</sub></span></div>
+        <p style="font-size:15px;">对应 <span class="f">Y = m<sub>3</sub> + m<sub>5</sub> + m<sub>6</sub> + m<sub>7</sub></span>：</p>
+        <ul style="font-size:15px;">
+          <li><strong>使能端：</strong><code><span class="ov">S</span></code> 接地（<code>0</code>）</li>
+          <li><strong>地址端：</strong><code>A<sub>2</sub>=A, A<sub>1</sub>=B, A<sub>0</sub>=C</code></li>
+          <li><strong>表达式里【有】的编号（3, 5, 6, 7）：</strong><br>把 <code>D<sub>3</sub>, D<sub>5</sub>, D<sub>6</sub>, D<sub>7</sub></code> 并在一起接 <strong><code>1</code>（高电平）</strong>！</li>
+          <li><strong>表达式里【没有】的编号（0, 1, 2, 4）：</strong><br>把 <code>D<sub>0</sub>, D<sub>1</sub>, D<sub>2</sub>, D<sub>4</sub></code> 并在一起接 <strong><code>0</code>（接地）</strong>！</li>
+        </ul>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">数据选择器 74LS151 比译码器还爽！连额外的门电路都不需要，就把 8 个数据脚分成两组：<strong>式子里有的全接 1，没有的全接 0！</strong>一秒画完，满分到手！</div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Quiz -->
+  <section class="slide" data-title="本章小测">
+    <span class="slide-kicker">本章收官检查</span>
+    <h2>快问快答：确认没漏掉细节！</h2>
+    <div class="quiz">
+      <div class="quiz-q">🎯 题目：用 74LS138 实现逻辑函数 Y = ∑m(1, 2, 4, 7) 时，把 Y̅<sub>1</sub>, Y̅<sub>2</sub>, Y̅<sub>4</sub>, Y̅<sub>7</sub> 拉出来应该接进什么门电路？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-correct="false" data-explain="如果输出是高电平有效才接或门；74LS138 输出是低电平有效（带反号），必须用与非门！">4 输入或门</button>
+        <button class="quiz-opt" data-correct="true" data-explain="完美！Y = m₁+m₂+m₄+m₇ = (m̅₁·m̅₂·m̅₄·m̅₇)̅ = (Y̅₁·Y̅₂·Y̅₄·Y̅₇)̅，所以接 4 输入【与非门】！">4 输入与非门</button>
+        <button class="quiz-opt" data-correct="false" data-explain="与门少了一层取反，会得到 Y̅ 而不是 Y。">4 输入与门</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+    <div class="tip-box" style="margin-top:16px;">
+      <strong>🎉 第 20 章通关！</strong>现在只剩下最后一座高分堡垒：<strong>第 21 章 触发器和时序逻辑电路</strong>（画波形 + 计数器 + 555 定时器），拿下它你就彻底稳了！
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">做完第 20 章，有没有感觉数电真的清爽好多？接下来去征服全书最后一章重点大题——第 21 章！</div>
+    </div>
+  </section>
+
+</div>
+<script src="deck-engine.js"></script>
+</body>
+</html>

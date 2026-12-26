@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>选学速览：第19 / 22 / 23章 · 交互精讲</title>
+  <link rel="stylesheet" href="assets-style.css">
+</head>
+<body data-deck-id="ch19_22_23" data-deck-title="选学速览（第19 / 22 / 23章）" data-prev-deck="07-ch21-seq-logic.html" data-prev-label="第21章">
+<div class="slide-stage">
+
+  <!-- Slide 1: Cover -->
+  <section class="slide cover" data-title="封面与捡漏指南">
+    <span class="slide-kicker">选学速览 · 第 19 / 22 / 23 章</span>
+    <h1>晶闸管、存储器与 DAC/ADC</h1>
+    <p class="slide-lead">这三章多数专业不考大题，但期末常出 <strong>1～3 道概念选择/填空</strong>。花 10～15 分钟把这几页过一遍，轻松白捡 6～10 分！</p>
+    <div class="cover-meta">
+      <span class="pill">重要度：⭐（小题捡漏）</span>
+      <span class="pill">预计用时：15 分钟</span>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">最后一讲非常轻松！如果你们老师没划这几章，直接略过也没关系；如果划了，就把下面每页的加粗字记住就稳了！</div>
+    </div>
+  </section>
+
+  <!-- Slide 2: SCR -->
+  <section class="slide" data-title="第 19 章：晶闸管导通与关断">
+    <span class="slide-kicker">第 19 章 · 电力电子技术</span>
+    <h2>晶闸管（可控硅 SCR）：半控型器件</h2>
+    <div class="cols-2">
+      <div class="card tint">
+        <div class="card-title">✅ 导通条件（缺一不可！）</div>
+        <ol>
+          <li>阳极与阴极间加<strong>正向电压</strong>（<span class="f">U<sub>AK</sub> &gt; 0</span>）；</li>
+          <li>门极 G 与阴极 K 间同时加<strong>正向触发脉冲</strong>（<span class="f">U<sub>GK</sub> &gt; 0</span>）。</li>
+        </ol>
+        <p style="font-size:14px;margin-top:8px;"><strong>导通后特点：</strong>一旦导通，<strong>门极就失去控制作用！</strong>（撤走触发信号仍保持导通）</p>
+      </div>
+      <div class="card danger">
+        <div class="card-title">⛔ 关断条件（不能靠门极关！）</div>
+        <p style="font-size:15px;">必须让流过晶闸管的阳极电流 <strong>减小到维持电流 I<sub>H</sub> 以下</strong>（比如让交流电过零反偏，或直接断开电源）。</p>
+        <div class="analogy-box">
+          <strong>🐱 说人话：</strong>晶闸管像个“拉环手雷”——拉开（触发）就爆（导通），之后你怎么按拉环都没用，只能等能量烧光（电流归零）才能停。
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">选择题最常问：“晶闸管导通后，撤去门极触发电压会怎样？”答案永远是：<strong>继续保持导通！</strong></div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Controlled Rectifier -->
+  <section class="slide" data-title="第 19 章：单相可控整流公式">
+    <span class="slide-kicker">第 19 章 · 电力电子技术</span>
+    <h2>单相可控整流（纯电阻负载）&amp; 快速例题</h2>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">📐 两个核心公式（控制角 α）</div>
+        <div class="eq" style="font-size:16px;">半波：<span class="f">U<sub>O</sub> = 0.45 U<sub>2</sub></span> · <span class="frac"><span class="num">1 + cos α</span><span class="den">2</span></span></div>
+        <div class="eq" style="font-size:16px;">半控桥：<span class="f">U<sub>O</sub> = 0.9 U<sub>2</sub></span> · <span class="frac"><span class="num">1 + cos α</span><span class="den">2</span></span></div>
+        <p style="font-size:13.5px;color:var(--ink-soft);">纯电阻负载：<span class="f">α + θ = 180°</span>（导通角）。<br>电感性负载：需在负载两端<strong>反并联续流二极管</strong>！</p>
+      </div>
+      <div class="card tint">
+        <div class="card-title">✍️ 快速例题</div>
+        <p style="font-size:14.5px;">单相半控桥式纯电阻整流，<span class="f">U<sub>2</sub> = 100 V</span>，控制角 <span class="f">α = 60°</span>，求 <span class="f">U<sub>O</sub></span>。</p>
+        <div class="eq" style="font-size:16px;"><span class="f">U<sub>O</sub></span> = 0.9 × 100 × <span class="frac"><span class="num">1 + 0.5</span><span class="den">2</span></span> = <strong>67.5 V</strong></div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">发现规律了吗？就是在普通整流系数 <strong>0.45</strong> 和 <strong>0.9</strong> 后面乘了一个 <strong>(1 + cos α) / 2</strong>！α=0° 时它等于 1，就是普通整流；α=180° 时它等于 0，彻底关断！</div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Memory ROM vs RAM -->
+  <section class="slide" data-title="第 22 章：ROM vs RAM 与容量计算">
+    <span class="slide-kicker blue">第 22 章 · 半导体存储器</span>
+    <h2>ROM vs RAM 对比 &amp; 高频容量填空题</h2>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">💾 ROM vs RAM</div>
+        <ul style="font-size:14.5px;">
+          <li><strong>ROM（只读存储器）：</strong>正常只读不写，<strong>掉电不丢数据</strong>（非易失），存程序/字库。</li>
+          <li><strong>RAM（随机存取存储器）：</strong>可随时读写，<strong>掉电丢失</strong>（易失）：<br>
+            • <strong>SRAM</strong>（静态）：靠触发器存，快，不需刷新；<br>
+            • <strong>DRAM</strong>（动态）：靠电容存，容量大，<strong>需定期刷新</strong>。</li>
+        </ul>
+      </div>
+      <div class="card tint">
+        <div class="card-title">📐 存储容量公式（高频填空！）</div>
+        <div class="eq"><span class="f">容量 = 2<sup>n</sup> × m</span> <small style="font-size:13px;">（位 / bit）</small></div>
+        <p style="font-size:14.5px;">其中 <strong>n</strong> = 地址线根数，<strong>m</strong> = 数据线根数（字长）。</p>
+        <div class="tip-box">
+          <strong>例：</strong>容量为 <code>1024 × 8</code> 位 → 因为 <code>1024 = 2<sup>10</sup></code> → 需要 <strong>10 根地址线、8 根数据线</strong>！
+        </div>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">记住这俩对比：<strong>RAM 就像你的草稿纸（断电就没了），ROM 就像印好的书（断电还在）</strong>！</div>
+    </div>
+  </section>
+
+  <!-- Slide 5: DAC -->
+  <section class="slide" data-title="第 23 章：D/A 转换器（DAC）">
+    <span class="slide-kicker blue">第 23 章 · 数模与模数转换</span>
+    <h2>DAC（数字 → 模拟）：分辨率与输出电压计算</h2>
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">📐 n 位 DAC 核心公式</div>
+        <div class="eq">分辨率：<span class="f">ΔU</span> = <span class="frac"><span class="num">U<sub>REF</sub></span><span class="den">2<sup>n</sup></span></span></div>
+        <div class="eq">输出：<span class="f">|u<sub>o</sub>|</span> = <span class="frac"><span class="num">U<sub>REF</sub></span><span class="den">2<sup>n</sup></span></span> · <span class="f">D</span></div>
+        <div class="eq" style="font-size:15.5px;">满刻度：<span class="f">U<sub>omax</sub></span> = <span class="frac"><span class="num">2<sup>n</sup> − 1</span><span class="den">2<sup>n</sup></span></span> <span class="f">U<sub>REF</sub></span></div>
+      </div>
+      <div class="card tint">
+        <div class="card-title">✍️ 快速例题</div>
+        <p style="font-size:14.5px;">8 位 DAC，基准 <span class="f">U<sub>REF</sub> = 10 V</span>。求分辨率及输入 <code>10000000</code> 时的输出大小。</p>
+        <ul>
+          <li><span class="f">ΔU = 10 / 2<sup>8</sup> = 10 / 256 ≈ <strong>39.1 mV</strong></span></li>
+          <li><code>10000000</code> = 十进制 <strong>128</strong></li>
+          <li><span class="f">|u<sub>o</sub>| = (10 / 256) × 128 = <strong>5 V</strong></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">倒 T 型电阻网络 DAC 精度高，因为它只用了 <strong>R 和 2R 两种阻值</strong>。计算题只要把 <code>2<sup>n</sup></code> 算准就行！</div>
+    </div>
+  </section>
+
+  <!-- Slide 6: ADC -->
+  <section class="slide" data-title="第 23 章：A/D 转换器（ADC）">
+    <span class="slide-kicker blue">第 23 章 · 数模与模数转换</span>
+    <h2>ADC（模拟 → 数字）：四步顺序 &amp; 采样定理</h2>
+    <div class="eq" style="font-family:var(--font-sans);font-size:18px;margin:14px 0;">
+      <strong>① 采样（抽样）</strong> → <strong>② 保持</strong> → <strong>③ 量化</strong> → <strong>④ 编码</strong>
+    </div>
+    <div class="cols-2">
+      <div class="card warm">
+        <div class="card-title">📡 奈奎斯特采样定理（必背）</div>
+        <div class="eq"><span class="f">f<sub>s</sub> ≥ 2 f<sub>max</sub></span></div>
+        <p style="font-size:14px;">采样频率必须至少是输入信号最高频率的 <strong>2 倍</strong>，才能不失真地还原原信号！</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🏷️ 3 种常见 ADC 特点</div>
+        <ul style="font-size:14px;">
+          <li><strong>逐次逼近型：</strong>速度较快、精度高，应用最广；</li>
+          <li><strong>双积分型：</strong>抗工频干扰极强、速度慢（数字万用表）；</li>
+          <li><strong>并行比较型：</strong><strong>速度最快</strong>，电路最复杂（需 2<sup>n</sup>−1 个比较器）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">选择题最常考的两个点：<strong>“采样 → 保持 → 量化 → 编码”</strong> 的先后顺序，以及 <strong>f<sub>s</sub> ≥ 2 f<sub>max</sub></strong>！</div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Graduation -->
+  <section class="slide cover" data-title="全套通关！恭喜你">
+    <span class="slide-kicker">🎉 课程全部完结</span>
+    <h1>恭喜通关《电工学（下册）》！</h1>
+    <p class="slide-lead">你已经把整本书所有核心考点、解题 SOP、经典例题和防坑指南全部走了一遍。考前复习建议：</p>
+    <div class="cover-roadmap">
+      <div class="roadmap-item"><strong>1. 盖答案重算 4 题</strong>例 14.5.4 / 例 15.4.2 / 例 16.4.2 / 例 21.4.1</div>
+      <div class="roadmap-item"><strong>2. 扫一眼公式表</strong>回到仓库看《00-全书核心公式与秒杀口诀速查表》</div>
+      <div class="roadmap-item"><strong>3. 稳住心态上考场</strong>按 SOP 写步骤，就算中间算错数也能拿大半步骤分！</div>
+    </div>
+    <div class="cover-meta">
+      <a class="nav-btn primary" href="index.html">🏠 返回课程总目录查看进度</a>
+    </div>
+    <div class="speaker-notes-data">
+      <div class="say">猫猫为你骄傲！喵～ 如果哪一页还是没看懂，或者想让我出几道期末模拟题陪你练手，随时回聊天窗口喊我！祝你考试高分通过！</div>
+    </div>
+  </section>
+
+</div>
+<script src="deck-engine.js"></script>
+</body>
+</html>
